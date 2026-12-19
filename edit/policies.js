@@ -6,11 +6,11 @@ export const pages = {
     "Our story",
     [
       "A study in everyday silver",
-      "Avela Loom is a working name for a collection taking shape in India. We start with the way a piece sits on the body. A hoop follows the ear. A bracelet falls flat against the wrist. A pendant moves with your breath.",
+      "Avela Loom is a working name for a collection taking shape in India. We start with the way a piece sits on the body. A stud follows the curve of the ear. A bracelet falls flat against the wrist. A pendant moves with your breath.",
     ],
     [
       "The first sketches",
-      "Four pieces form our opening edit, with two more still in study. The images are AI-generated concepts. Final finishes, dimensions, silver content and manufacturing origin await sample checks.",
+      "Our first four designs explore the contrast between satin and polished silver. The images are AI-generated concepts. Final finishes, dimensions, silver content and manufacturing origin await sample checks.",
     ],
   ],
   faq: [
@@ -37,7 +37,7 @@ export const pages = {
     ],
     [
       "How do I find my fit?",
-      "Compare the listed measurements with a favourite piece laid flat. Measure wearable length including its clasp. The proposed earring diameter is measured across the outside.",
+      "Compare the listed measurements with a favourite piece laid flat. Measure wearable length including its clasp. For studs, check the front width and usable post length separately.",
     ],
     [
       "Can I shop from outside Australia?",
@@ -52,11 +52,11 @@ export const pages = {
     "Shipping & total cost",
     [
       "Australia · test destination",
-      "The proposed route is from India to Australia. The demo uses standard delivery of US$9.70 (A$15), waived from US$129.28 (A$200) after discounts. Express costs US$16.16 (A$25). Neither option has a confirmed delivery date or carrier.",
+      "The proposed route is from India to Australia. The demo uses standard delivery of US$7.76 (A$12), waived from US$83.44 (A$129) before discounts. Express costs US$16.17 (A$25). Neither option has a confirmed delivery date or carrier.",
     ],
     [
       "Taxes & duties",
-      "The demo includes a 10% GST example in its total. We have not confirmed GST registration, import fees or who pays duties. No parcels can be ordered until the full delivered cost and dispatch terms have been agreed.",
+      "The demo covers up to A$1,000 of jewellery before discounts and includes a 10% GST example in its total. We have not confirmed GST registration, import fees or who pays duties. No parcels can be ordered until the full delivered cost and dispatch terms have been agreed.",
     ],
     [
       "Elsewhere",

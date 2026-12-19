@@ -14,7 +14,7 @@ export function Checkout() {
     useStore();
   // Only the explicit retry path restores choices. Always reprice the current bag.
   const retry = route[1] === "retry" && recent?.currency === currency;
-  const applied = retry && recent.coupon === "EDIT10" ? "EDIT10" : "";
+  const applied = retry && recent.coupon === "EDIT5" ? "EDIT5" : "";
   const {
     register,
     watch,
@@ -138,8 +138,12 @@ export function Checkout() {
                       value="standard"
                       {...register("delivery")}
                     />{" "}
-                    Standard · {money(rates.standard, currency)} or free from{" "}
-                    {money(rates.freeFrom, currency)}
+                    Standard ·{" "}
+                    {order && order.subtotal >= rates.freeFrom
+                      ? "Free"
+                      : money(rates.standard, currency) +
+                        " or free from " +
+                        money(rates.freeFrom, currency)}
                   </label>
                   <label>
                     <input
@@ -152,7 +156,7 @@ export function Checkout() {
                 </fieldset>
                 <div className="coupon">
                   <input
-                    placeholder="Try EDIT10"
+                    placeholder="Try EDIT5"
                     aria-label="Discount code"
                     {...register("code")}
                   />
@@ -160,9 +164,9 @@ export function Checkout() {
                     type="button"
                     onClick={() => {
                       const c = code.trim().toUpperCase();
-                      setCoupon(c === "EDIT10" ? c : "");
+                      setCoupon(c === "EDIT5" ? c : "");
                       setCouponErr(
-                        c && c !== "EDIT10" ? "Unknown preview code." : "",
+                        c && c !== "EDIT5" ? "Unknown preview code." : "",
                       );
                     }}
                   >
@@ -172,7 +176,7 @@ export function Checkout() {
                 {couponErr && <p role="alert">{couponErr}</p>}
                 {coupon && (
                   <p>
-                    EDIT10 applied · 10% off{" "}
+                    EDIT5 applied · 5% off{" "}
                     <button
                       type="button"
                       className="under"

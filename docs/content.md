@@ -1,24 +1,31 @@
-# SJ12–19 integrated preview v04
+# How the 19 tasks fit together
 
-This release combines the three v01 content archives with the original SJ15–19 application. The v01 mobile and desktop store used provisional identifiers, fixture prices and media. They match the SJ14 joins, so existing saved products, bag lines and mock ledger references remain usable.
+The nine supplied archives contain 23 distinct numbered task versions. The review covered SJ01–15 v01 and both SJ16–19 revisions. The source baseline is the supplied website v03 plus the local editable review. The new store uses the four SJ09 pilot designs. SJ13–14 and website v01–03 had retained six placeholder IDs from an earlier brief. They have no SJ09 variant mapping. Reusing those IDs would show a different item in a saved bag.
 
-| Source | Integrated result |
+| Task | Decision reflected in this release |
 | --- | --- |
-| SJ12 | Original vector wordmark, brand colours, local fonts, opening headline and collection button. No active domain or approved identity is assumed. |
-| SJ13 | Six product concepts and two campaign images kept at their existing verified paths. Shared styling and gift packaging added to the homepage, collections and matching product galleries. The two responsive campaign derivatives remain available. |
-| SJ14 | Master catalogue in `src/content/catalogue.json`. Six product pages, 54 market records, 60 regional copy records, measured-fit guidance based on proposed dimensions, 15 sets of preview metadata, draft FAQs and three fit guides. Editorial links use product IDs. |
-| SJ15–16 | Independent relative Vite build, header and menu, galleries, search, filters, guides, wishlist, bag and parent-site return link. |
-| SJ17–18 | Shared catalogue adapter for local and service-side quoting. Four mocked AU variants, two unavailable studies, draft policies and consent defaults. The static ZIP omits the Node service. |
-| SJ19 | Tests cover content joins, gate checks, browser journeys, offline use and extraction under an existing site. |
+| 01 | Respect the single INR 600,000 ceiling including the proposed INR 125,000 reserve. No spending or purchase authorisation. |
+| 02 | Australia leads research. Great Britain is the reserve and Canada follows. US trade scale does not establish eligibility. |
+| 03 | The synthetic courier example leaves seller, exporter, bank, classification and re-import checks open. No shipment is booked. |
+| 04 | The small Australian example includes illustrative GST. No live market, automatic duty promise, voluntary return deadline or unsupported metal claim. |
+| 05 | The 36 lane estimates are scenarios. The Sydney 100 g base is INR 1,530 packed. Carrier, covering insurance and merchant approval are unresolved. |
+| 06 | 55 women's observations inform the Fold length options and Pebble size comparison. |
+| 07 | 56 men's observations inform the flat curb and the single 52 cm length. |
+| 08 | 111 records, 105 eligible designs. All retailer imagery remains link-only. |
+| 09 | Of 12 designs and 17 candidate variants, only Fold, Interval, Pebble and Pivot were selected for samples. Seven designs were parked and the signet was rejected. |
+| 10 | Component cost estimates were checked against the economic model. There are no received samples or cleared batches. |
+| 11 | Use the US test list with the requested premium, the workbook FX and AU delivery assumptions. See price-research.md. |
+| 12 | Retain Avela Loom, the local vector mark, ivory and espresso colours, Cormorant Garamond, DM Sans, headline and button. Name and domain checks remain open. |
+| 13 | Follow the warm, close-up direction. Replace the unrelated shots with ten local WebPs, including dedicated phone views. These are generated concepts. Confirm product details and usage rights before launch. |
+| 14 | Retain the collection structure and ten region previews. Rebuild variant records, fit guidance, translations and page descriptions for the four pilot items. |
+| 15 | Isolate the store under /silver/index.html. Keep the main website and its database independent. |
+| 16 | Two-column phone grid, touch galleries, bottom purchase control, keyboard-accessible drawers, search, wishlist, gifts and fit journal. |
+| 17 | Use 8, 7, 9 and 6 demo units respectively. Approved units remain zero. One pair counts as one item. Both adjustable designs each have one variant. |
+| 18 | Keep policy drafts and consent controls. Collect no real checkout data and send no measurement events externally. |
+| 19 | Check the clean source, offline HTML, temporary existing site, direct edits, phones, tablet, desktop, test provider events and ledger recovery. |
 
-## Editing this version
+## Source map
 
-The three files in `edit/` override the imported English copy, homepage labels, theme colours, policies and retail prices. The Lovable packaging step keeps them readable. The [owner guide](../START_HERE.md) describes the fields. Proposed dimensions, stock gates, translations, artwork references and study status stay separate. The importer does not rewrite the editable files. Review them whenever the underlying catalogue changes.
+The everyday editing guide is START_HERE.md. Product IDs and variants are in src/content/catalogue.json. Image joins, alt text and hashes are in src/content/images.json. The import script for the obsolete catalogue was removed. The separate SJ19 archive contains the input inventory and verification record. The original nine ZIPs remain the source records.
 
-## Reproduce the import
-
-The generated content is tracked and the site builds without any input archives. To reproduce it with the original handoff, place `SJ12_brand_v01.zip`, `SJ13_media_v01.zip` and `SJ14_catalogue_v01.zip` together in a separate directory. From the repository root run `python3 scripts/import-content.py /path/to/archives` with Python 3.10+. Review the diff and run `npm run check`. The importer verifies the input files against the supplied manifests and compares the two asset lists. It uses only the web images, vector logo, selected brand fields and catalogue material. The archive masters, candidate domains and research materials stay outside the application.
-
-## Limits
-
-The selector offers ten regional previews in nine markets. It changes selected labels, product names, proposed measurements, notices and five display price lists. The long descriptions, guides, interface and mock checkout use English. These drafts still need local review. All prices, inventory, shipping and taxes are examples. The Australian simulation supports USD and AUD. The dated [price model](price-research.md) supersedes the SJ14 fixture amounts for this release. No live offers, product structured data, canonical domain, feeds or public search listings are enabled. All images are illustrative. Real samples, usage rights, approvals and seller, shipping and payment checks remain outstanding. See [release checks](release.md).
+The store starts in USD. Regional controls change product titles, fit measurements, currency and selected labels. Longer copy and checkout remain English. Currency display does not enable checkout for other countries. The test ledger uses its own al:fold: storage prefix. Use a fresh SQLite database for the service demo.

@@ -25,7 +25,7 @@ function Find({ look }) {
             aria-label="Search pieces"
             value={term}
             onChange={(e) => set(e.target.value)}
-            placeholder="Search earrings, chains, rings…"
+            placeholder="Search earrings, chains, bracelets…"
           />
         </label>
       )}
@@ -125,7 +125,7 @@ export function Drawer() {
           {kind === "search" ? (
             <Find />
           ) : kind.startsWith("look") ? (
-            <Find look={kind === "look0" ? "arc" : "reed"} />
+            <Find look={kind === "look0" ? "muse" : "form"} />
           ) : kind === "prefs" ? (
             <Preferences />
           ) : kind === "bag" ? (

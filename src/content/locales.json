@@ -6,29 +6,21 @@
     "notice": "Collection preview only. Test prices. No orders or payments.",
     "cta": "Explore the silver collection",
     "pieces": {
-      "SJ-E01": {
-        "title": "Arc huggie hoops",
-        "proposed_measurements": "12 mm (0.47 in)"
+      "SJ-N03": {
+        "title": "Fold pendant",
+        "proposed_measurements": "42 / 45 cm · 16.5 / 17.7 in"
       },
-      "SJ-N01": {
-        "title": "Tide oval pendant",
-        "proposed_measurements": "45 cm + 50 mm (17.72 in + 1.97 in)"
+      "SJ-N04": {
+        "title": "Interval curb chain",
+        "proposed_measurements": "52 cm · 20.5 in"
       },
-      "SJ-B01": {
-        "title": "Line curb bracelet",
-        "proposed_measurements": "20 cm (7.87 in)"
+      "SJ-E03": {
+        "title": "Pebble twin studs",
+        "proposed_measurements": "4.5 × 3.5 mm · 0.18 × 0.14 in"
       },
-      "SJ-N02": {
-        "title": "Reed box chain",
-        "proposed_measurements": "50 cm (19.69 in)"
-      },
-      "SJ-E02": {
-        "title": "Dawn oval studs",
-        "proposed_measurements": ""
-      },
-      "SJ-R01": {
-        "title": "Dusk oval signet",
-        "proposed_measurements": ""
+      "SJ-B02": {
+        "title": "Pivot bracelet",
+        "proposed_measurements": "17 / 18.5 / 20 cm · 6.7 / 7.3 / 7.9 in"
       }
     }
   },
@@ -39,29 +31,21 @@
     "notice": "Collection preview only. Test prices. No orders or payments.",
     "cta": "Explore the silver collection",
     "pieces": {
-      "SJ-E01": {
-        "title": "Arc huggie hoops",
-        "proposed_measurements": "0.47 in (12 mm)"
+      "SJ-N03": {
+        "title": "Fold pendant",
+        "proposed_measurements": "42 / 45 cm · 16.5 / 17.7 in"
       },
-      "SJ-N01": {
-        "title": "Tide oval pendant",
-        "proposed_measurements": "17.72 in + 1.97 in (45 cm + 50 mm)"
+      "SJ-N04": {
+        "title": "Interval curb chain",
+        "proposed_measurements": "52 cm · 20.5 in"
       },
-      "SJ-B01": {
-        "title": "Line curb bracelet",
-        "proposed_measurements": "7.87 in (20 cm)"
+      "SJ-E03": {
+        "title": "Pebble twin studs",
+        "proposed_measurements": "4.5 × 3.5 mm · 0.18 × 0.14 in"
       },
-      "SJ-N02": {
-        "title": "Reed box chain",
-        "proposed_measurements": "19.69 in (50 cm)"
-      },
-      "SJ-E02": {
-        "title": "Dawn oval studs",
-        "proposed_measurements": ""
-      },
-      "SJ-R01": {
-        "title": "Dusk oval signet",
-        "proposed_measurements": ""
+      "SJ-B02": {
+        "title": "Pivot bracelet",
+        "proposed_measurements": "17 / 18.5 / 20 cm · 6.7 / 7.3 / 7.9 in"
       }
     }
   },
@@ -72,29 +56,21 @@
     "notice": "Collection preview only. Test prices. No orders or payments.",
     "cta": "Explore the silver collection",
     "pieces": {
-      "SJ-E01": {
-        "title": "Arc huggie hoops",
-        "proposed_measurements": "12 mm / 0.47 in"
+      "SJ-N03": {
+        "title": "Fold pendant",
+        "proposed_measurements": "42 / 45 cm · 16.5 / 17.7 in"
       },
-      "SJ-N01": {
-        "title": "Tide oval pendant",
-        "proposed_measurements": "45 cm + 50 mm / 17.72 in + 1.97 in"
+      "SJ-N04": {
+        "title": "Interval curb chain",
+        "proposed_measurements": "52 cm · 20.5 in"
       },
-      "SJ-B01": {
-        "title": "Line curb bracelet",
-        "proposed_measurements": "20 cm / 7.87 in"
+      "SJ-E03": {
+        "title": "Pebble twin studs",
+        "proposed_measurements": "4.5 × 3.5 mm · 0.18 × 0.14 in"
       },
-      "SJ-N02": {
-        "title": "Reed box chain",
-        "proposed_measurements": "50 cm / 19.69 in"
-      },
-      "SJ-E02": {
-        "title": "Dawn oval studs",
-        "proposed_measurements": ""
-      },
-      "SJ-R01": {
-        "title": "Dusk oval signet",
-        "proposed_measurements": ""
+      "SJ-B02": {
+        "title": "Pivot bracelet",
+        "proposed_measurements": "17 / 18.5 / 20 cm · 6.7 / 7.3 / 7.9 in"
       }
     }
   },
@@ -105,29 +81,21 @@
     "notice": "Collection en développement. Prix indicatifs. Aucune commande possible.",
     "cta": "Découvrir la collection en argent",
     "pieces": {
-      "SJ-E01": {
-        "title": "Créoles Arc",
-        "proposed_measurements": "12 mm / 0.47 in"
+      "SJ-N03": {
+        "title": "Pendentif Fold",
+        "proposed_measurements": "42 / 45 cm"
       },
-      "SJ-N01": {
-        "title": "Pendentif Tide",
-        "proposed_measurements": "45 cm + 50 mm / 17.72 in + 1.97 in"
+      "SJ-N04": {
+        "title": "Chaîne gourmette Interval",
+        "proposed_measurements": "52 cm"
       },
-      "SJ-B01": {
-        "title": "Bracelet gourmette Line",
-        "proposed_measurements": "20 cm / 7.87 in"
+      "SJ-E03": {
+        "title": "Puces Pebble",
+        "proposed_measurements": "4,5 × 3,5 mm"
       },
-      "SJ-N02": {
-        "title": "Chaîne vénitienne Reed",
-        "proposed_measurements": "50 cm / 19.69 in"
-      },
-      "SJ-E02": {
-        "title": "Clous d’oreilles Dawn",
-        "proposed_measurements": ""
-      },
-      "SJ-R01": {
-        "title": "Chevalière Dusk",
-        "proposed_measurements": ""
+      "SJ-B02": {
+        "title": "Bracelet Pivot",
+        "proposed_measurements": "17 / 18,5 / 20 cm"
       }
     }
   },
@@ -138,29 +106,21 @@
     "notice": "Collection preview only. Test prices. No orders or payments.",
     "cta": "Explore the silver collection",
     "pieces": {
-      "SJ-E01": {
-        "title": "Arc huggie hoops",
-        "proposed_measurements": "12 mm (0.47 in)"
+      "SJ-N03": {
+        "title": "Fold pendant",
+        "proposed_measurements": "42 / 45 cm · 16.5 / 17.7 in"
       },
-      "SJ-N01": {
-        "title": "Tide oval pendant",
-        "proposed_measurements": "45 cm + 50 mm (17.72 in + 1.97 in)"
+      "SJ-N04": {
+        "title": "Interval curb chain",
+        "proposed_measurements": "52 cm · 20.5 in"
       },
-      "SJ-B01": {
-        "title": "Line curb bracelet",
-        "proposed_measurements": "20 cm (7.87 in)"
+      "SJ-E03": {
+        "title": "Pebble twin studs",
+        "proposed_measurements": "4.5 × 3.5 mm · 0.18 × 0.14 in"
       },
-      "SJ-N02": {
-        "title": "Reed box chain",
-        "proposed_measurements": "50 cm (19.69 in)"
-      },
-      "SJ-E02": {
-        "title": "Dawn oval studs",
-        "proposed_measurements": ""
-      },
-      "SJ-R01": {
-        "title": "Dusk oval signet",
-        "proposed_measurements": ""
+      "SJ-B02": {
+        "title": "Pivot bracelet",
+        "proposed_measurements": "17 / 18.5 / 20 cm · 6.7 / 7.3 / 7.9 in"
       }
     }
   },
@@ -171,29 +131,21 @@
     "notice": "Kollektion in Entwicklung. Beispielpreise. Keine Bestellungen möglich.",
     "cta": "Die Silberkollektion entdecken",
     "pieces": {
-      "SJ-E01": {
-        "title": "Arc Creolen",
-        "proposed_measurements": "12 mm (0.47 in)"
+      "SJ-N03": {
+        "title": "Anhänger Fold",
+        "proposed_measurements": "42 / 45 cm"
       },
-      "SJ-N01": {
-        "title": "Tide Anhänger",
-        "proposed_measurements": "45 cm + 50 mm (17.72 in + 1.97 in)"
+      "SJ-N04": {
+        "title": "Panzerkette Interval",
+        "proposed_measurements": "52 cm"
       },
-      "SJ-B01": {
-        "title": "Line Panzerarmband",
-        "proposed_measurements": "20 cm (7.87 in)"
+      "SJ-E03": {
+        "title": "Ohrstecker Pebble",
+        "proposed_measurements": "4,5 × 3,5 mm"
       },
-      "SJ-N02": {
-        "title": "Reed Kastenkette",
-        "proposed_measurements": "50 cm (19.69 in)"
-      },
-      "SJ-E02": {
-        "title": "Dawn Ohrstecker",
-        "proposed_measurements": ""
-      },
-      "SJ-R01": {
-        "title": "Dusk Siegelring",
-        "proposed_measurements": ""
+      "SJ-B02": {
+        "title": "Armband Pivot",
+        "proposed_measurements": "17 / 18,5 / 20 cm"
       }
     }
   },
@@ -204,29 +156,21 @@
     "notice": "Collection en développement. Prix indicatifs. Aucune commande possible.",
     "cta": "Découvrir la collection en argent",
     "pieces": {
-      "SJ-E01": {
-        "title": "Créoles Arc",
-        "proposed_measurements": "12 mm (0.47 in)"
+      "SJ-N03": {
+        "title": "Pendentif Fold",
+        "proposed_measurements": "42 / 45 cm"
       },
-      "SJ-N01": {
-        "title": "Pendentif Tide",
-        "proposed_measurements": "45 cm + 50 mm (17.72 in + 1.97 in)"
+      "SJ-N04": {
+        "title": "Chaîne gourmette Interval",
+        "proposed_measurements": "52 cm"
       },
-      "SJ-B01": {
-        "title": "Bracelet gourmette Line",
-        "proposed_measurements": "20 cm (7.87 in)"
+      "SJ-E03": {
+        "title": "Puces Pebble",
+        "proposed_measurements": "4,5 × 3,5 mm"
       },
-      "SJ-N02": {
-        "title": "Chaîne vénitienne Reed",
-        "proposed_measurements": "50 cm (19.69 in)"
-      },
-      "SJ-E02": {
-        "title": "Clous d’oreilles Dawn",
-        "proposed_measurements": ""
-      },
-      "SJ-R01": {
-        "title": "Chevalière Dusk",
-        "proposed_measurements": ""
+      "SJ-B02": {
+        "title": "Bracelet Pivot",
+        "proposed_measurements": "17 / 18,5 / 20 cm"
       }
     }
   },
@@ -237,29 +181,21 @@
     "notice": "Collezione in fase di sviluppo. Prezzi indicativi. Ordini non disponibili.",
     "cta": "Scopri la collezione in argento",
     "pieces": {
-      "SJ-E01": {
-        "title": "Orecchini a cerchio Arc",
-        "proposed_measurements": "12 mm (0.47 in)"
+      "SJ-N03": {
+        "title": "Ciondolo Fold",
+        "proposed_measurements": "42 / 45 cm"
       },
-      "SJ-N01": {
-        "title": "Ciondolo Tide",
-        "proposed_measurements": "45 cm + 50 mm (17.72 in + 1.97 in)"
+      "SJ-N04": {
+        "title": "Catena grumetta Interval",
+        "proposed_measurements": "52 cm"
       },
-      "SJ-B01": {
-        "title": "Bracciale a maglia grumetta Line",
-        "proposed_measurements": "20 cm (7.87 in)"
+      "SJ-E03": {
+        "title": "Orecchini Pebble",
+        "proposed_measurements": "4,5 × 3,5 mm"
       },
-      "SJ-N02": {
-        "title": "Collana a maglia veneziana Reed",
-        "proposed_measurements": "50 cm (19.69 in)"
-      },
-      "SJ-E02": {
-        "title": "Orecchini a lobo Dawn",
-        "proposed_measurements": ""
-      },
-      "SJ-R01": {
-        "title": "Anello chevalier Dusk",
-        "proposed_measurements": ""
+      "SJ-B02": {
+        "title": "Bracciale Pivot",
+        "proposed_measurements": "17 / 18,5 / 20 cm"
       }
     }
   },
@@ -270,29 +206,21 @@
     "notice": "Colección en desarrollo. Precios orientativos. No se admiten pedidos.",
     "cta": "Explora la colección de plata",
     "pieces": {
-      "SJ-E01": {
-        "title": "Pendientes de aro Arc",
-        "proposed_measurements": "12 mm (0.47 in)"
+      "SJ-N03": {
+        "title": "Colgante Fold",
+        "proposed_measurements": "42 / 45 cm"
       },
-      "SJ-N01": {
-        "title": "Colgante Tide",
-        "proposed_measurements": "45 cm + 50 mm (17.72 in + 1.97 in)"
+      "SJ-N04": {
+        "title": "Cadena de eslabones Interval",
+        "proposed_measurements": "52 cm"
       },
-      "SJ-B01": {
-        "title": "Pulsera de eslabones planos Line",
-        "proposed_measurements": "20 cm (7.87 in)"
+      "SJ-E03": {
+        "title": "Pendientes Pebble",
+        "proposed_measurements": "4,5 × 3,5 mm"
       },
-      "SJ-N02": {
-        "title": "Cadena veneciana Reed",
-        "proposed_measurements": "50 cm (19.69 in)"
-      },
-      "SJ-E02": {
-        "title": "Pendientes de botón Dawn",
-        "proposed_measurements": ""
-      },
-      "SJ-R01": {
-        "title": "Anillo de sello Dusk",
-        "proposed_measurements": ""
+      "SJ-B02": {
+        "title": "Pulsera Pivot",
+        "proposed_measurements": "17 / 18,5 / 20 cm"
       }
     }
   },
@@ -303,29 +231,21 @@
     "notice": "Collectie in ontwikkeling. Voorbeeldprijzen. Bestellen is nog niet mogelijk.",
     "cta": "Ontdek de zilvercollectie",
     "pieces": {
-      "SJ-E01": {
-        "title": "Arc oorringen",
-        "proposed_measurements": "12 mm (0.47 in)"
+      "SJ-N03": {
+        "title": "Hanger Fold",
+        "proposed_measurements": "42 / 45 cm"
       },
-      "SJ-N01": {
-        "title": "Tide hanger",
-        "proposed_measurements": "45 cm + 50 mm (17.72 in + 1.97 in)"
+      "SJ-N04": {
+        "title": "Schakelketting Interval",
+        "proposed_measurements": "52 cm"
       },
-      "SJ-B01": {
-        "title": "Line schakelarmband",
-        "proposed_measurements": "20 cm (7.87 in)"
+      "SJ-E03": {
+        "title": "Oorknopjes Pebble",
+        "proposed_measurements": "4,5 × 3,5 mm"
       },
-      "SJ-N02": {
-        "title": "Reed venetiaanse ketting",
-        "proposed_measurements": "50 cm (19.69 in)"
-      },
-      "SJ-E02": {
-        "title": "Dawn oorknopjes",
-        "proposed_measurements": ""
-      },
-      "SJ-R01": {
-        "title": "Dusk zegelring",
-        "proposed_measurements": ""
+      "SJ-B02": {
+        "title": "Armband Pivot",
+        "proposed_measurements": "17 / 18,5 / 20 cm"
       }
     }
   }

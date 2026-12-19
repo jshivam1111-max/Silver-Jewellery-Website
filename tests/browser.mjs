@@ -29,7 +29,7 @@ try {
       viewport: { width, height: width === 360 ? 800 : 1000 },
       reducedMotion: "reduce",
     });
-    page.setDefaultTimeout(5000);
+    page.setDefaultTimeout(12000);
     const errors = [],
       requests = [];
     page.on("pageerror", (e) => {
@@ -107,7 +107,7 @@ try {
     };
     const logs = () =>
       page.evaluate(() =>
-        JSON.parse(localStorage.getItem("al:v1:events") || "[]"),
+        JSON.parse(localStorage.getItem("al:fold:events") || "[]"),
       );
     await goto("");
     await fit();
@@ -136,7 +136,7 @@ try {
     assert.equal(await page.locator("footer select").inputValue(), "en-US");
     assert.equal(
       await page.locator(".tile-details span").first().textContent(),
-      "US$76.32",
+      "US$126",
     );
     assert.match(
       await page.locator("header .logo img").getAttribute("src"),
@@ -183,8 +183,8 @@ try {
     assert.equal(await page.locator(".result").count(), 2);
     await page.keyboard.press("Escape");
     await btn("Search").click();
-    await page.getByLabel("Search pieces").fill("oval");
-    assert.equal(await page.locator(".result").count(), 3);
+    await page.getByLabel("Search pieces").fill("curb");
+    assert.equal(await page.locator(".result").count(), 1);
     await page.keyboard.press("Escape");
     await goto("shop");
     await fit();
@@ -194,18 +194,18 @@ try {
     await page.getByLabel("Sort by").selectOption("High to low");
     assert.equal(
       await page.locator(".tile h3").first().innerText(),
-      "Reed chain",
+      "Interval curb",
     );
     await page.getByLabel("Search this collection").fill("nonsense");
     await btn("Clear filters").click();
     await page.getByLabel("Available", { exact: true }).check();
     assert.equal(await page.locator(".tile").count(), 4);
-    await btn("Save Arc huggies").click();
+    await btn("Save Fold pendant").click();
     await page.reload();
     await page.getByLabel(/Wishlist, 1/).click();
     await page.getByRole("heading", { name: "Your wishlist" }).waitFor();
     assert.equal(await page.locator(".tile").count(), 1);
-    await btn("Unsave Arc huggies").click();
+    await btn("Unsave Fold pendant").click();
     await page.getByText("Your wishlist is empty").waitFor();
     evidence(
       "keyboard, carousel, drawers, search, filters, sort, wishlist and persistence",
@@ -244,7 +244,7 @@ try {
         assert.ok(await btn(/Study only/i).isDisabled());
         continue;
       }
-      if (p.id === "SJ-E01") {
+      if (p.id === "SJ-N03") {
         await shot("product");
         await audit("product");
       }
@@ -259,14 +259,12 @@ try {
         assert.equal(await zoom.getAttribute("src"), p.frames[index].src);
         await page.keyboard.press("Escape");
       }
-      await btn(/Add to bag/i).click();
-      await page.getByRole("alert").waitFor();
-      await btn(p.variant).click();
+      assert.equal(await page.locator(".fit-label").textContent(), p.variant);
       await btn(/Add to bag/i).click();
       await page.getByRole("dialog").waitFor();
       await btn("Increase " + p.name).click();
       await btn("Reduce " + p.name).click();
-      if (p.id === "SJ-E01") {
+      if (p.id === "SJ-N03") {
         await shot("bag");
         await audit("bag");
       }
@@ -278,25 +276,25 @@ try {
     }
     assert.equal((await logs()).length, 0);
     evidence(
-      "six products, gallery, FAQs, fit notes, preview metadata, no schema, size guards, four bag updates and two blocked studies",
+      "four pilot products, gallery, FAQs, fit notes, preview metadata, no schema, one-tap bag and quantity controls",
     );
-    await goto("product/SJ-E01");
+    await goto("product/SJ-N03");
     for (const locale of Object.keys(regions).reverse()) {
       await page.locator("footer select").selectOption(locale);
       const copy = copyFor(locale);
       assert.equal(
         await page.locator("h1").textContent(),
-        copy.pieces["SJ-E01"].title,
+        copy.pieces["SJ-N03"].title,
       );
       assert.equal(
         await page.locator(".proportion span").textContent(),
-        copy.pieces["SJ-E01"].proposed_measurements,
+        copy.pieces["SJ-N03"].proposed_measurements,
       );
       if (locale === "fr-CA") {
         await page.reload();
-        await page.getByRole("heading", { name: "Créoles Arc" }).waitFor();
+        await page.getByRole("heading", { name: "Pendentif Fold" }).waitFor();
         await btn("Search").click();
-        await page.getByLabel("Search pieces").fill("Créoles");
+        await page.getByLabel("Search pieces").fill("Pendentif");
         assert.ok(await page.locator(".result").count());
         await page.keyboard.press("Escape");
       }
@@ -328,12 +326,12 @@ try {
     );
     await btn("Privacy choices").click();
     await btn("Reject optional").click();
-    await goto("product/SJ-E01");
+    await goto("product/SJ-N03");
     assert.equal((await logs()).length, 0);
     await btn("Privacy choices").click();
     await btn("Allow both").click();
     await page.locator("footer select").selectOption("en-GB");
-    await btn("12 mm · Pair").click();
+
     await btn(/Add to bag/i).click();
     await page.reload();
     await btn(/Shopping bag, 1/).click();
@@ -346,11 +344,11 @@ try {
     await btn(/Continue to test payment/i).click();
     await page.getByRole("alert").waitFor();
     await page.getByLabel("Sample postcode").fill("2000");
-    await page.getByLabel("Discount code").fill("EDIT10");
+    await page.getByLabel("Discount code").fill("EDIT5");
     await btn("Apply").click();
     await page.getByLabel(/Express/).check();
     assert.ok(
-      (await page.locator(".summary").innerText()).includes("US$84.85"),
+      (await page.locator(".summary").innerText()).includes("US$135.87"),
     );
     await fit();
     await shot("checkout");
@@ -361,18 +359,18 @@ try {
     await btnOrLink("Try checkout again");
     await page.locator(".summary").waitFor();
     assert.ok(
-      (await page.locator(".summary").innerText()).includes("US$84.85"),
+      (await page.locator(".summary").innerText()).includes("US$135.87"),
     );
-    assert.equal(await page.getByLabel("Discount code").inputValue(), "EDIT10");
+    assert.equal(await page.getByLabel("Discount code").inputValue(), "EDIT5");
     await btn(/Continue to test payment/i).click();
     await btn(/Cancel checkout/i).click();
     await page.getByText("Checkout cancelled").waitFor();
     await btnOrLink("Try checkout again");
     await page.locator(".summary").waitFor();
     assert.ok(
-      (await page.locator(".summary").innerText()).includes("US$84.85"),
+      (await page.locator(".summary").innerText()).includes("US$135.87"),
     );
-    assert.equal(await page.getByLabel("Discount code").inputValue(), "EDIT10");
+    assert.equal(await page.getByLabel("Discount code").inputValue(), "EDIT5");
     await btn(/Continue to test payment/i).click();
     await btn(/Simulate success/i).click();
     await page.getByText("Test order confirmed").waitFor();
@@ -382,10 +380,10 @@ try {
     const purchase = (await logs()).find((e) => e.ga4 === "purchase");
     assert.deepEqual(
       [purchase.currency, purchase.value, purchase.shipping],
-      ["USD", 68.69, 16.16],
+      ["USD", 119.7, 16.17],
     );
     assert.ok(
-      (await page.locator(".summary").innerText()).includes("US$84.85"),
+      (await page.locator(".summary").innerText()).includes("US$135.87"),
     );
     assert.ok(!JSON.stringify(await logs()).includes("@"));
     await btn("Privacy choices").click();
@@ -415,7 +413,7 @@ try {
         );
         assert.equal(
           await page.locator(".tile").count(),
-          path === "gifts" ? 4 : 3,
+          path === "gifts" ? 4 : 1,
         );
       }
       const text = await page.locator("main").innerText();

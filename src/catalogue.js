@@ -4,48 +4,22 @@ import { media } from "./media.js";
 import catalogue from "./content/catalogue.json" with { type: "json" };
 import assets from "./content/images.json" with { type: "json" };
 
-// These quantities exist only for the SJ17 test ledger. SJ14 has no live stock.
-const demoStock = {
-  "SJ-E01-01": 24,
-  "SJ-N01-01": 16,
-  "SJ-B01-01": 14,
-  "SJ-N02-01": 10,
-};
-
 export function imageFor(id) {
   const { file, alt } = assets[id];
   return { src: media("./images/" + file), alt };
 }
 
 export const products = catalogue.products.map((record) => {
-  const {
-    product_id: id,
-    category,
-    audience,
-    markets,
-    related_concepts,
-  } = record;
+  const { product_id: id, category, audience, related_concepts } = record;
   const piece = pieces[id];
   const priceMinor = previewPrices(piece.priceUSD);
-  const simulation = markets.find(
-    (m) => m.market === "AU" && m.currency === "AUD",
-  );
-  const sku =
-    record.status === "preview_concept" &&
-    simulation?.allow_local_simulation === true &&
-    simulation.variant_id === record.sku &&
-    Object.hasOwn(demoStock, record.sku)
-      ? record.sku
-      : null;
+  const sku = record.sku;
   const primary = imageFor(record.concept_image_id);
   const frames = [
     primary,
     ...related_concepts.map(imageFor),
     { ...primary, detail: true },
   ];
-  const campaign = related_concepts.find(
-    (key) => key === "CMP-W01" || key === "CMP-M01",
-  );
   return {
     ...piece,
     id,
@@ -53,15 +27,15 @@ export const products = catalogue.products.map((record) => {
     audience,
     priceMinor,
     sku,
-    stock: sku ? demoStock[sku] : 0,
+    stock: record.demo_units,
     variant: record.proposed_size,
     metal: record.proposed_metal,
-    guide: { Earrings: "hoops", Necklaces: "length", Bracelets: "wrist" }[
+    guide: { Earrings: "studs", Necklaces: "length", Bracelets: "wrist" }[
       category
     ],
     image: primary.src,
     frames,
-    hero: campaign ? assets[campaign].file.replace(".webp", "") : null,
+    hero: record.hero,
   };
 });
 export const product = (id) => products.find((p) => p.id === id);

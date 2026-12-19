@@ -1,71 +1,71 @@
 {
-  "hoops": {
-    "title": "How to measure a small hoop",
+  "studs": {
+    "title": "How small will a stud look?",
     "body": [
       [
-        "Two hoops can look identical from the front and still sit differently on your ear. The outside measurement describes the complete silhouette. The inside measurement describes the space your lobe has to fit into. A thicker tube can use more of that space even when the outer measurement stays the same."
+        "Face width tells you how much of your lobe a stud covers. Post length tells you how much space sits behind it. Check both before choosing a pair."
       ],
       [
-        "Start with a hoop you already find comfortable. Close it and set it on a flat surface beside a ruler. Measure straight across its widest outside points. Now compare the clear distance from the post to the opposite inside edge. On an oval hoop, note both the height and width of the opening. A curved post or an offset hinge can change the useful space."
+        "Measure a comfortable earring across its front and from the back of the face to the notch. Compare the numbers with the proposed width and post length."
       ],
       [
         "The ",
         {
-          "text": "Arc huggies",
-          "id": "SJ-E01"
+          "id": "SJ-E03",
+          "text": "Pebble twin studs"
         },
-        " have a proposed 12 mm outside diameter, about 0.47 in. We still need the inside clearance and post measurements before suggesting a fit. If the placement of the hoop matters more to you than its face size, wait for those details. For a different silhouette, compare the ",
+        " have 4.5 × 3.5 mm faces and a proposed usable post length of 9 mm. To repeat the polished edge lower on the neckline, try the ",
         {
-          "text": "Dawn stud study",
-          "id": "SJ-E02"
+          "id": "SJ-N03",
+          "text": "Fold pendant"
         },
         "."
       ]
     ]
   },
   "length": {
-    "title": "Choosing a necklace length with a piece you own",
+    "title": "Find a length for your neckline",
     "body": [
       [
-        "A ruler tells you the length of a chain. A favourite shirt tells you where you want it to fall. Put on the shirt and mark the point where you would like the chain or pendant to sit. Lay a soft cord around your neck so the centre meets that point comfortably. Mark the meeting point at the back, remove the cord and measure it on a table."
+        "Mark where you want a chain to fall on a favourite shirt. Lay a soft cord around your neck until the centre touches that point. Mark the ends and measure the cord flat."
       ],
       [
-        "Next, measure a necklace you like from clasp to the end ring you actually use, keeping any loose extender separate. When a pendant hangs below the chain, measure from the top of its bail to its lowest edge as a second number. Do not add that vertical drop to the total chain length."
+        "If you have a necklace that sits well, measure from the clasp to the end ring you use. Measure the pendant drop separately."
       ],
       [
         "The ",
         {
-          "text": "Tide pendant",
-          "id": "SJ-N01"
+          "id": "SJ-N03",
+          "text": "Fold pendant"
         },
-        " proposes a 45 cm chain plus a 5 cm extender. The ",
+        " has two proposed settings, 42 and 45 cm. The ",
         {
-          "text": "Reed chain",
-          "id": "SJ-N02"
+          "id": "SJ-N04",
+          "text": "Interval curb chain"
         },
-        " proposes 50 cm. The same end-to-end length can produce two different outlines because weight, link construction and the drop change how the piece rests. These are study dimensions, pending sample measurements."
+        " measures 52 cm in the design, with flat links that sit closer to the collar."
       ]
     ]
   },
   "wrist": {
-    "title": "Will a flat curb bracelet fit?",
+    "title": "How much room at the wrist?",
     "body": [
       [
-        "A wide chain occupies space inside its own curve. If you compare a slim bracelet and a wide curb link laid flat, similar lengths may hide a difference in the room available around your wrist."
+        "Wrap a strip of paper around your wrist without pulling. Mark the point where the ends meet and measure it flat."
       ],
       [
-        "Take a flexible tape around the point where you wear a bracelet. Record this number without pulling the tape tight. Then take a bracelet of similar width that feels right, close it and follow the inner surface with a narrow paper strip. Mark where the ends meet and measure the strip flat. The second number is a better guide to the room you prefer. Include any part of the clasp that touches your wrist."
+        "Next, trace the inside of a closed bracelet that feels comfortable. The difference shows how much movement you like. Link shape and clasp width affect how a bracelet feels."
       ],
       [
         "The ",
         {
-          "text": "Line bracelet",
-          "id": "SJ-B01"
+          "id": "SJ-B02",
+          "text": "Pivot bracelet"
         },
-        " is drawn at a proposed 20 cm, about 7.87 in. That figure cannot stand in for an inner circumference. Before deciding, check the clasp width, wearable length and a side view of the links. For a lighter visual rhythm at the neckline, compare the ",
+        " has three proposed settings at 17, 18.5 and 20 cm. These refer to the bracelet length. For a different link shape at the neckline, compare the ",
         {
-          "text": "Reed box chain",
-          "id": "SJ-N02"
+          "id": "SJ-N04",
+          "text": "Interval curb chain"
         },
         "."
       ]

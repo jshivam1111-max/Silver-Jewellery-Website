@@ -13,7 +13,7 @@ import { record } from "../src/analytics.js";
 import { operate } from "../server/ledger.mjs";
 import { makeServer } from "../server/app.mjs";
 import { checkConfig } from "../server/provider.mjs";
-const sku = "SJ-E01-01",
+const sku = "SJ-N03-42P3CM",
   lines = [{ sku, qty: 1 }];
 const body = { market: "AU", currency: "AUD", delivery: "standard", lines };
 function fresh() {
@@ -39,12 +39,12 @@ test("pricing ignores supplied unit prices, delivery charge, total, tax and disc
   });
   assert.deepEqual(
     [o.total, o.tax, o.discount, o.shipping],
-    [13307, 1210, 0, 1500],
+    [19479, 1771, 0, 0],
   );
 });
 test("discount, inclusive GST rounding and free delivery threshold", () => {
-  const a = quote({ ...body, coupon: "EDIT10", delivery: "express" });
-  assert.deepEqual([a.discount, a.total, a.tax], [1181, 13126, 1193]);
+  const a = quote({ ...body, coupon: "EDIT5", delivery: "express" });
+  assert.deepEqual([a.discount, a.total, a.tax], [974, 21005, 1910]);
   assert.equal(quote({ ...body, lines: [{ sku, qty: 2 }] }).shipping, 0);
   for (const patch of [
     { market: "UK" },
@@ -54,7 +54,7 @@ test("discount, inclusive GST rounding and free delivery threshold", () => {
   ])
     assert.throws(() => quote({ ...body, ...patch }));
 });
-test("all opening sizes, both drafts, duplicate lines and tampered quantities", () => {
+test("all opening sizes, retired SKU, duplicate lines and tampered quantities", () => {
   for (const p of products) {
     const order = { ...body, lines: [{ sku: p.sku, qty: 1 }] };
     if (p.sku) assert.equal(quote(order).subtotal, p.priceMinor.AUD);
@@ -70,11 +70,13 @@ test("all opening sizes, both drafts, duplicate lines and tampered quantities", 
 });
 test("stock reservation prevents oversell and expires", () => {
   const { d, o } = fresh();
-  assert.equal(available(d, 200)[sku], 23);
-  assert.throws(() =>
-    reserve(d, { ...body, lines: [{ sku, qty: 24 }] }, "next", 300),
-  );
-  assert.equal(available(d, o.expires)[sku], 24);
+  assert.equal(available(d, 200)[sku], 7);
+  const four = { ...body, lines: [{ sku, qty: 4 }] };
+  reserve(d, four, "second", 200);
+  assert.throws(() => reserve(d, four, "third", 300), /quantity/);
+  assert.equal(available(d, o.expires)[sku], 4);
+
+  assert.equal(available(d, o.expires + 100)[sku], 8);
 });
 test("replay and late failed notifications cannot change paid stock twice", () => {
   const { o, d, send } = fresh();
@@ -82,7 +84,7 @@ test("replay and late failed notifications cannot change paid stock twice", () =
   send("paid");
   send("paid", "duplicate");
   send("declined");
-  assert.deepEqual([d.stock[sku], o.state], [23, "paid"]);
+  assert.deepEqual([d.stock[sku], o.state], [7, "paid"]);
 });
 test("wrong amount or currency rejected", () => {
   for (const patch of [{ amount: 1 }, { currency: "USD" }])
@@ -92,7 +94,7 @@ test("decline, cancellation and delayed success release or quarantine", () => {
   for (const type of ["declined", "cancelled"]) {
     const { d, o, send } = fresh();
     send(type);
-    assert.equal(available(d, 300)[sku], 24);
+    assert.equal(available(d, 300)[sku], 8);
     send("paid");
     assert.equal(o.state, type);
     assert.equal(o.review, true);
@@ -116,13 +118,13 @@ test("courier export, tracking, return, partial and final refund plus inspected 
   op("refund", 3000);
   op("refund", 3000);
   assert.equal(o.refunded, 3000);
-  assert.throws(() => op("refund", 11000, "too-much"));
-  op("refund", 10307, "rest");
+  assert.throws(() => op("refund", 19000, "too-much"));
+  op("refund", 16479, "rest");
   assert.equal(o.state, "refunded");
   assert.throws(() => op("restock", "unchecked"));
   op("restock", "inspected");
   op("restock", "inspected");
-  assert.equal(d.stock[sku], 24);
+  assert.equal(d.stock[sku], 8);
 });
 test("local event allowlist, consent, reconciliation and deduplication", () => {
   const { o, send } = fresh();
@@ -170,7 +172,7 @@ test("HTTP order privacy, service pricing and disabled webhook", async (t) => {
   const {
     data: { order, token },
   } = await post("orders", { ...body, total: 1 });
-  assert.equal(order.total, 13307);
+  assert.equal(order.total, 19479);
   assert.ok(!order.digest);
   assert.equal((await post("status", { id: order.id })).status, 400);
   assert.equal(
@@ -207,8 +209,8 @@ test("hosted adapter with injected response and signed synthetic notifications",
   const entity = {
     reference_id: order.id,
     id: "fixture",
-    amount: 13307,
-    amount_paid: 13307,
+    amount: 19479,
+    amount_paid: 19479,
     status: "paid",
     currency: "AUD",
   };
@@ -231,14 +233,14 @@ test("hosted adapter with injected response and signed synthetic notifications",
   assert.equal((await signed()).status, 200);
   assert.equal((await signed()).status, 200);
   assert.equal((await post("status", key)).data.state, "paid");
-  assert.equal((await post("stock", {})).data[sku], 23);
+  assert.equal((await post("stock", {})).data[sku], 7);
 });
 test("no live provider mode, failed link creation releases reservation", async (t) => {
   assert.throws(() => checkConfig({ CHECKOUT_MODE: "live" }));
   assert.throws(() => checkConfig({ ...env, RAZORPAY_KEY_ID: "invalid" }));
   const post = await serve(t, env, async () => ({ ok: false }));
   assert.equal((await post("orders", body)).status, 502);
-  assert.equal((await post("stock", {})).data[sku], 24);
+  assert.equal((await post("stock", {})).data[sku], 8);
 });
 
 test("cold ledger snapshot restores a paid order and preserves duplicate protection", async () => {
@@ -253,7 +255,7 @@ test("cold ledger snapshot restores a paid order and preserves duplicate protect
     const db = ledger(original);
     const e = {
       type: "paid",
-      amount: 13307,
+      amount: 19479,
       currency: "AUD",
       id: "mock-provider-1",
     };
@@ -267,7 +269,7 @@ test("cold ledger snapshot restores a paid order and preserves duplicate protect
     replica.update((d) => {
       applyEvent(d, "demo", e, 300);
       assert.equal(d.orders.demo.state, "paid");
-      assert.equal(d.stock[sku], 23);
+      assert.equal(d.stock[sku], 7);
     });
     replica.close();
   } finally {
@@ -280,20 +282,20 @@ test("USD simulation quotes in cents, respects the AU destination and preserves 
   const q = quote(usd);
   assert.deepEqual(
     [q.subtotal, q.shipping, q.total, q.tax],
-    [7632, 970, 8602, 782],
+    [12600, 0, 12600, 1145],
   );
   assert.equal(quote({ ...usd, lines: [{ sku, qty: 2 }] }).shipping, 0);
-  const promo = quote({ ...usd, coupon: "EDIT10", delivery: "express" });
+  const promo = quote({ ...usd, coupon: "EDIT5", delivery: "express" });
   assert.deepEqual(
     [promo.discount, promo.shipping, promo.total, promo.tax],
-    [763, 1616, 8485, 771],
+    [630, 1617, 13587, 1235],
   );
   assert.throws(() => quote({ ...usd, market: "US" }));
   const post = await serve(t);
   const {
     data: { order, token },
   } = await post("orders", usd);
-  assert.equal(order.total, 8602);
+  assert.equal(order.total, 12600);
   const receipt = await post("simulate", { id: order.id, token, type: "paid" });
   assert.equal(receipt.data.currency, "USD");
   assert.equal(receipt.data.state, "paid");
@@ -315,4 +317,24 @@ test("historical receipt analytics use the original amount when list prices chan
   const [ev] = record([], { analytics: true }, "purchase", lines, "AUD", past);
   assert.equal(ev.items[0].price, 119);
   assert.equal(ev.value, 119);
+});
+
+test("Pebble is one pair, delivery is waived when a second pair is added", () => {
+  for (const [currency, total] of [
+    ["USD", 7376],
+    ["AUD", 11403],
+  ]) {
+    const order = (qty) =>
+      quote({ ...body, currency, lines: [{ sku: "SJ-E03-PAIR", qty }] });
+    assert.equal(order(1).total, total);
+    assert.equal(order(2).shipping, 0);
+  }
+});
+
+test("the Australian low-value preview stops before quoting large orders", () => {
+  for (const currency of ["USD", "AUD"]) {
+    const order = (qty) => quote({ ...body, currency, lines: [{ sku, qty }] });
+    assert.ok(order(5).total > 0);
+    assert.throws(() => order(6), /A\$1,000/);
+  }
 });

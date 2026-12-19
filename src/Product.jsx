@@ -1,3 +1,4 @@
+import { useSwipe } from "./useSwipe";
 import React, { useState, useEffect } from "react";
 import { ArrowUpRight, Check, Plus, ZoomIn } from "lucide-react";
 import { useStore } from "./store";
@@ -6,27 +7,18 @@ import { HeartButton, Grid } from "./ProductGrid";
 import { pages } from "../edit/policies.js";
 
 export function Product({ p }) {
-  const {
-    price,
-    change,
-    currency,
-    locale,
-    local,
-    open,
-    lines,
-    stock,
-    track,
-    error,
-  } = useStore();
-  const [chosen, choose] = useState(false),
-    [warn, setWarn] = useState(false),
-    [frame, setFrame] = useState(0);
+  const { price, change, locale, local, open, lines, stock, track, error } =
+    useStore();
+  const [frame, setFrame] = useState(0);
   const left =
     (stock[p.sku] || 0) - (lines.find((l) => l.sku === p.sku)?.qty || 0);
   useEffect(() => {
     if (p.sku) track("view_item", [{ sku: p.sku, qty: 1 }]);
   }, [p]);
   const images = p.frames;
+  const swipe = useSwipe((step) =>
+    setFrame((index) => (index + step + images.length) % images.length),
+  );
   const copy = local.pieces[p.id];
   const cls = (index) =>
     images[index].detail ? "detail" : index === 1 ? p.id : "";
@@ -42,6 +34,7 @@ export function Product({ p }) {
         <div>
           <button
             className="gallery"
+            {...swipe}
             aria-label="Enlarge image"
             onClick={() => open("zoom:" + frame)}
           >
@@ -71,54 +64,30 @@ export function Product({ p }) {
             {p.category} · {p.id}
           </div>
           <h1 lang={locale}>{copy.title}</h1>
-          <div className="cost">
-            {price(p)} {currency}
-          </div>
-          <p>{p.description}</p>
+          <div className="cost">{price(p)}</div>
+          <p className="piece-copy">{p.description}</p>
           {copy.proposed_measurements && (
             <p className="proportion">
               Proposed fit ·{" "}
               <span lang={locale}>{copy.proposed_measurements}</span>
             </p>
           )}
-          {p.sku ? (
-            <>
-              <div className="between">
-                <strong>Choose size</strong>
-                <button className="under" onClick={() => open("fit")}>
-                  Fit guide
-                </button>
-              </div>
-              <button
-                className="option"
-                aria-pressed={chosen}
-                onClick={() => {
-                  choose(!chosen);
-                  setWarn(false);
-                }}
-              >
-                {p.variant}
-                {chosen && <Check />}
-              </button>
-              <p className="small">
-                {error ||
-                  (stock[p.sku] === undefined
-                    ? "Checking stock…"
-                    : stock[p.sku] + " in preview stock")}
-              </p>
-            </>
-          ) : (
-            <p>Design study · Unavailable for purchase</p>
-          )}
+          <div className="between">
+            <strong className="fit-label">
+              <Check />
+              {p.variant}
+            </strong>
+            <button className="under" onClick={() => open("fit")}>
+              Fit guide
+            </button>
+          </div>
+          {error && <p role="alert">{error}</p>}
           <div className="buy">
+            <span className="phone-price">{price(p)}</span>
             <button
               className="btn"
               disabled={!p.sku || left <= 0 || !!error}
               onClick={() => {
-                if (!chosen) {
-                  setWarn(true);
-                  return;
-                }
                 change(p.sku, 1);
                 open("bag");
               }}
@@ -128,9 +97,6 @@ export function Product({ p }) {
             </button>
             <HeartButton p={p} />
           </div>
-          {warn && (
-            <p role="alert">Please choose a size before adding to your bag.</p>
-          )}
           <p className="small">
             <span lang={locale}>{local.notice}</span> AI concept imagery.
             Proposed metal and dimensions await verification.

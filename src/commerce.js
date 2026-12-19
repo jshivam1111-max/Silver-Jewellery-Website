@@ -12,7 +12,7 @@ export function quote({ lines, market, currency, coupon = "", delivery }) {
     ["standard", "express"].includes(delivery),
     "Choose a delivery option.",
   );
-  requireValue(coupon === "" || coupon === "EDIT10", "Unknown preview code.");
+  requireValue(coupon === "" || coupon === "EDIT5", "Unknown preview code.");
   requireValue(
     Array.isArray(lines) && lines.length > 0 && lines.length <= products.length,
     "Check your bag.",
@@ -32,12 +32,16 @@ export function quote({ lines, market, currency, coupon = "", delivery }) {
     return { sku, qty, unit: p.priceMinor[currency] };
   });
   const subtotal = items.reduce((s, i) => s + i.qty * i.unit, 0);
-  const discount = coupon ? Math.round(subtotal / 10) : 0;
+  const discount = coupon ? Math.round(subtotal / 20) : 0;
   const rates = shippingRates(currency);
+  requireValue(
+    subtotal <= rates.maxItemsValue,
+    "This preview covers up to A$1,000 of jewellery. Edit your bag to continue.",
+  );
   const shipping =
     delivery === "express"
       ? rates.express
-      : subtotal - discount >= rates.freeFrom
+      : subtotal >= rates.freeFrom
         ? 0
         : rates.standard;
   const total = subtotal - discount + shipping;

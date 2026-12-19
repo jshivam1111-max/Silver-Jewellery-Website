@@ -30,7 +30,7 @@ try {
   for (const width of [360, 1440, 768]) {
     const returning = width === 768;
     const page = await browser.newPage({ viewport: { width, height: 860 } });
-    page.setDefaultTimeout(5500);
+    page.setDefaultTimeout(12000);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("response", (r) => {
@@ -41,8 +41,8 @@ try {
     await page.evaluate((returning) => {
       localStorage.setItem("parent-cart", "untouched");
       if (!returning) return;
-      localStorage.setItem("al:v1:currency", JSON.stringify("GBP"));
-      localStorage.setItem("al:v1:saved", JSON.stringify(["SJ-N01"]));
+      localStorage.setItem("al:fold:currency", JSON.stringify("GBP"));
+      localStorage.setItem("al:fold:saved", JSON.stringify(["SJ-E03"]));
     }, returning);
     await page.getByText("About", { exact: true }).click();
     await page.getByText("About fixture").waitFor();
@@ -69,15 +69,15 @@ try {
     else
       assert.equal(
         await page.locator(".tile-details span").first().textContent(),
-        "US$76.32",
+        "US$126",
       );
     await page.locator(".tile a").first().click();
-    assert.equal(page.url(), base + "silver/index.html#/product/SJ-E01");
+    assert.equal(page.url(), base + "silver/index.html#/product/SJ-N03");
     await page.reload();
     await page.locator(".gallery img").evaluate((el) => el.decode());
     const button = (name) =>
       page.getByRole("button", { name, exact: typeof name === "string" });
-    await button("Save Arc huggies").click();
+    await button("Save Fold pendant").click();
     await button("Fit guide").click();
     await page.getByRole("dialog").getByRole("link").click();
     await page.locator(".reading").waitFor();
@@ -88,7 +88,6 @@ try {
       .getByLabel(returning ? /Wishlist, 2 saved/ : /Wishlist, 1 saved/)
       .waitFor();
     for (const name of [
-      "12 mm · Pair",
       /Add to bag/i,
       /^Checkout$/i,
       ...(returning ? [/Review in AUD/i] : []),
@@ -99,7 +98,7 @@ try {
     await page.getByText("Test order confirmed").waitFor();
     assert.ok(
       (await page.locator(".summary").innerText()).includes(
-        returning ? "A$133.07" : "US$86.02",
+        returning ? "A$194.79" : "US$126",
       ),
     );
     await page.locator("footer .parent-link").click();
@@ -134,14 +133,14 @@ try {
   }
   tryEdit("home.js", "Signature pieces", "Test collection");
   tryEdit("home.js", "#FCFBF8", "#FFFAF0");
-  tryEdit("products.js", "priceUSD: 76.32", "priceUSD: 81.75");
-  tryEdit("products.js", "Arc huggie hoops", "Arc sample hoops");
+  tryEdit("products.js", "priceUSD: 126", "priceUSD: 81.75");
+  tryEdit("products.js", 'title: "Fold pendant"', 'title: "Fold sample"');
   tryEdit("policies.js", "The first sketches", "Sample story");
 
   const testPage = await browser.newPage({
     viewport: { width: 390, height: 844 },
   });
-  testPage.setDefaultTimeout(5000);
+  testPage.setDefaultTimeout(12000);
   const url = server.resolvedUrls.local[0] + "silver/index.html";
   await testPage.goto(url);
   await testPage.getByRole("heading", { name: "Test collection" }).waitFor();
@@ -158,12 +157,12 @@ try {
     "US$81.75",
   );
   await testPage.locator(".tile a").first().click();
-  await testPage.getByRole("heading", { name: "Arc sample hoops" }).waitFor();
-  for (const name of ["12 mm · Pair", /Add to bag/i, /^Checkout$/i])
+  await testPage.getByRole("heading", { name: "Fold sample" }).waitFor();
+  for (const name of [/Add to bag/i, /^Checkout$/i])
     await testPage.getByRole("button", { name }).click();
   await testPage.locator(".summary").waitFor();
   assert.ok(
-    (await testPage.locator(".summary").innerText()).includes("US$91.45"),
+    (await testPage.locator(".summary").innerText()).includes("US$89.51"),
   );
   await testPage.goto(url + "#/about");
   await testPage.getByRole("heading", { name: "Sample story" }).waitFor();

@@ -1,62 +1,54 @@
 {
-  "SJ-E01": {
-    "page_title": "Arc huggie hoops | Avela Loom",
-    "meta_description": "A compact curve that leaves room for a second earring. Explore the Arc huggies design study, fit notes and care guidance. Preview only."
+  "SJ-N03": {
+    "page_title": "Fold pendant | Avela Loom",
+    "meta_description": "A small shield pendant with a bright folded edge on a fine chain. Explore fit, finish and care in our design preview."
   },
-  "SJ-N01": {
-    "page_title": "Tide oval pendant | Avela Loom",
-    "meta_description": "A single oval gives a fine chain a clear centre. Explore the Tide pendant design study, fit notes and care guidance. Preview only."
+  "SJ-N04": {
+    "page_title": "Interval curb chain | Avela Loom",
+    "meta_description": "A close view of the flat interlocking links of the Interval chain. Explore fit, finish and care in our design preview."
   },
-  "SJ-B01": {
-    "page_title": "Line curb bracelet | Avela Loom",
-    "meta_description": "Flat links create a broad line at the wrist. Explore the Line bracelet design study, fit notes and care guidance. Preview only."
+  "SJ-E03": {
+    "page_title": "Pebble twin studs | Avela Loom",
+    "meta_description": "Two small, mirrored oval studs with curved polished edges. Explore fit, finish and care in our design preview."
   },
-  "SJ-N02": {
-    "page_title": "Reed box chain | Avela Loom",
-    "meta_description": "A repeating link pattern brings texture to a simple neckline. Explore the Reed chain design study, fit notes and care guidance. Preview only."
-  },
-  "SJ-E02": {
-    "page_title": "Dawn oval studs | Avela Loom",
-    "meta_description": "A study of how a small oval frames light at the ear. Explore the Dawn studs design study, fit notes and care guidance. Preview only."
-  },
-  "SJ-R01": {
-    "page_title": "Dusk oval signet | Avela Loom",
-    "meta_description": "A broad oval face gives a quiet ring a distinct profile. Explore the Dusk signet design study, fit notes and care guidance. Preview only."
+  "SJ-B02": {
+    "page_title": "Pivot bracelet | Avela Loom",
+    "meta_description": "An oval link bracelet with a slender horizontal bar and adjustment loops. Explore fit, finish and care in our design preview."
   },
   "home": {
     "page_title": "Silver jewellery preview | Avela Loom",
-    "meta_description": "Explore six silver jewellery concepts for the ear, neck, wrist and hand. See fit notes and proposed proportions."
+    "meta_description": "Explore four silver jewellery concepts for the ear, neck and wrist. Compare fit notes and proposed proportions."
   },
   "women": {
-    "page_title": "Hoops, studs and pendants | Avela Loom",
-    "meta_description": "Compare Arc hoops with the Tide pendant and view the Dawn setting study. Explore shapes and proposed measurements."
+    "page_title": "Studs, pendants and bracelets | Avela Loom",
+    "meta_description": "The folded line of a pendant, the curve of two mirrored studs and a bracelet that turns with the wrist."
   },
   "men": {
-    "page_title": "Chains, bracelets and signets | Avela Loom",
-    "meta_description": "Compare Reed and Line by link shape and length, then explore the Dusk signet design study."
+    "page_title": "Curb chain and bracelet | Avela Loom",
+    "meta_description": "Compare the flat links of Interval with the finer oval chain of Pivot."
   },
   "shared": {
     "page_title": "Shared pieces | Avela Loom",
-    "meta_description": "Find a chain, pendant or bracelet by its profile, proposed length and fit."
+    "meta_description": "One bracelet, two finishes. Pivot has three settings so you can adjust how closely it sits."
   },
   "gifts": {
-    "page_title": "How to choose a jewellery gift | Avela Loom",
-    "meta_description": "Use familiar pieces to compare length, earring clearance and bracelet fit before making a shortlist."
+    "page_title": "Jewellery gifts | Avela Loom",
+    "meta_description": "For someone who changes necklaces with every neckline, try Fold. If you know their favourite pair of studs, compare its width with Pebble. Packaging is a concept for now."
   },
   "care": {
-    "page_title": "Care and storage notes | Avela Loom",
-    "meta_description": "Keep pieces separate and dry, and find out which details to confirm before polishing or cleaning."
+    "page_title": "Silver care and warranty | Avela Loom",
+    "meta_description": "How to look after different silver finishes, with draft care and warranty information."
   },
-  "hoops": {
-    "page_title": "How to measure a small hoop | Avela Loom",
-    "meta_description": "Learn how to compare outer diameter, clearance and post position before choosing a small hoop."
+  "studs": {
+    "page_title": "How small will a stud look? | Avela Loom",
+    "meta_description": "Face width tells you how much of your lobe a stud covers. Post length tells you how much space sits behind it. Check both before choosing a pair."
   },
   "length": {
-    "page_title": "Choosing a necklace length | Avela Loom",
-    "meta_description": "Compare a chain, an extender and a pendant drop with a necklace you already wear."
+    "page_title": "Find a length for your neckline | Avela Loom",
+    "meta_description": "Mark where you want a chain to fall on a favourite shirt. Lay a soft cord around your neck until the centre touches that point. Mark the ends and measure the cord flat."
   },
   "wrist": {
-    "page_title": "Will a curb bracelet fit? | Avela Loom",
-    "meta_description": "Compare wrist circumference, wearable length and link thickness with a bracelet that fits you well."
+    "page_title": "How much room at the wrist? | Avela Loom",
+    "meta_description": "Wrap a strip of paper around your wrist without pulling. Mark the point where the ends meet and measure it flat."
   }
 }

@@ -5,9 +5,9 @@ import guides from "./content/guides.json";
 import { home } from "../edit/home.js";
 
 const features = {
-  hoops: ["Earrings", "SJ-E01"],
-  length: ["Necklaces", "SJ-N01"],
-  wrist: ["Bracelets", "SJ-B01"],
+  studs: ["Earrings", "SJ-E03"],
+  length: ["Necklaces", "SJ-N03"],
+  wrist: ["Bracelets", "SJ-B02"],
 };
 
 export function Journal({ id }) {

@@ -1,6 +1,6 @@
 import React from "react";
 import { ArrowRight, Minus, Plus } from "lucide-react";
-import { canSimulate } from "./pricing";
+import { canSimulate, shippingRates } from "./pricing";
 import { variant, currencies, money } from "./catalogue";
 import { useStore } from "./store";
 import { link, Empty } from "./ProductGrid";
@@ -18,6 +18,7 @@ export function Bag() {
     (a, l) => a + variant(l.sku).priceMinor[currency] * l.qty,
     0,
   );
+  const rates = shippingRates(currency);
   const valid = lines.every((l) => l.qty <= stock[l.sku]);
   return (
     <div className="bag">
@@ -64,11 +65,16 @@ export function Bag() {
       <div className="bag-foot">
         <div className="between">
           <strong>Subtotal</strong>
-          <strong>
-            {money(total, currency)} {currency}
-          </strong>
+          <strong>{money(total, currency)}</strong>
         </div>
-        <p>{currencies[currency]} · Delivery calculated at checkout.</p>
+        <p>
+          {rates
+            ? "Australia · " +
+              (total >= rates.freeFrom
+                ? "Free standard delivery"
+                : money(rates.standard, currency) + " standard delivery")
+            : currencies[currency] + " · Display only"}
+        </p>
         {!valid && (
           <p role="alert">
             Stock changed or reserved. Reduce the quantity or check your pending

@@ -360,7 +360,7 @@ footer .logo img {
   mask-image: linear-gradient(to right, transparent, #000 24%);
   width: auto;
 }
-.scene.reed:after {
+.scene.form:after {
   content: "";
   position: absolute;
   inset: 0;
@@ -505,15 +505,20 @@ footer .logo img {
   inset: 0;
   opacity: 0;
 }
-img.SJ-E01,
-img.SJ-N01 {
-  object-position: 96% 50%;
+img.SJ-N03,
+img.SJ-N04,
+img.SJ-B02 {
+  object-position: right center;
 }
-img.SJ-B01 {
-  object-position: 10% 50%;
+img.SJ-E03 {
+  object-position: center 20%;
 }
-img.SJ-N02 {
-  object-position: 87% 50%;
+.phone-price {
+  display: none;
+}
+.hero,
+.gallery {
+  touch-action: pan-y pinch-zoom;
 }
 @media (hover: hover) {
   .tile a:hover .worn {
@@ -860,18 +865,15 @@ img.detail {
 .description .between {
   margin-top: 32px;
 }
-.option {
+.fit-label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  border: 1px solid var(--line);
-  padding: 13px 20px;
-  margin-top: 14px;
-  min-height: 50px;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
 }
-.option[aria-pressed="true"] {
-  border-color: currentColor;
-  background: #f2eee7;
+.fit-label svg {
+  width: 17px;
 }
 .buy .btn {
   flex: 1;
@@ -1012,8 +1014,8 @@ summary::-webkit-details-marker {
   gap: 4px;
 }
 .stepper button {
-  min-width: 34px;
-  min-height: 36px;
+  min-width: 42px;
+  min-height: 44px;
 }
 .stepper svg {
   width: 15px;
@@ -1192,8 +1194,8 @@ summary::-webkit-details-marker {
 }
 @media (max-width: 700px) {
   .strip {
-    font-size: 8px;
-    letter-spacing: 0.13em;
+    font-size: 9px;
+    letter-spacing: 0.095em;
     gap: 7px;
     height: 27px;
   }
@@ -1208,7 +1210,8 @@ summary::-webkit-details-marker {
     gap: 0;
   }
   .icon {
-    min-width: 35px;
+    min-width: min(11.5vw, 44px);
+    min-height: 44px;
   }
   .icon svg {
     width: 20px;
@@ -1218,7 +1221,8 @@ summary::-webkit-details-marker {
     right: -2px;
   }
   .hero {
-    height: clamp(505px, 71svh, 665px);
+    height: clamp(505px, 74svh, 720px);
+    --edge: 6vw;
     align-items: flex-end;
   }
   .scene .campaign {
@@ -1226,30 +1230,35 @@ summary::-webkit-details-marker {
     left: 0;
     object-fit: cover;
     width: 100%;
-    object-position: 85% 50%;
+    object-position: 55% 35%;
     mask-image: none;
   }
-  .scene.reed .campaign {
-    object-position: 65% center;
+  .scene.form .campaign {
+    object-position: 60% 30%;
+    height: 73%;
+    mask-image: linear-gradient(black 76%, transparent 100%);
   }
   .scene:after,
-  .scene.reed:after {
-    background:
-      linear-gradient(0deg, #1d0e07c9, transparent 65%),
-      linear-gradient(65deg, #1d0e0780, transparent 70%);
+  .scene.form:after {
+    background: linear-gradient(
+      0deg,
+      #130a05d9,
+      #130a0540 38%,
+      transparent 58%
+    );
   }
   .hero-text {
-    padding-bottom: 83px;
+    padding-bottom: 68px;
   }
   .hero h1 {
-    font-size: clamp(58px, 15.5vw, 77px);
-    margin: 17px 0 25px;
+    font-size: clamp(46px, min(14.5vw, 7svh), 68px);
+    margin: 0 0 19px;
   }
   .eyebrow {
     font-size: 9px;
   }
   .hero .eyebrow {
-    gap: 11px;
+    display: none;
   }
   .hero .eyebrow:before {
     width: 23px;
@@ -1266,24 +1275,24 @@ summary::-webkit-details-marker {
   }
   .slide-controls,
   .look {
-    bottom: 14px;
-    font-size: 10px;
+    bottom: 10px;
+    font-size: 11px;
   }
   .slide-controls {
     gap: 7px;
   }
   .slide-controls i {
-    width: 43px;
+    width: clamp(18px, 7vw, 42px);
   }
   .slide-controls button {
-    min-width: 31px;
+    min-width: 42px;
   }
   .slide-controls svg {
     width: 18px;
   }
   .look {
     gap: 7px;
-    font-size: 9px;
+    font-size: 10px;
     height: 44px;
     right: 6vw;
   }
@@ -1306,7 +1315,7 @@ summary::-webkit-details-marker {
     width: 15px;
   }
   .block-pad {
-    padding-block: 37px 52px;
+    padding-block: 30px 46px;
   }
   .tiles {
     gap: 25px 12px;
@@ -1363,7 +1372,59 @@ summary::-webkit-details-marker {
     margin-bottom: 16px;
   }
   .description h1 {
-    font-size: 46px;
+    font-size: 40px;
+    margin: 8px 0;
+  }
+  /* Keep the purchase action within thumb reach on the product page. */
+  .pdp .buy {
+    position: fixed;
+    z-index: 9;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+  .phone-price {
+    display: block;
+    align-self: center;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .buy .btn {
+    padding-inline: 8px;
+    gap: 6px;
+  }
+  .buy .heart {
+    width: 48px;
+  }
+  body:has(.pdp) {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  html:has(.pdp) {
+    scroll-padding-bottom: 85px;
+  }
+
+  .description .between {
+    margin-top: 18px;
+  }
+  .gallery {
+    display: block;
+  }
+  .thumbs button {
+    width: min(18%, 60px);
+  }
+  .description .piece-copy {
+    margin: 12px 0;
+  }
+
+  input:not([type="checkbox"], [type="radio"]),
+  .tools input[type="search"],
+  .checkout input,
+  .checkout select {
+    font-size: 16px;
   }
   .buy .heart {
     height: 50px;
@@ -1381,7 +1442,7 @@ summary::-webkit-details-marker {
     max-width: 108px;
   }
   .drawer {
-    padding: 20px;
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
   }
   .bag-row img {
     width: 72px;
@@ -1433,6 +1494,46 @@ summary::-webkit-details-marker {
   }
   .foot-end span {
     width: 100%;
+  }
+}
+@media (max-height: 680px) and (max-width: 700px) {
+  .hero {
+    height: clamp(445px, 82svh, 550px);
+  }
+  .hero h1 {
+    font-size: 42px;
+    margin-bottom: 14px;
+  }
+  .hero-text {
+    padding-bottom: 60px;
+  }
+  .hero .light {
+    min-height: 44px;
+  }
+  .slide-controls,
+  .look {
+    bottom: 5px;
+  }
+}
+@media (max-width: 360px) {
+  .hero .look {
+    font-size: 9px;
+    gap: 5px;
+  }
+  .slide-controls {
+    gap: 4px;
+  }
+  .hero .light {
+    min-width: 202px;
+  }
+  .section-heading h2 {
+    font-size: 27px;
+  }
+  .strip {
+    font-size: 8px;
+  }
+  .bag-row img {
+    width: 54px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

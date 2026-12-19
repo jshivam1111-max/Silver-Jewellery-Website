@@ -8,7 +8,7 @@ import {
   Plus,
 } from "lucide-react";
 import { product, imageFor } from "./catalogue";
-import { media } from "./media";
+import { useSwipe } from "./useSwipe";
 import { useStore } from "./store";
 import { home } from "../edit/home.js";
 import { Grid } from "./ProductGrid";
@@ -16,46 +16,36 @@ import { edits } from "./collections.js";
 
 const slides = [
   {
-    img: "arc",
+    img: "muse",
     ...home.firstSlide,
     path: "shop",
-    alt: imageFor("CMP-W01").alt,
   },
   {
-    img: "reed",
+    img: "form",
     ...home.secondSlide,
     path: "men",
-    alt: imageFor("CMP-M01").alt,
   },
 ];
 function HeroImage({ slide }) {
+  const desktop = imageFor(slide.img);
+  const phone = imageFor(slide.img + "-mobile");
   return (
-    <img
-      className="campaign"
-      alt={slide.alt}
-      src={media("./images/" + slide.img + ".webp")}
-      srcSet={
-        globalThis.offlineImages
-          ? undefined
-          : "./images/" +
-            slide.img +
-            "-small.webp 975w, ./images/" +
-            slide.img +
-            ".webp 1536w"
-      }
-      sizes="(max-width: 700px) 975px, 100vw"
-      fetchPriority="high"
-    />
+    <picture>
+      <source media="(max-width: 700px)" srcSet={phone.src} />
+      <img className="campaign" {...desktop} fetchPriority="high" />
+    </picture>
   );
 }
 export function Home() {
   const [active, set] = useState(0);
+  const swipe = useSwipe(() => set((index) => 1 - index));
   const slide = slides[active],
     { open, locale, local } = useStore();
   return (
     <>
       <section
         className="hero"
+        {...swipe}
         aria-label="Featured collections"
         aria-roledescription="carousel"
       >

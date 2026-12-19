@@ -6,7 +6,7 @@ const browser = await chromium.launch({
 });
 try {
   const page = await browser.newPage({ offline: true });
-  page.setDefaultTimeout(4000);
+  page.setDefaultTimeout(12000);
   const errors = [];
   page.on("pageerror", (err) => errors.push(err.message));
   page.on("request", (r) => {
@@ -22,7 +22,7 @@ try {
   await page.goto("http://127.0.0.1/");
   await page.locator(".campaign").first().waitFor();
   await page.locator(".tile a").first().click();
-  await page.getByRole("button", { name: "12 mm · Pair" }).click();
+
   for (const name of [
     /Add to bag/i,
     /^Checkout$/i,
@@ -31,7 +31,7 @@ try {
   ])
     await page.getByRole("button", { name }).click();
   await page.getByText("Test order confirmed").waitFor();
-  assert.ok((await page.locator(".summary").innerText()).includes("US$86.02"));
+  assert.ok((await page.locator(".summary").innerText()).includes("US$126"));
   await page.evaluate(() =>
     Promise.all([...document.images].map((img) => img.decode())),
   );

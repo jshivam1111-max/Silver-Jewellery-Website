@@ -1,0 +1,9 @@
+Install Avela Loom for the first time in a private, unpublished staging copy of my existing site. Save its current version, routes and menus first. Do not publish, change domains, reconnect repositories or enable live services.
+
+Use Avela_Loom_Lovable_v05.zip or the identical files I copied manually. Verify that public/ serves static files from the domain root and that /silver/ is free. If the files are inaccessible, there is a conflict or global routing changes are required, stop and explain before editing anything. Copy the enclosed public/silver/ exactly once. If I already copied these identical files, reuse them.
+
+Keep /silver/index.html as a separate document. Preserve its relative assets, hash routes, editable files in edit/, phone layouts, swipe galleries, fixed purchase bar, preview notice, noindex and simulated checkout. Do not regenerate the store, add a second premium, install packages or import its CSS or scripts into the main app. Preserve existing pages, styles, URLs, metadata, login, analytics, database, cart and checkout. No real data, orders or payments.
+
+Verify that /silver/index.html loads directly before adding one ordinary <a href="/silver/index.html">Silver Jewellery</a> link in each desktop and mobile menu. Match the existing style and order. If it fails, leave navigation untouched.
+
+Test phone widths 320, 390 and 430 first, then tablet and desktop. Check swipes, wishlist, bag quantity and reload /silver/index.html#/product/SJ-N03. In a fresh session with Australian standard delivery and no code, Fold alone totals US$126 and one pair of Pebble twins alone totals US$73.76. Simulate checkout and test Back to main site. Recheck all original pages and the original cart. Report changed files, private preview URLs, checks passed or skipped and rollback steps. Leave staging unpublished.

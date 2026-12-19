@@ -12,12 +12,12 @@ export const shopLinks = [
 ];
 export const edits = {
   shared: {
-    image: imageFor("CMP-S01"),
+    image: imageFor("shared"),
     label: home.sharedTitle,
     note: editorial.shared.text,
   },
   gifts: {
-    image: imageFor("PKG-C01"),
+    image: imageFor("pack"),
     label: home.giftTitle,
     note: editorial.gift,
   },

@@ -1,16 +1,16 @@
 {
-  "revision": 4,
+  "revision": 5,
   "catalogue": {
-    "id": "SJ-E01",
-    "sku": "SJ-E01-01",
-    "stock": 24,
-    "variant": "12 mm · Pair",
+    "id": "SJ-N03",
+    "sku": "SJ-N03-42P3CM",
+    "stock": 8,
+    "variant": "42 / 45 cm",
     "priceMinor": {
-      "USD": 7632,
-      "AUD": 11807,
-      "CAD": 11007,
-      "GBP": 5966,
-      "EUR": 7114
+      "USD": 12600,
+      "AUD": 19479,
+      "CAD": 18190,
+      "GBP": 9846,
+      "EUR": 11771
     }
   },
   "order": {
@@ -22,7 +22,7 @@
       "delivery": "standard",
       "lines": [
         {
-          "sku": "SJ-E01-01",
+          "sku": "SJ-N03-42P3CM",
           "qty": 1
         }
       ]
@@ -30,11 +30,11 @@
   },
   "quote": {
     "units": "USD cents",
-    "subtotal": 7632,
+    "subtotal": 12600,
     "discount": 0,
-    "shipping": 970,
-    "tax": 782,
-    "total": 8602,
+    "shipping": 0,
+    "tax": 1145,
+    "total": 12600,
     "basis": "illustrative 10 percent inclusive, rounded once"
   },
   "reservation": {
@@ -62,7 +62,11 @@
     "origin": "IN",
     "destination": "AU",
     "dispatch": "operator only after paid",
-    "tracking": "synthetic reference"
+    "tracking": "synthetic reference",
+    "standardAUD": 12,
+    "freeFromAUD": 129,
+    "expressAUD": 25,
+    "demoBagLimitAUD": 1000
   },
   "consent": {
     "analytics": false,
@@ -72,13 +76,13 @@
     "event": "purchase",
     "transaction_id": "sample",
     "currency": "USD",
-    "value": 76.32,
+    "value": 126,
     "items": [
       {
-        "item_id": "SJ-E01",
-        "item_variant": "SJ-E01-01",
+        "item_id": "SJ-N03",
+        "item_variant": "SJ-N03-42P3CM",
         "quantity": 1,
-        "price": 76.32
+        "price": 126
       }
     ]
   }

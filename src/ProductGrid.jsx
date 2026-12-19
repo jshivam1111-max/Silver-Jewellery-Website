@@ -1,7 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Heart, ArrowRight } from "lucide-react";
-import { media } from "./media";
 import { useStore } from "./store";
 
 export const link = (p) => "#/product/" + p.id;
@@ -42,8 +41,8 @@ export function Grid({ list }) {
             <div className="picture">
               <img
                 loading="lazy"
-                width="512"
-                height="512"
+                width="623"
+                height="623"
                 src={p.image}
                 alt={p.frames[0].alt}
               />
@@ -51,7 +50,7 @@ export function Grid({ list }) {
                 <img
                   className={"worn " + p.id}
                   loading="lazy"
-                  src={media("./images/" + p.hero + "-small.webp")}
+                  src={p.frames[1].src}
                   alt=""
                 />
               )}

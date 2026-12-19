@@ -1,31 +1,31 @@
-# Avela Loom • USD pricing for review
+# How the prices were set
 
-Pricing snapshot prepared 19 December 2026. First visits use USD, and returning visitors keep their chosen region. Every price below is provisional. The two studies cannot enter the bag.
+SJ11 v01, pricebook.csv, Base scenario, US rows supply the list prices for the four SJ09 pilot designs. Those rows are pricing proposals informed by the SJ06–08 retail research. The instruction to add 20% applies once to each USD list amount, before any optional discount. The old six designs used a different weight model. Adding that markup here would count the premium twice.
 
-## Method
+| Product | US model | × 1.20 | AUD display | SJ11 AU test list | AU free-delivery target |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fold pendant | $105 | $126 | A$194.79 | A$159 | A$113 |
+| Interval curb | $129 | $154.80 | A$239.32 | A$179 | A$126 |
+| Pebble twins, pair | $55 | $66 | A$102.03 | A$79 | A$93 |
+| Pivot bracelet | $95 | $114 | A$176.24 | A$129 | A$107 |
 
-[**MeltValue, Sterling Silver Jewelry Markup Study**](https://meltvalue.com/sterling-silver-jewelry-markup) reports a median retail price of **13.9 times silver melt value** for 1,015 items on 28 November 2026. The [published benchmark CSV](https://github.com/darthanalyst/meltvalue-benchmarks/blob/983202c5b70fdddb6761863b928e8e4668256778/benchmarks/sterling-silver-jewelry-markup-summary.csv) covers Harlembling (138 items, 13.3×) and Ross-Simons (877 items, 14.1×). Attribution under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The figures below are new model calculations using that aggregate. The sample is weighted toward Ross-Simons and covers a mix of designs. Individual comparable products and current direct retailer offers were unavailable.
+The shop uses one price per design. Local currency views are conversions of that USD price. SJ11 separately modelled local price tests, shown above to explain why the Australian display differs. The free-delivery targets are planning thresholds for a 15% post-acquisition margin under the original assumptions. The US threshold for Pebble was $68. At $66 it misses that target by $2. Keep it as a complementary piece and revisit delivery and acquisition before selling. The simulation uses Australia only.
 
-The [18 December currency snapshot](https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@2026.12.18/v1/currencies/usd.json) reports 0.023397514 troy ounces of silver per USD. This implies US$42.739583 per fine troy ounce. The project’s six target weights come from SJ14 v01 product_trace.csv and the original planning inputs. The model assumes the entire target weight is sterling alloy, including the proposed pair for earrings. Actual net metal weights, stone deductions, fineness and manufacturing costs require verification.
+## What the research supports
 
-1. Divide the proposed grams of alloy by 31.1034768 and multiply by 0.925 to estimate fine troy ounces.
-2. Divide by the XAG per USD rate and multiply by 13.9 to estimate benchmark retail.
-3. Apply the requested 20% premium once, then round to the nearest US cent. The benchmark column is displayed to four decimals. Computation uses the full precision.
-4. Convert the resulting USD cents to the selected display currency, rounded once. The fixed rates per USD are 1.54707046 AUD, 1.44223465 CAD, 0.78173536 GBP and 0.93209762 EUR.
+SJ11 comparables.csv compares W-005 at A$229 for an adjustable pendant, W-002 at A$79 for studs, W-006 at A$179 for a bracelet and chains M-002 and M-001 at A$59 and A$499. The products differ in weight, finish, scale and packaging. W-034, W-033, M-030 and M-035 add US context. Reviews and trade weights cannot establish unit sales. No seller images, ratings or reviews appear on our product pages.
 
-| Product | Target g | Model USD | Premium USD | Eligibility |
-| --- | ---: | ---: | ---: | --- |
-| Arc huggies | 3.6 | 63.6034 | 76.32 | Simulated |
-| Tide pendant | 5 | 88.3381 | 106.01 | Simulated |
-| Line bracelet | 8 | 141.3409 | 169.61 | Simulated |
-| Reed chain | 11 | 194.3437 | 233.21 | Simulated |
-| Dawn studs | 2 | 35.3352 | 42.40 | Study only |
-| Dusk signet | 6 | 106.0057 | 127.21 | Study only |
+The currency basis is the ECB reference recorded in SJ11 sources.csv, FX1 on 18 December 2026. For one euro the recorded rates were 1.0704 USD, 1.6548 AUD, 1.5453 CAD, 0.83648 GBP and 98.813 INR. Currency ratios use the workbook's INR per local unit columns. Round once to cents. All 120 Base rows matched the workbook's Orders list and FX values. See prices.csv for the four selected products.
 
-## Margin check before any sales
+## Examples for verification
 
-The premium applies to the model benchmark. It does not guarantee a 20% profit or an increase over each earlier test price. A US shipping scenario with no customer delivery contribution or discounts gives a projected loss of about ₹151 on Arc and ₹2,475 on Dawn. The other four show positive illustrative contribution under that scenario. These estimates use the supplied planning assumptions of ₹180 packaging, ₹1,550 delivery, ₹1,100 border buffer, ₹2,200 acquisition, 5% payment costs, 8% loss allowance and no included US tax. They use 92.30444825 INR per USD and the original assumed unit costs of ₹1,250, ₹1,600, ₹2,100, ₹2,550, ₹850 and ₹1,700 in the table order. All inputs require verification before pricing real orders. US shipping stays disabled.
+- One Fold pendant with standard delivery totals US$126 including US$11.45 illustrative GST. Its AUD equivalent is A$194.79.
+- One pair of Pebble twins costs US$66 plus US$7.76 standard delivery. Two pairs qualify for free standard delivery.
+- The optional EDIT5 code models a 5% discount. Fold with that code and express delivery totals US$119.70 plus US$16.17, or US$135.87.
+- SJ11 uses A$12 standard delivery below A$129 of undiscounted goods. Express at A$25 is a retained SJ17 test option. The shop limits simulated goods to A$1,000 before discount as a conservative boundary for the SJ04 low-value example. This limit cannot determine customs value or actual liability.
 
-## Implementation
+## Commercial limits
 
-The original SJ14 catalogue stays intact for traceability. The final USD prices in `edit/products.js` replace the historical fixtures. The research inputs and conversion rates are in `src/content/pricing.json`. The `src/pricing.js` module converts each final price once and rounds to cents. It adds no extra premium. No network request is made at runtime. The single test destination is Australia. USD and AUD work in the mock, with the same illustrative Australian GST treatment. Shipping and the free-delivery threshold are calculated from the existing AUD schedule. The optional hosted test adapter remains AUD-only. To refresh this snapshot, review the rates and verified metal weights, update the basis, final USD amounts in `edit/products.js` and expected totals, and rerun the full test suite before repackaging.
+SJ10 cost estimates are assumptions. SJ11 modelled a loss of INR 89,663.94 for the base 48-shipment year before this pricing change. That result belongs to the original scenario. No new demand, margin or revenue forecast follows from an increase in price. Recheck the supplier quote, authorised identity, final weight, insured freight, local tax, returns provision and payment settlement before accepting orders.
+
+To edit, change the final priceUSD in edit/products.js. The app never adds a premium at runtime. The reference prices in src/content/pricing.json document this release. Update the reference, expected test totals and guide together for the next approved price change.

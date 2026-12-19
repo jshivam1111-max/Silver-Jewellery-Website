@@ -9,7 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--test", action="store_true", help="Exercise the extracted ZIP in a temporary parent site")
-parser.add_argument("--out", type=Path, default=ROOT / "release/Avela_Loom_Lovable_v04.zip")
+parser.add_argument("--out", type=Path, default=ROOT / "release/Avela_Loom_Lovable_v05.zip")
 args = parser.parse_args()
 out = args.out.resolve()
 npm = "npm.cmd" if os.name == "nt" else "npm"

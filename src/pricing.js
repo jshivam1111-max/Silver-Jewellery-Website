@@ -24,8 +24,10 @@ export function shippingRates(currency) {
   if (!canSimulate(currency)) return null;
   const rate = currency === "USD" ? 1 / basis.unitsPerUSD.AUD : 1;
   return {
-    standard: Math.round(1500 * rate),
+    // Conservative limit for the small-parcel demo, not a customs valuation.
+    maxItemsValue: Math.round(100000 * rate),
+    standard: Math.round(1200 * rate),
     express: Math.round(2500 * rate),
-    freeFrom: Math.round(20000 * rate),
+    freeFrom: Math.round(12900 * rate),
   };
 }

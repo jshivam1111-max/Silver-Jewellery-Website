@@ -16,12 +16,15 @@ P10,2026-12-18,ACCC,AU,https://www.accc.gov.au/consumers/buying-products-and-ser
 P11,2026-12-18,ATO,AU,https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-on-imported-goods-and-services/how-to-charge-gst/if-you-are-a-merchant,GST review,Starter source only
 A01,2026-12-19,Generated for review,All,public/images/,AI concept photography for one demo only,Sample match and commercial approval pending
 T01,2026-12-19,Local test runner,AU,tests/ and package-lock.json,Executable test evidence,Mock only
-R01,2026-11-28,MeltValue,US,https://meltvalue.com/sterling-silver-jewelry-markup,CC BY 4.0 sterling median 13.9x on 1015 items,Published summary in R02
-R02,2026-11-28,MeltValue,US,https://github.com/darthanalyst/meltvalue-benchmarks/blob/983202c5b70fdddb6761863b928e8e4668256778/benchmarks/sterling-silver-jewelry-markup-summary.csv,Median and sample counts,Read from pinned CSV
-R03,2026-12-18,Fawaz Ahmed currency API,All,https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@2026.12.18/v1/currencies/usd.json,USD XAG and FX inputs,Read dated snapshot and checked against latest
-R04,2026-12-19,SJ14 v01,All,deliverables/product_trace.csv,Target grams and unit costs,Assumptions only
 R05,2026-12-19,Founder,All,Current request,20 percent premium over researched price,Applied once before cent rounding
 U05,2026-12-19,Founder,All,First installation and manual edits,Keep existing pages and supply readable source and Lovable packages,No access to existing Lovable site
-U06,2026-12-19,SJ12 to SJ14,All,Brand media and catalogue v01,Visual references and product IDs,Earlier available records under review
-U07,2026-12-19,SJ15 to SJ19,AU,Platform v01 and storefront to quality v02,Development baseline and sample pricing,Earlier available records under review
+U06,2026-12-19,SJ12 to SJ14,All,Brand media and catalogue v01,Identity and art direction,Replaced provisional catalogue using SJ09
+U07,2026-12-19,SJ15 to SJ19,AU,Platform v01 and storefront to quality v02,Development baseline,Compared versions and refreshed checkout fixtures
 T02,2026-12-19,Integration tests,All,tests/integration.mjs,Existing site simulation and editing plain modules,Local Vite host only
+R06,2026-12-19,SJ01 to SJ05 v01,IN-AU,brief.md and design_research_brief.md and policy_requirements.md and lane_costs.csv,Project boundaries and AU gate,Provisional
+R07,2026-12-19,SJ06 to SJ08 v01,Multi,references.csv and rights.csv,111 records and 105 eligible comparisons,Link only
+R08,2026-12-19,SJ09 v01,All,sku_master.csv and variant_map.csv and technical_briefs/,12 designs and four pilot SKUs,No approved units
+R09,2026-12-19,SJ10 v01,IN,cost_snapshot.csv,Component cost estimates,No supplier quote
+R10,2026-12-19,SJ11 v01,US-AU,pricebook.csv and comparables.csv and model.xlsx and decision_memo.pdf,US test list and AU delivery,Checked against workbook
+R11,2026-12-18,ECB via SJ11 FX1,Multi,https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html,Cross rates from SJ11 workbook,Snapshot supplied with project
+T03,2026-12-19,Local Chromium,All,tests/mobile.mjs,Five touch profiles,Emulation
