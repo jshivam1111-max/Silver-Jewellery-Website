@@ -1,0 +1,121 @@
+export const pages = {
+  about: [
+    "Our story",
+    [
+      "A study in everyday silver",
+      "Avela Loom is a working name for a collection taking shape in India. We start with the way a piece sits on the body. A hoop follows the ear. A bracelet falls flat against the wrist. A pendant moves with your breath.",
+    ],
+    [
+      "The first sketches",
+      "Four pieces form our opening edit, with two more still in study. The images are AI-generated concepts. Final finishes, dimensions, silver content and manufacturing origin await sample checks.",
+    ],
+  ],
+  faq: [
+    "Frequently asked questions",
+    [
+      "Can I place an order?",
+      "This is a preview. You can save pieces, try the bag and simulate checkout using sample data. No money changes hands and nothing ships.",
+    ],
+    [
+      "How do I find my fit?",
+      "Compare the listed measurements with a favourite piece laid flat. Measure wearable length including its clasp. The proposed earring diameter is measured across the outside.",
+    ],
+    [
+      "Can I shop from outside Australia?",
+      "Browse five illustrative price lists. Checkout currently simulates Australia in Australian dollars only.",
+    ],
+    [
+      "Can I send a gift?",
+      "Explore the gift edit and save a shortlist. Gift packaging and delivery dates are still to be confirmed.",
+    ],
+  ],
+  shipping: [
+    "Shipping & total cost",
+    [
+      "Australia · test destination",
+      "The proposed route is from India to Australia. Standard delivery in the demo costs A$15, waived from A$200 after discounts. Express costs A$25. Neither option has a confirmed delivery date or carrier.",
+    ],
+    [
+      "Taxes & duties",
+      "The demo includes a 10% GST example in its total. We have not confirmed GST registration, import fees or who pays duties. No parcels can be ordered until the full delivered cost and dispatch terms have been agreed.",
+    ],
+    [
+      "Elsewhere",
+      "USD, CAD, GBP and EUR are example price lists only. Shipping to these destinations is closed.",
+    ],
+  ],
+  returns: [
+    "Returns & cancellations",
+    [
+      "Change of mind",
+      "The return window, return address, postage costs and any hygiene conditions are under review. Please do not send any goods. No voluntary return offer is active.",
+    ],
+    [
+      "Damaged or incorrect goods",
+      "For a future order, keep the packaging and order reference and report the problem to the seller. Depending on the issue, consumer rights may include a repair, replacement or refund. Nothing here limits mandatory rights, including applicable Australian consumer guarantees.",
+    ],
+    [
+      "Cancellations",
+      "Cancel a pending simulation on the payment screen. Real cancellation cutoffs and refund timing still need confirmation.",
+    ],
+  ],
+  care: [
+    "Silver care & warranty",
+    [
+      "Looking after your pieces",
+      "Keep pieces dry and separate, away from perfume and cleaning agents. Wipe gently with a soft cloth after wear. Ask a jeweller before using a dip or polishing a stone setting.",
+    ],
+    [
+      "Warranty",
+      "No additional warranty has been confirmed. Any future warranty will sit alongside applicable consumer rights. Silver grade, finish and care instructions must be confirmed for each piece.",
+    ],
+  ],
+  terms: [
+    "Terms of use",
+    [
+      "Preview only",
+      "These prices and illustrations are for exploring the collection. Simulations create no sale, shipment or payment. All stock and delivery figures are examples.",
+    ],
+    [
+      "Seller details",
+      "Legal identity, registration, principal address, dispute process, governing law and customer support must be confirmed before any sale.",
+    ],
+  ],
+  privacy: [
+    "Privacy & cookies",
+    [
+      "On this device",
+      "The preview remembers your currency, bag, wishlist, test order references and preferences in this browser. Clear site data to erase local records. Use only the built-in sample customer.",
+    ],
+    [
+      "Your choices",
+      "Optional analytics and marketing are off by default. If allowed, a local event log simulates measurement. No advertising pixels or analytics providers receive data. Changing preferences clears the optional log.",
+    ],
+    [
+      "Order testing",
+      "The static version stores test orders on this device. In connected test mode, the service stores simulated order lines, amounts, statuses and random identifiers. A configured payment sandbox may receive an order reference, currency and total. Operator identity, retention and rights contact are pending.",
+    ],
+  ],
+  accessibility: [
+    "Accessibility",
+    [
+      "Using this shop",
+      "Use Tab to reach controls, Enter to follow links and Escape to close panels. The shop follows reduced motion settings and supports keyboard navigation.",
+    ],
+    [
+      "Support",
+      "An accessible contact channel is awaiting confirmation. Screen-reader testing with customers is still required.",
+    ],
+  ],
+  contact: [
+    "Contact",
+    [
+      "Customer care",
+      "Our inbox and business address are not yet confirmed. Please do not share personal or payment details. The FAQ and size notes are available during the preview.",
+    ],
+    [
+      "Order help",
+      "The order status page shows the last simulation saved on this device. For privacy, there is no public order lookup.",
+    ],
+  ],
+};

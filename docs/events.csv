@@ -1,0 +1,9 @@
+Trigger,GA4,Meta,Value,Key
+Product opening SKU,view_item,ViewContent,List price,Random UUID
+Save piece,add_to_wishlist,AddToWishlist,List price,Random UUID
+Add,add_to_cart,AddToCart,Quantity delta times list,Random UUID
+Reduce,remove_from_cart,none,Quantity delta times list,Random UUID
+Open bag,view_cart,none,Displayed items,Random UUID
+Start checkout,begin_checkout,InitiateCheckout,Displayed items before delivery,Random UUID
+Confirmed mock receipt,purchase,Purchase,Discounted goods AUD,Order ID and event
+View newly refunded receipt,refund,none,Refunded cents divided by 100,Order and refund reference

@@ -1,0 +1,64 @@
+{
+  "revision": 1,
+  "catalogue": {
+    "id": "SJ-E01",
+    "sku": "SJ-E01-01",
+    "stock": 24,
+    "prices": { "AUD": 119 },
+    "variant": "12 mm · Pair"
+  },
+  "order": {
+    "method": "POST /api/orders",
+    "body": {
+      "market": "AU",
+      "currency": "AUD",
+      "coupon": "",
+      "delivery": "standard",
+      "lines": [{ "sku": "SJ-E01-01", "qty": 1 }]
+    }
+  },
+  "quote": {
+    "units": "AUD cents",
+    "subtotal": 11900,
+    "discount": 0,
+    "shipping": 1500,
+    "tax": 1218,
+    "total": 13400,
+    "basis": "illustrative 10 percent inclusive, rounded once"
+  },
+  "reservation": {
+    "state": "pending",
+    "holdSeconds": 1200,
+    "stockReleasedOn": ["expired", "cancelled", "declined"]
+  },
+  "payment": {
+    "handoff": "Razorpay test payment link or local simulation",
+    "event": "payment_link.paid",
+    "verification": "X-Razorpay-Signature on the original request body, then match link, reference, amount and currency"
+  },
+  "status": {
+    "method": "POST /api/status",
+    "body": { "id": "sample", "token": "opaque example" }
+  },
+  "shipping": {
+    "origin": "IN",
+    "destination": "AU",
+    "dispatch": "operator only after paid",
+    "tracking": "synthetic reference"
+  },
+  "consent": { "analytics": false, "marketing": false },
+  "analytics": {
+    "event": "purchase",
+    "transaction_id": "sample",
+    "currency": "AUD",
+    "value": 119,
+    "items": [
+      {
+        "item_id": "SJ-E01",
+        "item_variant": "SJ-E01-01",
+        "quantity": 1,
+        "price": 119
+      }
+    ]
+  }
+}

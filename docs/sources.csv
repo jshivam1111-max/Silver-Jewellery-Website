@@ -1,0 +1,18 @@
+ID,Date,Publisher,Market,Reference,Used for,Verification
+U01,2026-12-19,Founder,All,Current request and Silver Jewellery kit v2,Scope SJ15–19 only and transferable repository,Received
+U02,2026-12-19,Founder,All,00_transfer/Starting_record_only.txt and 00_Master_Context.txt,Budget INR 600000 and provisional starting record r0,Received
+U03,2026-12-18,Starter plan,AU,03_planning/planning_inputs.json and business plan pp 12–13,Constraints and assumptions including 5 percent gross gateway plus FX and 10 percent tax fixture,Provisional
+U04,2026-12-19,Starter shop,All,04_store_preview/catalogue.js,SJ-E01 SJ-N01 SJ-B01 SJ-N02 SJ-E02 SJ-R01 and test lists,Provisional
+P01,2026-12-19,Razorpay,IN,https://github.com/razorpay/razorpay-node/blob/master/documents/paymentLink.md,Link payload and minor units currency reference and expiration,Read official GitHub file
+P02,2026-12-19,Razorpay,IN,https://github.com/razorpay/razorpay-node/blob/master/lib/utils/razorpay-utils.js,Raw webhook signature convention,Read official GitHub file
+P03,2026-12-19,Razorpay,IN,https://github.com/razorpay/razorpay-woocommerce/blob/master/readme.txt,India plugin international capability and stated no gateway setup or monthly fee,Read official GitHub file and account terms unverified
+P04,2026-12-19,WooCommerce,All,https://github.com/woocommerce/woocommerce/blob/trunk/plugins/woocommerce/readme.txt,Free core and owner data access,Read official GitHub file
+P05,2026-12-19,Shopify,All,https://github.com/Shopify/storefront-api-learning-kit,Storefront API and public data boundary,Read official GitHub file
+P06,2026-12-19,Shopify,IN,https://www.shopify.com/in/pricing,Plan price and fees,Destination blocked and no quote used
+P07,2026-12-19,Razorpay,IN,https://razorpay.com/pricing/,Gateway rates,Destination blocked and no quote used
+P08,2026-12-19,WooCommerce,IN,https://woocommerce.com/pricing/,Hosting and extension estimates,Destination blocked and no quote used
+P09,2026-12-19,Lovable,All,https://docs.lovable.dev/llms.txt,Import and deployment path,Destination blocked and not verified
+P10,2026-12-18,ACCC,AU,https://www.accc.gov.au/consumers/buying-products-and-services/consumer-rights-and-guarantees,Consumer guarantee review,Starter source only
+P11,2026-12-18,ATO,AU,https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-on-imported-goods-and-services/how-to-charge-gst/if-you-are-a-merchant,GST review,Starter source only
+A01,2026-12-19,Generated for review,All,public/images/,AI concept photography for one demo only,Sample match and commercial approval pending
+T01,2026-12-19,Local test runner,AU,tests/ and package-lock.json,Executable test evidence,Mock only

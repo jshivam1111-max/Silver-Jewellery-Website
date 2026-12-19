@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*.log
+*.sqlite*
+evidence/
+.DS_Store
+offline/

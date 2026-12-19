@@ -1,0 +1,7 @@
+Region,Choice,GA4 simulation,Meta simulation,Transmission,Withdrawal
+All,New visitor,off,off,none,Footer choices
+All,Reject,off,off,none,Buffer cleared
+All,Analytics only,on,off,none,Buffer cleared on change
+All,Marketing only,off,on,none,Buffer cleared on change
+All,Allow both,on,on,none,Buffer cleared on change
+All,Withdraw,off,off,none,Buffer cleared

@@ -1,0 +1,7 @@
+Record,Storage,Actual retention,Review requirement
+Bag and wishlist and currency,Local device,Until changed or cleared,Set production expiry
+Preference flags,Local device,Until changed or cleared,Consent proof and renewal policy
+Optional test log,Local device,Until preference change or cleared,No export and no providers
+Mock order and reference,Local device,Until cleared,Use synthetic fixtures only
+Service ledger and token digest,SQLite,Until operator retires test database,Purge after test and adopt lawful production schedule
+Provider test records,Provider account,Unknown,Review provider contract and deletion
