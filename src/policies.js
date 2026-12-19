@@ -20,7 +20,7 @@ export const pages = {
     ],
     [
       "Can I shop from outside Australia?",
-      "Browse five illustrative price lists. Checkout currently simulates Australia in Australian dollars only.",
+      "Choose any of five display currencies. The mock checkout uses a sample Australian address and shows totals in US or Australian dollars.",
     ],
     [
       "Can I send a gift?",
@@ -31,7 +31,7 @@ export const pages = {
     "Shipping & total cost",
     [
       "Australia · test destination",
-      "The proposed route is from India to Australia. Standard delivery in the demo costs A$15, waived from A$200 after discounts. Express costs A$25. Neither option has a confirmed delivery date or carrier.",
+      "The proposed route is from India to Australia. The demo uses standard delivery of US$9.70 (A$15), waived from US$129.28 (A$200) after discounts. Express costs US$16.16 (A$25). Neither option has a confirmed delivery date or carrier.",
     ],
     [
       "Taxes & duties",
@@ -39,7 +39,7 @@ export const pages = {
     ],
     [
       "Elsewhere",
-      "USD, CAD, GBP and EUR are example price lists only. Shipping to these destinations is closed.",
+      "US dollars are the default display currency. The simulation has no US shipping option. CAD, GBP and EUR are for browsing only.",
     ],
   ],
   returns: [

@@ -110,6 +110,9 @@ editorial = dict(intro=entries("Homepage")[0][1], gift=sections["Choosing a gift
                  faq=entries("Trust, care and questions"))
 for key, (heading, text) in zip(["women", "men", "shared"], entries("Collections"), strict=True):
     editorial[key] = dict(title=heading.split(" / ")[1], text=text)
+editorial["faq"] = [[q, a.replace("simulated checkout in Australian dollars",
+                                  "simulated checkout in US or Australian dollars")]
+                    for q, a in editorial["faq"]]
 files[CONTENT / "editorial.json"] = encode(editorial)
 
 CONTENT.mkdir(exist_ok=True)

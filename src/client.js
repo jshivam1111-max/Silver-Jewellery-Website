@@ -50,7 +50,7 @@ export async function finish(key, type) {
     return applyEvent(
       d,
       key.id,
-      { type, id: crypto.randomUUID(), amount: o.total, currency: "AUD" },
+      { type, id: crypto.randomUUID(), amount: o.total, currency: o.currency },
       Date.now(),
     );
   });

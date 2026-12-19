@@ -3,11 +3,13 @@ import { useForm } from "react-hook-form";
 import { ArrowRight, Check, RefreshCw } from "lucide-react";
 import { useStore, go } from "./store";
 import { variant, money } from "./catalogue";
+import { shippingRates } from "./pricing";
 import { quote } from "./commerce";
 import { start, finish, getStatus, service } from "./client";
 import { Empty } from "./shop";
 export function Summary({ order }) {
   if (!order) return null;
+  const format = (amount) => money(amount, order.currency);
   return (
     <section className="summary">
       <h2>Order summary</h2>
@@ -19,34 +21,37 @@ export function Summary({ order }) {
             <br />
             <small>{variant(i.sku).variant}</small>
           </span>
-          {money(i.unit * i.qty)}
+          {format(i.unit * i.qty)}
         </div>
       ))}
       <div className="between">
-        Subtotal <span>{money(order.subtotal)}</span>
+        Subtotal <span>{format(order.subtotal)}</span>
       </div>
       {!!order.discount && (
         <div className="between">
-          Discount <span>−{money(order.discount)}</span>
+          Discount <span>−{format(order.discount)}</span>
         </div>
       )}
       <div className="between">
-        Delivery <span>{money(order.shipping)}</span>
+        Delivery <span>{format(order.shipping)}</span>
       </div>
       <div className="between">
-        <strong>Total · AUD</strong>
-        <strong>{money(order.total)}</strong>
+        <strong>Total · {order.currency}</strong>
+        <strong>{format(order.total)}</strong>
       </div>
       <p>
-        Includes {money(order.tax)} example GST. Import charges and delivery
+        Includes {format(order.tax)} example GST. Import charges and delivery
         dates are unconfirmed.
       </p>
     </section>
   );
 }
 export function Checkout() {
-  const { lines, currency, setLocale, open, track, remember, recent } =
+  const { lines, currency, setLocale, open, track, remember, recent, route } =
     useStore();
+  // Only the explicit retry path restores choices. Always reprice the current bag.
+  const retry = route[1] === "retry" && recent?.currency === currency;
+  const applied = retry && recent.coupon === "EDIT10" ? "EDIT10" : "";
   const {
     register,
     watch,
@@ -55,14 +60,14 @@ export function Checkout() {
   } = useForm({
     defaultValues: {
       market: "AU",
-      delivery: "standard",
-      code: "",
+      delivery: retry && recent.delivery === "express" ? "express" : "standard",
+      code: applied,
       postcode: "2000",
     },
   });
   const [err, setErr] = useState("");
   const [pending, setPending] = useState(false);
-  const [coupon, setCoupon] = useState(""),
+  const [coupon, setCoupon] = useState(applied),
     [couponErr, setCouponErr] = useState("");
   const [market, delivery, code] = watch(["market", "delivery", "code"]);
   useEffect(() => {
@@ -72,6 +77,7 @@ export function Checkout() {
         .then((o) => setPending(o?.state === "pending"))
         .catch(() => {});
   }, []);
+  const rates = shippingRates(currency);
   const payload = { market, lines, delivery, currency, coupon };
   let order, problem;
   try {
@@ -84,7 +90,7 @@ export function Checkout() {
   const submit = async () => {
     try {
       const { order: created, token, url } = await start(payload);
-      remember({ id: created.id, token });
+      remember({ id: created.id, token, delivery, currency, coupon });
       if (url) {
         location.assign(url);
         return;
@@ -98,15 +104,20 @@ export function Checkout() {
     <section className="block-pad checkout">
       <div className="eyebrow">Preview · No real orders</div>
       <h1>Checkout</h1>
-      {currency !== "AUD" ? (
+      {!rates ? (
         <div className="narrow">
           <p>
-            Only Australian checkout is available in this simulation. Switch
-            from {currency} to AUD to review the separate Australian price list.
+            The Australian checkout simulation uses USD or AUD. Choose a
+            currency to review your total before continuing.
           </p>
-          <button className="btn" onClick={() => setLocale("en-AU")}>
-            Review in AUD <ArrowRight />
-          </button>
+          <div className="actions">
+            <button className="btn" onClick={() => setLocale("en-US")}>
+              Review in USD <ArrowRight />
+            </button>
+            <button className="btn outline" onClick={() => setLocale("en-AU")}>
+              Review in AUD <ArrowRight />
+            </button>
+          </div>
         </div>
       ) : (
         <div className="check-grid">
@@ -164,7 +175,8 @@ export function Checkout() {
                       value="standard"
                       {...register("delivery")}
                     />{" "}
-                    Standard · $15 or free from $200
+                    Standard · {money(rates.standard, currency)} or free from{" "}
+                    {money(rates.freeFrom, currency)}
                   </label>
                   <label>
                     <input
@@ -172,7 +184,7 @@ export function Checkout() {
                       value="express"
                       {...register("delivery")}
                     />{" "}
-                    Express · $25
+                    Express · {money(rates.express, currency)}
                   </label>
                 </fieldset>
                 <div className="coupon">
@@ -338,16 +350,19 @@ export function Status() {
             ) : order.paidAt ? (
               <>
                 <p>
-                  Test receipt · {money(order.total)} AUD{" "}
+                  Test receipt · {money(order.total, order.currency)}{" "}
+                  {order.currency}{" "}
                   {order.tracking && " · Tracking " + order.tracking}
                 </p>
-                {!!order.refunded && <p>Refunded {money(order.refunded)}</p>}
+                {!!order.refunded && (
+                  <p>Refunded {money(order.refunded, order.currency)}</p>
+                )}
                 <a href="#/shop" className="btn">
                   Continue shopping
                 </a>
               </>
             ) : (
-              <a className="btn" href="#/checkout">
+              <a className="btn" href="#/checkout/retry">
                 Try checkout again
               </a>
             )}

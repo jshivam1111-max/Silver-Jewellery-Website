@@ -1,11 +1,12 @@
+import { canSimulate, shippingRates } from "./pricing.js";
 import { products, variant } from "./catalogue.js";
 export function requireValue(condition, message) {
   if (!condition) throw new Error(message);
 }
 export function quote({ lines, market, currency, coupon = "", delivery }) {
   requireValue(
-    market === "AU" && currency === "AUD",
-    "Only Australian checkout in AUD is available in this preview.",
+    market === "AU" && canSimulate(currency),
+    "The Australian simulation supports USD and AUD.",
   );
   requireValue(
     ["standard", "express"].includes(delivery),
@@ -28,12 +29,17 @@ export function quote({ lines, market, currency, coupon = "", delivery }) {
       "Check the variant and available quantity.",
     );
     seen.add(sku);
-    return { sku, qty, unit: p.prices.AUD * 100 };
+    return { sku, qty, unit: p.priceMinor[currency] };
   });
   const subtotal = items.reduce((s, i) => s + i.qty * i.unit, 0);
   const discount = coupon ? Math.round(subtotal / 10) : 0;
+  const rates = shippingRates(currency);
   const shipping =
-    delivery === "express" ? 2500 : subtotal - discount >= 20000 ? 0 : 1500;
+    delivery === "express"
+      ? rates.express
+      : subtotal - discount >= rates.freeFrom
+        ? 0
+        : rates.standard;
   const total = subtotal - discount + shipping;
   return {
     items,

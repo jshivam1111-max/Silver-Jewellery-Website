@@ -39,12 +39,12 @@ test("pricing ignores supplied unit prices, delivery charge, total, tax and disc
   });
   assert.deepEqual(
     [o.total, o.tax, o.discount, o.shipping],
-    [13400, 1218, 0, 1500],
+    [13307, 1210, 0, 1500],
   );
 });
 test("discount, inclusive GST rounding and free delivery threshold", () => {
   const a = quote({ ...body, coupon: "EDIT10", delivery: "express" });
-  assert.deepEqual([a.discount, a.total, a.tax], [1190, 13210, 1201]);
+  assert.deepEqual([a.discount, a.total, a.tax], [1181, 13126, 1193]);
   assert.equal(quote({ ...body, lines: [{ sku, qty: 2 }] }).shipping, 0);
   for (const patch of [
     { market: "UK" },
@@ -57,7 +57,7 @@ test("discount, inclusive GST rounding and free delivery threshold", () => {
 test("all opening sizes, both drafts, duplicate lines and tampered quantities", () => {
   for (const p of products) {
     const order = { ...body, lines: [{ sku: p.sku, qty: 1 }] };
-    if (p.sku) assert.equal(quote(order).subtotal, p.prices.AUD * 100);
+    if (p.sku) assert.equal(quote(order).subtotal, p.priceMinor.AUD);
     else assert.throws(() => quote(order));
   }
   for (const list of [
@@ -117,7 +117,7 @@ test("courier export, tracking, return, partial and final refund plus inspected 
   op("refund", 3000);
   assert.equal(o.refunded, 3000);
   assert.throws(() => op("refund", 11000, "too-much"));
-  op("refund", 10400, "rest");
+  op("refund", 10307, "rest");
   assert.equal(o.state, "refunded");
   assert.throws(() => op("restock", "unchecked"));
   op("restock", "inspected");
@@ -170,7 +170,7 @@ test("HTTP order privacy, service pricing and disabled webhook", async (t) => {
   const {
     data: { order, token },
   } = await post("orders", { ...body, total: 1 });
-  assert.equal(order.total, 13400);
+  assert.equal(order.total, 13307);
   assert.ok(!order.digest);
   assert.equal((await post("status", { id: order.id })).status, 400);
   assert.equal(
@@ -207,8 +207,8 @@ test("hosted adapter with injected response and signed synthetic notifications",
   const entity = {
     reference_id: order.id,
     id: "fixture",
-    amount: 13400,
-    amount_paid: 13400,
+    amount: 13307,
+    amount_paid: 13307,
     status: "paid",
     currency: "AUD",
   };
@@ -253,7 +253,7 @@ test("cold ledger snapshot restores a paid order and preserves duplicate protect
     const db = ledger(original);
     const e = {
       type: "paid",
-      amount: 13400,
+      amount: 13307,
       currency: "AUD",
       id: "mock-provider-1",
     };
@@ -273,4 +273,46 @@ test("cold ledger snapshot restores a paid order and preserves duplicate protect
   } finally {
     rmSync(temp, { recursive: true });
   }
+});
+
+test("USD simulation quotes in cents, respects the AU destination and preserves order currency", async (t) => {
+  const usd = { ...body, currency: "USD" };
+  const q = quote(usd);
+  assert.deepEqual(
+    [q.subtotal, q.shipping, q.total, q.tax],
+    [7632, 970, 8602, 782],
+  );
+  assert.equal(quote({ ...usd, lines: [{ sku, qty: 2 }] }).shipping, 0);
+  const promo = quote({ ...usd, coupon: "EDIT10", delivery: "express" });
+  assert.deepEqual(
+    [promo.discount, promo.shipping, promo.total, promo.tax],
+    [763, 1616, 8485, 771],
+  );
+  assert.throws(() => quote({ ...usd, market: "US" }));
+  const post = await serve(t);
+  const {
+    data: { order, token },
+  } = await post("orders", usd);
+  assert.equal(order.total, 8602);
+  const receipt = await post("simulate", { id: order.id, token, type: "paid" });
+  assert.equal(receipt.data.currency, "USD");
+  assert.equal(receipt.data.state, "paid");
+  const provider = await serve(t, env, () =>
+    assert.fail("USD must stay in the mock"),
+  );
+  assert.equal((await provider("orders", usd)).status, 400);
+});
+
+test("historical receipt analytics use the original amount when list prices change", () => {
+  const { o, send } = fresh();
+  send("paid");
+  const past = {
+    ...o,
+    items: [{ sku, qty: 1, unit: 11900 }],
+    subtotal: 11900,
+    total: 13400,
+  };
+  const [ev] = record([], { analytics: true }, "purchase", lines, "AUD", past);
+  assert.equal(ev.items[0].price, 119);
+  assert.equal(ev.value, 119);
 });

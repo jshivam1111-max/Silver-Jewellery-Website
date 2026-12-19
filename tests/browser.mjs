@@ -3,7 +3,7 @@ import { preview } from "vite";
 import { strict as assert } from "node:assert";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { makeServer } from "../server/app.mjs";
-import { products } from "../src/catalogue.js";
+import { money, products } from "../src/catalogue.js";
 import { regions, copyFor } from "../src/regions.js";
 import metadata from "../src/content/metadata.json" with { type: "json" };
 import guides from "../src/content/guides.json" with { type: "json" };
@@ -133,6 +133,11 @@ try {
     assert.match(snapshot, /heading.*Silver/);
     assert.match(snapshot, /Explore the collection/i);
     assert.equal(await page.title(), metadata.home.page_title);
+    assert.equal(await page.locator("footer select").inputValue(), "en-US");
+    assert.equal(
+      await page.locator(".tile-details span").first().textContent(),
+      "US$76.32",
+    );
     assert.match(
       await page.locator("header .logo img").getAttribute("src"),
       /^data:image\/svg/,
@@ -141,13 +146,14 @@ try {
       await page.locator("footer select").selectOption(locale);
       const code = copyFor(locale).currency;
       await fit();
-      const expected = products[0].prices[code];
-      assert.match(
+      const expected = money(products[0].priceMinor[code], code);
+      assert.equal(
         await page.locator(".tile-details span").first().textContent(),
-        new RegExp(String(expected)),
+        expected,
       );
     }
     await fit();
+    await page.locator("footer select").selectOption("en-US");
     await shot("home");
     await audit("home");
     const perf = await page.evaluate(() => [
@@ -332,7 +338,7 @@ try {
     await page.reload();
     await btn(/Shopping bag, 1/).click();
     await btn(/Checkout$/i).click();
-    await btn(/Review in AUD/i).click();
+    await btn(/Review in USD/i).click();
     await page.getByLabel("Destination").selectOption("GB");
     assert.ok(await btn(/Continue to test payment/i).isDisabled());
     await page.getByLabel("Destination").selectOption("AU");
@@ -343,7 +349,9 @@ try {
     await page.getByLabel("Discount code").fill("EDIT10");
     await btn("Apply").click();
     await page.getByLabel(/Express/).check();
-    assert.match(await page.locator(".summary").innerText(), /132.10/);
+    assert.ok(
+      (await page.locator(".summary").innerText()).includes("US$84.85"),
+    );
     await fit();
     await shot("checkout");
     await audit("checkout");
@@ -351,16 +359,34 @@ try {
     await btn(/Simulate decline/i).click();
     await page.getByText("Payment declined", { exact: true }).waitFor();
     await btnOrLink("Try checkout again");
+    await page.locator(".summary").waitFor();
+    assert.ok(
+      (await page.locator(".summary").innerText()).includes("US$84.85"),
+    );
+    assert.equal(await page.getByLabel("Discount code").inputValue(), "EDIT10");
     await btn(/Continue to test payment/i).click();
     await btn(/Cancel checkout/i).click();
     await page.getByText("Checkout cancelled").waitFor();
     await btnOrLink("Try checkout again");
+    await page.locator(".summary").waitFor();
+    assert.ok(
+      (await page.locator(".summary").innerText()).includes("US$84.85"),
+    );
+    assert.equal(await page.getByLabel("Discount code").inputValue(), "EDIT10");
     await btn(/Continue to test payment/i).click();
     await btn(/Simulate success/i).click();
     await page.getByText("Test order confirmed").waitFor();
     await page.reload();
     await page.getByText("Test order confirmed").waitFor();
     assert.equal((await logs()).filter((i) => i.ga4 === "purchase").length, 1);
+    const purchase = (await logs()).find((e) => e.ga4 === "purchase");
+    assert.deepEqual(
+      [purchase.currency, purchase.value, purchase.shipping],
+      ["USD", 68.69, 16.16],
+    );
+    assert.ok(
+      (await page.locator(".summary").innerText()).includes("US$84.85"),
+    );
     assert.ok(!JSON.stringify(await logs()).includes("@"));
     await btn("Privacy choices").click();
     await btn("Reject optional").click();

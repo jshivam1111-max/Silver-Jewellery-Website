@@ -52,14 +52,14 @@ test("SJ14 keeps six records unpublished and only four AU mock variants can be q
     assert.equal(row.preview_path, "/silver/index.html#/product/" + p.id);
     assert.equal(row.markets.length, 9);
     assert.deepEqual(
-      Object.keys(p.prices).sort(),
+      Object.keys(p.priceMinor).sort(),
       Object.keys(currencies).sort(),
     );
     for (const entry of row.markets) {
       assert.equal(entry.price_minor, null);
       assert.equal(entry.allowed_to_sell, false);
       assert.equal(entry.allowed_to_publish, false);
-      assert.equal(entry.fixture_price_minor, p.prices[entry.currency] * 100);
+      assert.ok(Number.isSafeInteger(p.priceMinor[entry.currency]));
       const payload = {
         lines: [{ sku: row.variant_id, qty: 1 }],
         market: entry.market,
@@ -68,7 +68,7 @@ test("SJ14 keeps six records unpublished and only four AU mock variants can be q
       };
       if (entry.allow_local_simulation) {
         assert.equal(entry.market, "AU");
-        assert.equal(quote(payload).subtotal, entry.fixture_price_minor);
+        assert.equal(quote(payload).subtotal, p.priceMinor.AUD);
         eligible++;
       } else assert.throws(() => quote(payload));
     }
@@ -119,4 +119,22 @@ test("the three guides and fifteen metadata records point to known content", () 
       else assert.ok(fragment.text && product(fragment.id));
     }
   }
+});
+
+test("all six USD prices have exactly one 20% premium before cent rounding", () => {
+  const expectedCents = [7632, 10601, 16961, 23321, 4240, 12721];
+  const weights = [3.6, 5, 8, 11, 2, 6];
+  products.forEach((p, i) => {
+    const reference = (weights[i] * 0.925 * 13.9) / (31.1034768 * 0.023397514);
+    assert.equal(p.priceMinor.USD, Math.round(reference * 1.2 * 100));
+    assert.equal(p.priceMinor.USD, expectedCents[i]);
+    for (const [code, rate] of Object.entries({
+      AUD: 1.54707046,
+      CAD: 1.44223465,
+      GBP: 0.78173536,
+      EUR: 0.93209762,
+    })) {
+      assert.equal(p.priceMinor[code], Math.round(rate * expectedCents[i]));
+    }
+  });
 });

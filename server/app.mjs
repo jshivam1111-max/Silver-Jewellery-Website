@@ -104,6 +104,10 @@ export function makeServer(env = process.env, request = fetch) {
       if (path === "/api/stock")
         return json(store.update((d) => available(d, Date.now())));
       if (path === "/api/orders") {
+        requireValue(
+          !hosted || body.currency === "AUD",
+          "Hosted tests require AUD. Choose Australia in the region menu.",
+        );
         const id = "AL-" + randomBytes(10).toString("hex"),
           token = randomBytes(32).toString("base64url");
         const order = store.update((d) =>

@@ -1,3 +1,4 @@
+import { previewPrices } from "./pricing.js";
 import { media } from "./media.js";
 import catalogue from "./content/catalogue.json" with { type: "json" };
 import assets from "./content/images.json" with { type: "json" };
@@ -26,18 +27,7 @@ export const products = catalogue.products.map((record) => {
     markets,
     related_concepts,
   } = record;
-  const prices = {};
-  for (const entry of markets) {
-    const { currency, fixture_price_minor: minor } = entry;
-    if (
-      !Number.isSafeInteger(minor) ||
-      minor <= 0 ||
-      minor % 100 !== 0 ||
-      (currency in prices && prices[currency] !== minor / 100)
-    )
-      throw Error("Check preview prices for " + id);
-    prices[currency] = minor / 100;
-  }
+  const priceMinor = previewPrices(id);
   const simulation = markets.find(
     (m) => m.market === "AU" && m.currency === "AUD",
   );
@@ -64,7 +54,7 @@ export const products = catalogue.products.map((record) => {
     category,
     audience,
     description,
-    prices,
+    priceMinor,
     sku,
     stock: sku ? demoStock[sku] : 0,
     variant: record.proposed_size,
@@ -91,9 +81,11 @@ export const currencies = {
   CAD: "Canadian dollar",
   EUR: "Euro",
 };
-export const money = (cents, currency = "AUD") =>
-  new Intl.NumberFormat("en-AU", {
-    style: "currency",
-    currency,
+// Use explicit dollar prefixes so the same amount is unambiguous on every browser.
+const symbols = { USD: "US$", AUD: "A$", CAD: "CA$", GBP: "£", EUR: "€" };
+export const money = (cents, currency = "USD") =>
+  symbols[currency] +
+  new Intl.NumberFormat("en-US", {
     minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
   }).format(cents / 100);

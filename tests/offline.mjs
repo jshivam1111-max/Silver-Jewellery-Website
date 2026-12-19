@@ -31,6 +31,7 @@ try {
   ])
     await page.getByRole("button", { name }).click();
   await page.getByText("Test order confirmed").waitFor();
+  assert.ok((await page.locator(".summary").innerText()).includes("US$86.02"));
   await page.evaluate(() =>
     Promise.all([...document.images].map((img) => img.decode())),
   );

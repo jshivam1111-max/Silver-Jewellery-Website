@@ -1,6 +1,6 @@
 # Avela Loom • Silver jewellery storefront
 
-SILVER-IN · SJ12–19 · v02 · 2026-12-19
+SILVER-IN · SJ12–19 · v03 · 2026-12-19
 
 This repository is a **private review candidate** for the store. Explore the responsive collection, look panels, product galleries, three fit guides, regional previews, filters, saved pieces, shopping bag, delivery pricing and simulated orders. The preview uses React, Vite, Tailwind, Radix Dialog, Motion, React Hook Form and Lucide. The images, name, 925 specification, stock and price lists are provisional. No live orders, card fields, real customer details, advertising pixels, courier requests or emails.
 
@@ -21,11 +21,11 @@ For shared local order tests, run `npm run build` and then `npm run server`. Ope
 
 `npm test` runs Node pricing, lifecycle, backup and adapter tests. `npm run check` also builds the store, runs browser journeys and axe checks at three widths, saves screenshots under evidence/ and tests the standalone file with networking disabled. Use Chromium or Chrome. On Windows set the session value `$env:CHROMIUM_PATH="C:\Program Files\Google\Chrome\Application\chrome.exe"` if that is your actual installation. Linux defaults to /usr/bin/chromium.
 
-Select Arc huggies, choose 12 mm, add to bag and open checkout. Test EDIT10 or an invalid code. Simulate a decline, retry and approve the mock. Try the order status link on the same browser. Currency switching changes the display list. Only AUD checkout is simulated. See docs/provider_setup.md for the operator workflow.
+Select Arc huggies, choose 12 mm, add to bag and open checkout. Test EDIT10 or an invalid code. Simulate a decline, retry and approve the mock. Try the order status link on the same browser. First visits show USD with the requested 20% premium already included. See [pricing inputs and limits](docs/price-research.md). A single Arc pair with standard delivery totals US$86.02. The mock supports USD and AUD for an Australian delivery example. See docs/provider_setup.md for the operator workflow.
 
 ## Existing site and Lovable
 
-Use **Avela_Loom_Lovable_v02.zip** with the [exact Lovable prompt](docs/Lovable_Prompt_v02.txt) in a private copy of the existing site. The ZIP is already arranged under `public/silver/`. To build and verify it from this repository, run `python3 scripts/package-lovable.py --test`. See [integration and rollback](docs/lovable.md) and the [SJ12–19 content map](docs/content.md). The separate website source ZIP is for editing. Neither package links a domain automatically.
+Use **Avela_Loom_Lovable_v03.zip** with the [exact Lovable prompt](docs/Lovable_Prompt_v03.txt) in a private copy of the existing site. The ZIP is already arranged under `public/silver/`. To build and verify it from this repository, run `python3 scripts/package-lovable.py --test`. See [integration and rollback](docs/lovable.md) and the [SJ12–19 content map](docs/content.md). The separate website source ZIP is for editing. Neither package links a domain automatically.
 
 ## Before launch
 

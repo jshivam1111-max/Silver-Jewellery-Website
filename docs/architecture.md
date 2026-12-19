@@ -1,4 +1,4 @@
-# SJ15 • Storefront contract v2
+# SJ15 • Storefront contract v3
 
 The founder requested an exportable website for an existing Lovable project. The v2 brief and starting record r0 supply concepts only. Use a Vite SPA with hash routes for subdirectory portability. Keep an independent Node HTTP service for verified hosted checkout handoff. Australia is the sole simulation. No live market is authorised. An existing hosted store with a cleared gateway is the contingency.
 
@@ -12,4 +12,4 @@ Warm paper, espresso ink, pale stone product tiles. Cormorant Garamond headings 
 
 ## Ownership
 
-The shop owns navigation, display price lists, variant selection and saved items. The AU service owns the final quote, coupon, tax fixture, expiry, stock, order state, tokens and export. The payment account owns test keys, approved currencies and settlement. The merchant must verify the seller identity, category, price, terms, origin, carrier insurance and export paperwork before commissioning live functionality. Keep the server off a static host. No browser provider secrets. No customer information in analytics. The static checkout shares the rules for a single-device demonstration only.
+The shop owns navigation, USD pricing and display conversions, variant selection and saved items. The AU service owns the final quote, coupon, tax fixture, expiry, stock, order state, tokens and export. The payment account owns test keys, approved currencies and settlement. The merchant must verify the seller identity, category, price, terms, origin, carrier insurance and export paperwork before commissioning live functionality. Keep the server off a static host. No browser provider secrets. No customer information in analytics. The static checkout shares the rules for a single-device demonstration only.

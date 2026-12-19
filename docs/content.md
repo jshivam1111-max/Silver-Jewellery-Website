@@ -1,4 +1,4 @@
-# SJ12–19 integrated preview v02
+# SJ12–19 integrated preview v03
 
 This release combines the three v01 content archives with the original SJ15–19 application. The v01 mobile and desktop store used provisional identifiers, fixture prices and media. They match the SJ14 joins, so existing saved products, bag lines and mock ledger references remain usable.
 
@@ -17,4 +17,4 @@ The generated content is tracked and the site builds without any input archives.
 
 ## Limits
 
-The selector offers ten regional previews in nine markets. It changes selected labels, product names, proposed measurements, notices and five display price lists. The long descriptions, guides, interface and mock checkout use English. These drafts still need local review. All prices, inventory, shipping and taxes are examples. The only simulated checkout is Australia in AUD. No live offers, product structured data, canonical domain, feeds or public search listings are enabled. All images are illustrative. Real samples, usage rights, approvals and seller, shipping and payment checks remain outstanding. See [release checks](release.md).
+The selector offers ten regional previews in nine markets. It changes selected labels, product names, proposed measurements, notices and five display price lists. The long descriptions, guides, interface and mock checkout use English. These drafts still need local review. All prices, inventory, shipping and taxes are examples. The Australian simulation supports USD and AUD. The dated [price model](price-research.md) supersedes the SJ14 fixture amounts for this release. No live offers, product structured data, canonical domain, feeds or public search listings are enabled. All images are illustrative. Real samples, usage rights, approvals and seller, shipping and payment checks remain outstanding. See [release checks](release.md).

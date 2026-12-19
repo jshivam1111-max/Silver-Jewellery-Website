@@ -16,3 +16,8 @@ P10,2026-12-18,ACCC,AU,https://www.accc.gov.au/consumers/buying-products-and-ser
 P11,2026-12-18,ATO,AU,https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-on-imported-goods-and-services/how-to-charge-gst/if-you-are-a-merchant,GST review,Starter source only
 A01,2026-12-19,Generated for review,All,public/images/,AI concept photography for one demo only,Sample match and commercial approval pending
 T01,2026-12-19,Local test runner,AU,tests/ and package-lock.json,Executable test evidence,Mock only
+R01,2026-11-28,MeltValue,US,https://meltvalue.com/sterling-silver-jewelry-markup,CC BY 4.0 sterling median 13.9x on 1015 items,Published summary in R02
+R02,2026-11-28,MeltValue,US,https://github.com/darthanalyst/meltvalue-benchmarks/blob/983202c5b70fdddb6761863b928e8e4668256778/benchmarks/sterling-silver-jewelry-markup-summary.csv,Median and sample counts,Read from pinned CSV
+R03,2026-12-18,Fawaz Ahmed currency API,All,https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@2026.12.18/v1/currencies/usd.json,USD XAG and FX inputs,Read dated snapshot and checked against latest
+R04,2026-12-19,SJ14 v01,All,deliverables/product_trace.csv,Target grams and unit costs,Assumptions only
+R05,2026-12-19,Founder,All,Current request,20 percent premium over researched price,Applied once before cent rounding

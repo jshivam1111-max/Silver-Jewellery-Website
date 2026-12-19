@@ -78,12 +78,17 @@ try {
       "12 mm · Pair",
       /Add to bag/i,
       /^Checkout$/i,
-      /Review in AUD/i,
+      width === 360 ? /Review in USD/i : /Review in AUD/i,
       /Continue to test payment/i,
       /Simulate success/i,
     ])
       await button(name).click();
     await page.getByText("Test order confirmed").waitFor();
+    assert.ok(
+      (await page.locator(".summary").innerText()).includes(
+        width === 360 ? "US$86.02" : "$133.07",
+      ),
+    );
     await page.locator("footer .parent-link").click();
     await page.getByText("Existing home").waitFor();
     assert.equal(await page.title(), "Existing site");

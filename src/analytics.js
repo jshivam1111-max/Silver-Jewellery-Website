@@ -27,14 +27,20 @@ export function record(events, prefs, name, items, currency, order, refund) {
       item_id: p.id,
       item_variant: sku,
       quantity: qty,
-      price: p.prices[currency] * (order?.coupon ? 0.9 : 1),
+      // Use the original quote for orders saved before a pricing revision.
+      price:
+        ((order?.items.find((item) => item.sku === sku)?.unit ??
+          p.priceMinor[currency]) *
+          (order?.coupon ? 9 : 10)) /
+        1000,
     };
   });
   const value = refund
     ? refund.amount / 100
     : order
       ? (order.subtotal - order.discount) / 100
-      : rows.reduce((s, r) => s + r.quantity * r.price, 0);
+      : rows.reduce((s, r) => s + r.quantity * Math.round(r.price * 100), 0) /
+        100;
   return [
     ...events,
     {

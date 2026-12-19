@@ -19,7 +19,7 @@ export function Store({ children }) {
     const savedLocale = read("locale", "");
     return Object.hasOwn(regions, savedLocale)
       ? savedLocale
-      : defaultLocale(read("currency", "AUD"));
+      : defaultLocale(read("currency", "USD"));
   });
   const local = copyFor(locale);
   const currency = local.currency;
@@ -114,7 +114,7 @@ export function Store({ children }) {
     write(service ? "remoteKey" : "key", key);
     setRecent(key);
   };
-  const price = (p, n = 1) => money(n * p.prices[currency] * 100, currency);
+  const price = (p, n = 1) => money(n * p.priceMinor[currency], currency);
   const count = lines.reduce((a, l) => a + l.qty, 0);
   function open(name) {
     if (name === "bag") track("view_cart");

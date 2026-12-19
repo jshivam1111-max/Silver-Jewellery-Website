@@ -1,44 +1,62 @@
 {
-  "revision": 1,
+  "revision": 3,
   "catalogue": {
     "id": "SJ-E01",
     "sku": "SJ-E01-01",
     "stock": 24,
-    "prices": { "AUD": 119 },
-    "variant": "12 mm · Pair"
+    "variant": "12 mm · Pair",
+    "priceMinor": {
+      "USD": 7632,
+      "AUD": 11807,
+      "CAD": 11007,
+      "GBP": 5966,
+      "EUR": 7114
+    }
   },
   "order": {
     "method": "POST /api/orders",
     "body": {
       "market": "AU",
-      "currency": "AUD",
+      "currency": "USD",
       "coupon": "",
       "delivery": "standard",
-      "lines": [{ "sku": "SJ-E01-01", "qty": 1 }]
+      "lines": [
+        {
+          "sku": "SJ-E01-01",
+          "qty": 1
+        }
+      ]
     }
   },
   "quote": {
-    "units": "AUD cents",
-    "subtotal": 11900,
+    "units": "USD cents",
+    "subtotal": 7632,
     "discount": 0,
-    "shipping": 1500,
-    "tax": 1218,
-    "total": 13400,
+    "shipping": 970,
+    "tax": 782,
+    "total": 8602,
     "basis": "illustrative 10 percent inclusive, rounded once"
   },
   "reservation": {
     "state": "pending",
     "holdSeconds": 1200,
-    "stockReleasedOn": ["expired", "cancelled", "declined"]
+    "stockReleasedOn": [
+      "expired",
+      "cancelled",
+      "declined"
+    ]
   },
   "payment": {
-    "handoff": "Razorpay test payment link or local simulation",
+    "handoff": "Local simulation in USD or AUD. Hosted test link restricted to AUD.",
     "event": "payment_link.paid",
     "verification": "X-Razorpay-Signature on the original request body, then match link, reference, amount and currency"
   },
   "status": {
     "method": "POST /api/status",
-    "body": { "id": "sample", "token": "opaque example" }
+    "body": {
+      "id": "sample",
+      "token": "opaque example"
+    }
   },
   "shipping": {
     "origin": "IN",
@@ -46,18 +64,21 @@
     "dispatch": "operator only after paid",
     "tracking": "synthetic reference"
   },
-  "consent": { "analytics": false, "marketing": false },
+  "consent": {
+    "analytics": false,
+    "marketing": false
+  },
   "analytics": {
     "event": "purchase",
     "transaction_id": "sample",
-    "currency": "AUD",
-    "value": 119,
+    "currency": "USD",
+    "value": 76.32,
     "items": [
       {
         "item_id": "SJ-E01",
         "item_variant": "SJ-E01-01",
         "quantity": 1,
-        "price": 119
+        "price": 76.32
       }
     ]
   }

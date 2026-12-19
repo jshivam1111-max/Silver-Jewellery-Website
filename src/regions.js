@@ -17,7 +17,7 @@ export const copyFor = (locale) => copy[locale];
 // An existing v01 visitor may have stored a currency with no region.
 export const defaultLocale = (currency) =>
   Object.keys(regions).find((key) => copy[key].currency === currency) ||
-  "en-AU";
+  "en-US";
 
 export function matches(p, term, locale) {
   return [

@@ -1,3 +1,4 @@
+import { canSimulate } from "./pricing";
 import { media } from "./media";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -190,7 +191,7 @@ export function Home() {
             <em>{slide.italic}</em>
           </h1>
           <a className="btn light" href={"#/" + slide.path}>
-            {active === 0 && locale !== "en-AU" ? (
+            {active === 0 && !locale.startsWith("en-") ? (
               <span lang={locale}>{local.cta}</span>
             ) : (
               slide.cta
@@ -277,7 +278,7 @@ export function Catalogue({ kind }) {
   if (sort !== "Featured")
     list.sort(
       (a, b) =>
-        (a.prices[currency] - b.prices[currency]) *
+        (a.priceMinor[currency] - b.priceMinor[currency]) *
         (sort === "Low to high" ? 1 : -1),
     );
   return (
@@ -575,7 +576,7 @@ export function Bag() {
       />
     );
   const total = lines.reduce(
-    (a, l) => a + variant(l.sku).prices[currency] * l.qty,
+    (a, l) => a + variant(l.sku).priceMinor[currency] * l.qty,
     0,
   );
   const valid = lines.every((l) => l.qty <= stock[l.sku]);
@@ -625,7 +626,7 @@ export function Bag() {
         <div className="between">
           <strong>Subtotal</strong>
           <strong>
-            {money(total * 100, currency)} {currency}
+            {money(total, currency)} {currency}
           </strong>
         </div>
         <p>{currencies[currency]} · Delivery calculated at checkout.</p>
@@ -635,11 +636,8 @@ export function Bag() {
             order.
           </p>
         )}
-        {currency !== "AUD" && (
-          <p>
-            Checkout is available in AUD only. Review the Australian prices
-            before continuing.
-          </p>
+        {!canSimulate(currency) && (
+          <p>Select USD or AUD to review the mock checkout for Australia.</p>
         )}
         <button
           className="btn wide"

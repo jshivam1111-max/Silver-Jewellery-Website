@@ -4,8 +4,8 @@ Refer to interfaces.json for example data. The browser posts lines, currency, ma
 
 | Operation | Source of truth | Outcome |
 | --- | --- | --- |
-| Price preview | src/catalogue.js | Five independent test lists, no FX calculation |
-| POST /api/orders | server/app.mjs → src/commerce.js | SKU whitelist, quantities, AU and AUD, EDIT10 example, free standard from A$200 after discount, GST example included once in integer cents |
+| Price preview | src/catalogue.js | Frozen USD benchmark with one 20% premium, converted for five display currencies by src/pricing.js |
+| POST /api/orders | server/app.mjs → src/commerce.js | SKU whitelist, quantities, Australian mock in USD or AUD, hosted tests in AUD only, EDIT10 example, free standard from A$200 after discount, GST example included once in integer cents |
 | POST /api/stock | SQLite ledger | Opening stock minus paid units and active 20 minute holds. Expiration runs on access |
 | POST /api/webhook | server/provider.mjs | Raw HMAC, reference and financial checks, exactly-once paid transition, release on cancellation and expiry |
 | POST /api/simulate | Mock mode and order token | Paid, declined or cancelled. Unavailable for hosted orders |

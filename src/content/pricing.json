@@ -1,0 +1,23 @@
+{
+  "rateDate": "2026-12-18",
+  "xagPerUSD": 0.023397514,
+  "gramsPerTroyOunce": 31.1034768,
+  "purity": 0.925,
+  "retailMultiple": 13.9,
+  "premiumPercent": 20,
+  "unitsPerUSD": {
+    "USD": 1,
+    "AUD": 1.54707046,
+    "CAD": 1.44223465,
+    "GBP": 0.78173536,
+    "EUR": 0.93209762
+  },
+  "targetGrams": {
+    "SJ-E01": 3.6,
+    "SJ-N01": 5,
+    "SJ-B01": 8,
+    "SJ-N02": 11,
+    "SJ-E02": 2,
+    "SJ-R01": 6
+  }
+}
