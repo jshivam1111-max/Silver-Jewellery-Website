@@ -7,7 +7,7 @@ import { money, products } from "../src/catalogue.js";
 import { regions, copyFor } from "../src/regions.js";
 import metadata from "../src/content/metadata.json" with { type: "json" };
 import guides from "../src/content/guides.json" with { type: "json" };
-import { pages } from "../src/policies.js";
+import { pages } from "../edit/policies.js";
 import { once } from "node:events";
 const staticSite = await preview({ preview: { port: 0, host: "127.0.0.1" } });
 const app = makeServer({ ORDER_DB: ":memory:" });

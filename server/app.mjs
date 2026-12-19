@@ -45,7 +45,7 @@ export function makeServer(env = process.env, request = fetch) {
           path === "/service/"
             ? "index.html"
             : path.match(
-                /^\/service\/((?:(?:images|assets)\/)?[a-zA-Z0-9_.-]+)$/,
+                /^\/service\/((?:(?:images|assets|edit)\/)?[a-zA-Z0-9_.-]+)$/,
               )?.[1];
         requireValue(file && Object.hasOwn(mime, extname(file)), "Not found.");
         const body = await readFile(

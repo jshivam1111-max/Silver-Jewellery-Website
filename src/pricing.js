@@ -1,16 +1,14 @@
 import basis from "./content/pricing.json" with { type: "json" };
 
-// Frozen assumptions for this preview, documented in docs/price-research.md.
-// Keep full precision until applying the premium, then use integer cents throughout.
-export function previewPrices(id) {
-  const grams = basis.targetGrams[id];
-  if (!Number.isFinite(grams) || grams <= 0)
-    throw Error("Missing weight for " + id);
-  const meltUSD =
-    (grams * basis.purity) / basis.gramsPerTroyOunce / basis.xagPerUSD;
-  const usdCents = Math.round(
-    meltUSD * basis.retailMultiple * (100 + basis.premiumPercent),
-  );
+// The shop uses the final price from edit/products.js. Convert to cents
+// before doing any arithmetic. See docs/price-research.md for the estimates.
+export function previewPrices(priceUSD) {
+  if (!Number.isFinite(priceUSD) || priceUSD <= 0) {
+    throw new Error(
+      "Every priceUSD in edit/products.js must be a positive number.",
+    );
+  }
+  const usdCents = Math.round(priceUSD * 100);
   return Object.fromEntries(
     Object.entries(basis.unitsPerUSD).map(([currency, rate]) => [
       currency,

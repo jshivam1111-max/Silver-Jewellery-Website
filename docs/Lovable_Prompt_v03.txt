@@ -1,9 +1,0 @@
-Work in a private staging copy of my existing website. Save its current version, routes and menus. Do not publish, change domains, enable live services or replace my existing project.
-
-Use Avela_Loom_Lovable_v03.zip or its extracted files. Confirm public/ serves unchanged static files from the root and /silver/ can serve its own HTML. Install all 24 files under public/silver/ exactly once, preserving filenames, relative assets and hash routes. If an unmodified Avela Loom v01 or v02 is there, back it up and replace only its shop files. Reuse an identical v03. If you cannot access the files, detect a conflict or find custom changes, stop and report before overwriting anything. Do not regenerate the shop.
-
-Keep the shop in its own document. Preserve all current pages, styles, routes, metadata, dependencies, authentication, tracking, database and checkout. Do not import shop scripts or CSS into the main app. Retain the preview notice, noindex, opt-in defaults and mock checkout. No real data, orders or payments. Prices already include the 20% premium. Do not apply it again.
-
-Verify /silver/index.html opens the shop directly. If it opens the homepage, leave site-wide routing untouched and report the issue. Then add or reuse one <a href="/silver/index.html">Silver Jewellery</a> in each desktop and mobile menu. Match the existing style and link order. Leave the menu unchanged if it would break.
-
-On phone and desktop, check existing pages and reload /silver/index.html#/product/SJ-E01. In a fresh browser confirm US$76.32 for Arc, test the gallery, guide, wishlist, 12 mm pair and bag. With Australia, standard delivery and no code, confirm US$86.02. Simulate checkout, check Back to main site and verify the original cart is unchanged. Report changed files, preview URLs, checks passed or skipped and rollback steps. Leave staging unpublished.

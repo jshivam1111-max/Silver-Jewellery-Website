@@ -1,3 +1,4 @@
+import { pieces } from "../edit/products.js";
 import { previewPrices } from "./pricing.js";
 import { media } from "./media.js";
 import catalogue from "./content/catalogue.json" with { type: "json" };
@@ -19,15 +20,13 @@ export function imageFor(id) {
 export const products = catalogue.products.map((record) => {
   const {
     product_id: id,
-    name,
-    title,
     category,
     audience,
-    description,
     markets,
     related_concepts,
   } = record;
-  const priceMinor = previewPrices(id);
+  const piece = pieces[id];
+  const priceMinor = previewPrices(piece.priceUSD);
   const simulation = markets.find(
     (m) => m.market === "AU" && m.currency === "AUD",
   );
@@ -48,22 +47,15 @@ export const products = catalogue.products.map((record) => {
     (key) => key === "CMP-W01" || key === "CMP-M01",
   );
   return {
+    ...piece,
     id,
-    name,
-    title,
     category,
     audience,
-    description,
     priceMinor,
     sku,
     stock: sku ? demoStock[sku] : 0,
     variant: record.proposed_size,
-    benefit: record.benefit,
-    bullets: record.bullets,
     metal: record.proposed_metal,
-    measure: record.measurement_guide,
-    faq: record.faq,
-    care: record.care,
     guide: { Earrings: "hoops", Necklaces: "length", Bracelets: "wrist" }[
       category
     ],

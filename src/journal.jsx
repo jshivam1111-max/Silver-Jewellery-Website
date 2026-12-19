@@ -2,7 +2,7 @@ import React from "react";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import { product } from "./catalogue";
 import guides from "./content/guides.json";
-import editorial from "./content/editorial.json";
+import { home } from "../edit/home.js";
 
 const features = {
   hoops: ["Earrings", "SJ-E01"],
@@ -55,7 +55,7 @@ export function Journal({ id }) {
     <section className="block-pad journal">
       <div className="eyebrow">The journal</div>
       <h1>Finding your fit</h1>
-      <p>{editorial.intro}</p>
+      <p>{home.journalIntro}</p>
       <div className="guides">
         {Object.entries(features).map(([key, [label, piece]]) => (
           <a key={key} href={"#/journal/" + key}>

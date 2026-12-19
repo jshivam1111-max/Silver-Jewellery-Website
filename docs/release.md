@@ -1,4 +1,4 @@
-# Private candidate v03
+# Private candidate v04
 
 - [x] Import the SJ12 wordmark, verify all ten SJ13 image hashes and join SJ14 copy, guides and market rows.
 - [x] Display six study records and keep two study-only records blocked.

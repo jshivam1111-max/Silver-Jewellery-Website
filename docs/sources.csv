@@ -21,3 +21,7 @@ R02,2026-11-28,MeltValue,US,https://github.com/darthanalyst/meltvalue-benchmarks
 R03,2026-12-18,Fawaz Ahmed currency API,All,https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@2026.12.18/v1/currencies/usd.json,USD XAG and FX inputs,Read dated snapshot and checked against latest
 R04,2026-12-19,SJ14 v01,All,deliverables/product_trace.csv,Target grams and unit costs,Assumptions only
 R05,2026-12-19,Founder,All,Current request,20 percent premium over researched price,Applied once before cent rounding
+U05,2026-12-19,Founder,All,First installation and manual edits,Keep existing pages and supply readable source and Lovable packages,No access to existing Lovable site
+U06,2026-12-19,SJ12 to SJ14,All,Brand media and catalogue v01,Visual references and product IDs,Earlier available records under review
+U07,2026-12-19,SJ15 to SJ19,AU,Platform v01 and storefront to quality v02,Development baseline and sample pricing,Earlier available records under review
+T02,2026-12-19,Integration tests,All,tests/integration.mjs,Existing site simulation and editing plain modules,Local Vite host only

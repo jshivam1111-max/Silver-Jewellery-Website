@@ -22,6 +22,8 @@
   font-weight: 100 900;
   font-display: swap;
 }
+
+/* Typography, colours and shared controls */
 :root {
   --paper: #fcfbf8;
   --ink: #29211c;
@@ -221,10 +223,12 @@ p a {
 [role="alert"] {
   color: #90391a;
 }
+
+/* Announcement and navigation */
 .strip {
   height: 31px;
   color: #fff9f0;
-  background: #30231d;
+  background: var(--choc);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -329,6 +333,8 @@ footer .logo img {
 .mobile {
   display: none;
 }
+
+/* Homepage carousel */
 .hero {
   height: clamp(545px, 44.6vw, 800px);
   position: relative;
@@ -452,6 +458,8 @@ footer .logo img {
   background: linear-gradient(0deg, #16080066, transparent 22%);
   pointer-events: none;
 }
+
+/* Product grid and collection pictures */
 .block-pad {
   padding: clamp(48px, 4.6vw, 96px) var(--pad) clamp(65px, 7vw, 115px);
 }
@@ -588,6 +596,8 @@ img.SJ-N02 {
 .story p {
   margin: 0 auto 28px;
 }
+
+/* Collection features and fit guides */
 .feature,
 .reading {
   display: grid;
@@ -695,6 +705,8 @@ details[open] summary svg {
     margin: 14px 0 6px;
   }
 }
+
+/* Footer */
 footer {
   background: var(--choc);
   color: var(--paper);
@@ -727,6 +739,8 @@ footer h2 {
   border-top: 1px solid #ffffff40;
   padding-top: 20px;
 }
+
+/* Collection filters */
 .listing h1,
 .checkout h1,
 .prose h1 {
@@ -787,6 +801,8 @@ input[type="radio"] {
 .empty .under {
   margin-top: 24px;
 }
+
+/* Product gallery and size selector */
 .pdp {
   padding-top: 30px;
 }
@@ -881,6 +897,8 @@ summary::-webkit-details-marker {
 .pdp > h2 {
   margin-bottom: 32px;
 }
+
+/* Reading pages */
 .prose {
   max-width: 760px;
   margin: auto;
@@ -906,6 +924,8 @@ summary::-webkit-details-marker {
   gap: 25px;
   margin-top: 30px;
 }
+
+/* Drawers, wishlist and bag */
 .shade,
 .drawer {
   position: fixed;
@@ -1006,6 +1026,8 @@ summary::-webkit-details-marker {
   font-size: 14px;
 }
 .bag-foot > .under,
+
+/* Checkout and order summary */
 .checkout .under {
   margin: 22px auto 0;
   display: flex;
@@ -1083,6 +1105,8 @@ summary::-webkit-details-marker {
     opacity: 0;
   }
 }
+
+/* Tablet and phone adjustments */
 @media (max-width: 1050px) {
   .desktop,
   nav.desktop {

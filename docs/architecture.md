@@ -1,10 +1,14 @@
-# SJ15 • Storefront contract v3
+# SJ15 • Storefront contract v4
 
-The founder requested an exportable website for an existing Lovable project. The v2 brief and starting record r0 supply concepts only. Use a Vite SPA with hash routes for subdirectory portability. Keep an independent Node HTTP service for verified hosted checkout handoff. Australia is the sole simulation. No live market is authorised. An existing hosted store with a cleared gateway is the contingency.
+The founder requested an exportable website for an existing Lovable project. The store uses the working name and design references from SJ12–14. The readable edit folder remains separate from the compiled application in the portable build. Use a Vite SPA with hash routes for subdirectory portability. Keep an independent Node HTTP service for verified hosted checkout handoff. Australia is the sole simulation. No live market is authorised. An existing hosted store with a cleared gateway is the contingency.
 
 ## Navigation
 
 Home → shop / women / men / shared / gifts → SKU → choose fit → bag drawer → checkout → status. The fit journal links measurement guides to relevant product pages. Search and saved pieces return to the same SKU pages. Footer → FAQ, policies, returns, tracking, accessibility, privacy and controls. Unknown routes offer a way back. Order references stay out of URLs.
+
+## File boundaries
+
+The host serves public/silver/index.html independently. No application imports cross the site boundary. The shop loads three small modules from its own edit folder. The source uses the same modules during development and in the simulator. Rebuild the offline HTML after changes. Use the production build of the host on staging to check direct links.
 
 ## Design
 

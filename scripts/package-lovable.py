@@ -9,7 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--test", action="store_true", help="Exercise the extracted ZIP in a temporary parent site")
-parser.add_argument("--out", type=Path, default=ROOT / "release/Avela_Loom_Lovable_v03.zip")
+parser.add_argument("--out", type=Path, default=ROOT / "release/Avela_Loom_Lovable_v04.zip")
 args = parser.parse_args()
 out = args.out.resolve()
 npm = "npm.cmd" if os.name == "nt" else "npm"
@@ -17,7 +17,7 @@ subprocess.run([npm, "run", "build"], cwd=ROOT, check=True,
                env=dict(os.environ, VITE_CHECKOUT="mock"))
 
 dist = ROOT / "dist"
-root_files = {"index.html", "mark.svg", "Cormorant-LICENSE.txt", "DM-Sans-LICENSE.txt"}
+root_files = {"edit/home.js", "edit/products.js", "edit/policies.js", "index.html", "mark.svg", "Cormorant-LICENSE.txt", "DM-Sans-LICENSE.txt"}
 extensions = {"assets": {".js", ".css", ".woff2"}, "images": {".webp"}}
 payload = {}
 for file in sorted(dist.rglob("*")):

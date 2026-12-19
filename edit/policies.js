@@ -1,4 +1,6 @@
-import editorial from "./content/editorial.json" with { type: "json" };
+// Each page starts with its title, then [heading, paragraph] pairs.
+// The keys (about, faq, shipping, etc.) are also page links. Keep them unchanged.
+// These are preview drafts. Review rates and terms before offering real sales.
 export const pages = {
   about: [
     "Our story",
@@ -13,7 +15,26 @@ export const pages = {
   ],
   faq: [
     "Frequently asked questions",
-    ...editorial.faq,
+    [
+      "Can I order these pieces?",
+      "This collection is a private preview. You can try a simulated checkout in US or Australian dollars. No payment, parcel or reservation of real stock follows.",
+    ],
+    [
+      "What are the pieces made from?",
+      "The brief proposes 925 sterling silver. We need sample and assay records before we can confirm metal content, plating, origin or the final finish.",
+    ],
+    [
+      "How do I store them?",
+      "Keep each piece dry and separate. Use a soft cloth and avoid chemical cleaners until the maker has confirmed a care method for the material and any stones.",
+    ],
+    [
+      "Where do you deliver?",
+      "No route, import costs or dispatch dates have been approved. Prices in other currencies are trial lists. Real taxes, total delivered cost, delivery terms and return arrangements must be shown before purchase.",
+    ],
+    [
+      "Can earrings be returned?",
+      "The change-of-mind terms are under review. Do not assume a hygiene exclusion. Mandatory consumer rights for faulty goods remain subject to applicable law.",
+    ],
     [
       "How do I find my fit?",
       "Compare the listed measurements with a favourite piece laid flat. Measure wearable length including its clasp. The proposed earring diameter is measured across the outside.",

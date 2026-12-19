@@ -26,7 +26,9 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
 });
 try {
-  for (const width of [360, 1440]) {
+  // Start from an empty shop on phone and desktop. Also check a returning visitor.
+  for (const width of [360, 1440, 768]) {
+    const returning = width === 768;
     const page = await browser.newPage({ viewport: { width, height: 860 } });
     page.setDefaultTimeout(5500);
     const errors = [];
@@ -36,11 +38,12 @@ try {
     });
     const base = server.resolvedUrls.local[0];
     await page.goto(base);
-    await page.evaluate(() => {
+    await page.evaluate((returning) => {
       localStorage.setItem("parent-cart", "untouched");
+      if (!returning) return;
       localStorage.setItem("al:v1:currency", JSON.stringify("GBP"));
       localStorage.setItem("al:v1:saved", JSON.stringify(["SJ-N01"]));
-    });
+    }, returning);
     await page.getByText("About", { exact: true }).click();
     await page.getByText("About fixture").waitFor();
     await page.goBack();
@@ -58,8 +61,16 @@ try {
     });
     await page.getByText("Silver Jewellery").click();
     await page.locator(".hero").waitFor();
-    assert.equal(await page.locator("footer select").inputValue(), "en-GB");
-    await page.getByLabel(/Wishlist, 1 saved/).waitFor();
+    assert.equal(
+      await page.locator("footer select").inputValue(),
+      returning ? "en-GB" : "en-US",
+    );
+    if (returning) await page.getByLabel(/Wishlist, 1 saved/).waitFor();
+    else
+      assert.equal(
+        await page.locator(".tile-details span").first().textContent(),
+        "US$76.32",
+      );
     await page.locator(".tile a").first().click();
     assert.equal(page.url(), base + "silver/index.html#/product/SJ-E01");
     await page.reload();
@@ -73,12 +84,14 @@ try {
     await page.reload();
     await page.locator(".reading img").evaluate((el) => el.decode());
     await page.locator(".reading p a").first().click();
-    await page.getByLabel(/Wishlist, 2 saved/).waitFor();
+    await page
+      .getByLabel(returning ? /Wishlist, 2 saved/ : /Wishlist, 1 saved/)
+      .waitFor();
     for (const name of [
       "12 mm · Pair",
       /Add to bag/i,
       /^Checkout$/i,
-      width === 360 ? /Review in USD/i : /Review in AUD/i,
+      ...(returning ? [/Review in AUD/i] : []),
       /Continue to test payment/i,
       /Simulate success/i,
     ])
@@ -86,7 +99,7 @@ try {
     await page.getByText("Test order confirmed").waitFor();
     assert.ok(
       (await page.locator(".summary").innerText()).includes(
-        width === 360 ? "US$86.02" : "$133.07",
+        returning ? "A$133.07" : "US$86.02",
       ),
     );
     await page.locator("footer .parent-link").click();
@@ -104,11 +117,60 @@ try {
     console.log(
       "PASS",
       width,
-      "existing pages, v01 preferences, store deep links, fit guide, wishlist, bag, local checkout and parent return",
+      returning ? "saved preferences" : "first visit",
+      "existing pages, store deep links, fit guide, wishlist, bag, local checkout and parent return",
     );
     await page.close();
   }
   assert.equal(readFileSync(home, "utf8"), original);
+
+  // Work only on the temporary parent build. There is no rebuild after these edits.
+  const sample = resolve(root, "dist/silver/edit");
+  function tryEdit(file, before, after) {
+    const path = resolve(sample, file);
+    const text = readFileSync(path, "utf8");
+    assert.ok(text.includes(before), file);
+    writeFileSync(path, text.replace(before, after));
+  }
+  tryEdit("home.js", "Signature pieces", "Test collection");
+  tryEdit("home.js", "#FCFBF8", "#FFFAF0");
+  tryEdit("products.js", "priceUSD: 76.32", "priceUSD: 81.75");
+  tryEdit("products.js", "Arc huggie hoops", "Arc sample hoops");
+  tryEdit("policies.js", "The first sketches", "Sample story");
+
+  const testPage = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+  });
+  testPage.setDefaultTimeout(5000);
+  const url = server.resolvedUrls.local[0] + "silver/index.html";
+  await testPage.goto(url);
+  await testPage.getByRole("heading", { name: "Test collection" }).waitFor();
+  assert.equal(
+    await testPage
+      .locator("body")
+      .evaluate((el) =>
+        getComputedStyle(el).getPropertyValue("--paper").trim(),
+      ),
+    "#FFFAF0",
+  );
+  assert.equal(
+    await testPage.locator(".tile-details span").first().textContent(),
+    "US$81.75",
+  );
+  await testPage.locator(".tile a").first().click();
+  await testPage.getByRole("heading", { name: "Arc sample hoops" }).waitFor();
+  for (const name of ["12 mm · Pair", /Add to bag/i, /^Checkout$/i])
+    await testPage.getByRole("button", { name }).click();
+  await testPage.locator(".summary").waitFor();
+  assert.ok(
+    (await testPage.locator(".summary").innerText()).includes("US$91.45"),
+  );
+  await testPage.goto(url + "#/about");
+  await testPage.getByRole("heading", { name: "Sample story" }).waitFor();
+  console.log(
+    "PASS direct edits without a rebuild • home, colour, name, item price, checkout total and story",
+  );
+  await testPage.close();
 } finally {
   await browser.close();
   await server.close();

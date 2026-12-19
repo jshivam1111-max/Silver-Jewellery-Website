@@ -1,8 +1,12 @@
 # Avela Loom • Silver jewellery storefront
 
-SILVER-IN · SJ12–19 · v03 · 2026-12-19
+SILVER-IN · SJ12–19 · v04 · 2026-12-19
 
 This repository is a **private review candidate** for the store. Explore the responsive collection, look panels, product galleries, three fit guides, regional previews, filters, saved pieces, shopping bag, delivery pricing and simulated orders. The preview uses React, Vite, Tailwind, Radix Dialog, Motion, React Hook Form and Lucide. The images, name, 925 specification, stock and price lists are provisional. No live orders, card fields, real customer details, advertising pixels, courier requests or emails.
+
+## Edit the website
+
+Open [START_HERE.md](START_HERE.md). Common changes are all in three files under **edit/**. These files are also supplied unchanged in the Lovable pack. Run `npm run check:edits` for a quick validation after editing.
 
 ## Start from the source ZIP
 
@@ -25,7 +29,7 @@ Select Arc huggies, choose 12 mm, add to bag and open checkout. Test EDIT10 or a
 
 ## Existing site and Lovable
 
-Use **Avela_Loom_Lovable_v03.zip** with the [exact Lovable prompt](docs/Lovable_Prompt_v03.txt) in a private copy of the existing site. The ZIP is already arranged under `public/silver/`. To build and verify it from this repository, run `python3 scripts/package-lovable.py --test`. See [integration and rollback](docs/lovable.md) and the [SJ12–19 content map](docs/content.md). The separate website source ZIP is for editing. Neither package links a domain automatically.
+Use **Avela_Loom_Lovable_v04.zip** with the [exact Lovable prompt](docs/Lovable_Prompt_v04.txt) in a private copy of the existing site. The ZIP is already arranged under `public/silver/`. To build and verify it from this repository, run `python3 scripts/package-lovable.py --test`. See [integration and rollback](docs/lovable.md) and the [SJ12–19 content map](docs/content.md). The separate website source ZIP is for editing. Neither package links a domain automatically.
 
 ## Before launch
 

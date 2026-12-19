@@ -1,4 +1,4 @@
-# SJ12–19 integrated preview v03
+# SJ12–19 integrated preview v04
 
 This release combines the three v01 content archives with the original SJ15–19 application. The v01 mobile and desktop store used provisional identifiers, fixture prices and media. They match the SJ14 joins, so existing saved products, bag lines and mock ledger references remain usable.
 
@@ -10,6 +10,10 @@ This release combines the three v01 content archives with the original SJ15–19
 | SJ15–16 | Independent relative Vite build, header and menu, galleries, search, filters, guides, wishlist, bag and parent-site return link. |
 | SJ17–18 | Shared catalogue adapter for local and service-side quoting. Four mocked AU variants, two unavailable studies, draft policies and consent defaults. The static ZIP omits the Node service. |
 | SJ19 | Tests cover content joins, gate checks, browser journeys, offline use and extraction under an existing site. |
+
+## Editing this version
+
+The three files in `edit/` override the imported English copy, homepage labels, theme colours, policies and retail prices. The Lovable packaging step keeps them readable. The [owner guide](../START_HERE.md) describes the fields. Proposed dimensions, stock gates, translations, artwork references and study status stay separate. The importer does not rewrite the editable files. Review them whenever the underlying catalogue changes.
 
 ## Reproduce the import
 
