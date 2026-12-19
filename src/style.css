@@ -28,7 +28,7 @@
   --muted: #615750;
   --line: #ded8d0;
   --pad: 5.2vw;
-  --choc: #30231c;
+  --choc: #30231d;
   color: var(--ink);
   background: var(--paper);
   font:
@@ -42,8 +42,7 @@
 }
 h1,
 h2,
-h3,
-.logo {
+h3 {
   font:
     500 clamp(40px, 4.6vw, 78px)/1.06 Display,
     Georgia,
@@ -269,11 +268,26 @@ nav.desktop svg,
   height: 15px;
 }
 .logo {
-  font-size: clamp(28px, 2.72vw, 52px);
-  text-transform: uppercase;
-  letter-spacing: 0.092em;
-  line-height: 1;
-  white-space: nowrap;
+  display: block;
+  width: clamp(210px, 19.5vw, 348px);
+  max-width: 100%;
+}
+.logo img {
+  width: 100%;
+  height: auto;
+}
+footer .logo img {
+  filter: brightness(0) invert(1);
+}
+.parent-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  min-height: 44px;
+}
+.parent-link:hover {
+  text-decoration: underline;
 }
 .tools-nav {
   justify-content: flex-end;
@@ -564,7 +578,122 @@ img.SJ-N02 {
   text-align: center;
 }
 .story h2 {
-  margin: 28px 0 34px;
+  margin: 22px 0;
+}
+.story p,
+.journal > p {
+  max-width: 52ch;
+  font-size: 17px;
+}
+.story p {
+  margin: 0 auto 28px;
+}
+.feature,
+.reading {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(30px, 6vw, 115px);
+  max-width: 1500px;
+  margin: 0 auto 4vw;
+}
+.feature img {
+  width: 100%;
+  height: clamp(390px, 34vw, 530px);
+  object-fit: cover;
+}
+.feature > div {
+  max-width: 57ch;
+}
+.feature .under {
+  margin-top: 8px;
+}
+.journal h1,
+.reading h1 {
+  margin: 24px 0;
+}
+.reading h1 {
+  font-size: clamp(42px, 4vw, 68px);
+}
+.reading p {
+  font-size: 17px;
+  margin-block: 24px;
+}
+.reading figure img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+.reading figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+}
+.guides {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2vw;
+  margin-top: 42px;
+}
+.guides .picture {
+  aspect-ratio: 1.16;
+}
+.guides span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 23px 0 12px;
+}
+.guides h2 {
+  font-size: clamp(31px, 2.6vw, 48px);
+}
+.guides a:hover img {
+  transform: scale(1.045);
+}
+.description ul {
+  list-style: disc;
+  padding-left: 20px;
+  color: var(--muted);
+}
+.description summary {
+  gap: 16px;
+}
+details[open] summary svg {
+  transform: rotate(45deg);
+}
+.fit-panel {
+  padding-top: 24px;
+}
+.description .proportion {
+  color: var(--ink);
+}
+@media (max-width: 880px) {
+  .feature,
+  .reading {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-bottom: 35px;
+  }
+  .feature img {
+    height: min(70vw, 415px);
+  }
+  .feature > div {
+    max-width: unset;
+  }
+  .reading figure img {
+    aspect-ratio: 1.32;
+  }
+}
+@media (max-width: 700px) {
+  .guides {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .guides .picture {
+    aspect-ratio: 1.4;
+  }
+  .guides span {
+    margin: 14px 0 6px;
+  }
 }
 footer {
   background: var(--choc);
@@ -748,9 +877,6 @@ summary {
 }
 summary::-webkit-details-marker {
   display: none;
-}
-details[open] svg {
-  transform: rotate(45deg);
 }
 .pdp > h2 {
   margin-bottom: 32px;
@@ -970,7 +1096,7 @@ details[open] svg {
     padding: 0 3vw;
   }
   .logo {
-    font-size: 33px;
+    width: 232px;
   }
   .tiles {
     gap: 35px 2vw;
@@ -1052,8 +1178,7 @@ details[open] svg {
     padding-inline: 2.5vw;
   }
   .logo {
-    font-size: clamp(20px, 5.8vw, 29px);
-    letter-spacing: 0.055em;
+    width: min(43vw, 220px);
   }
   .tools-nav {
     gap: 0;
@@ -1113,6 +1238,7 @@ details[open] svg {
   }
   .hero .light {
     min-width: 211px;
+    max-width: 88vw;
   }
   .slide-controls,
   .look {
@@ -1271,7 +1397,7 @@ details[open] svg {
     gap: 25px 10px;
   }
   .footer-main .logo {
-    font-size: 30px;
+    width: 210px;
   }
   footer section a {
     font-size: 12px;

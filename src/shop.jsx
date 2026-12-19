@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   ArrowRight,
   ArrowLeft,
-  ChevronDown,
   Check,
   Plus,
   Minus,
@@ -16,7 +15,10 @@ import {
   SlidersHorizontal,
   ZoomIn,
 } from "lucide-react";
-import { products, product, variant, currencies, money } from "./catalogue";
+import { products, imageFor, variant, currencies, money } from "./catalogue";
+import brand from "./content/brand.json";
+import editorial from "./content/editorial.json";
+import { matches } from "./regions";
 import { useStore } from "./store";
 import { pages } from "./policies";
 export const link = (p) => "#/product/" + p.id;
@@ -55,7 +57,7 @@ function HeartButton({ p }) {
   );
 }
 export function Grid({ list }) {
-  const { price, stock } = useStore();
+  const { price, stock, locale, local } = useStore();
   return (
     <div className="tiles">
       {list.map((p) => (
@@ -67,7 +69,7 @@ export function Grid({ list }) {
                 width="512"
                 height="512"
                 src={p.image}
-                alt={p.name + " in silver"}
+                alt={p.frames[0].alt}
               />
               {p.hero && (
                 <img
@@ -84,7 +86,9 @@ export function Grid({ list }) {
               ) : null}
             </div>
             <div className="tile-details">
-              <h3>{p.name}</h3>
+              <h3 lang={locale}>
+                {locale.startsWith("en-") ? p.name : local.pieces[p.id].title}
+              </h3>
               <span>{price(p)}</span>
             </div>
             <div className="muted">Sterling silver concept</div>
@@ -95,15 +99,28 @@ export function Grid({ list }) {
     </div>
   );
 }
+const [opening, ending] = brand.hero.split(" to ");
+const edits = {
+  shared: {
+    image: imageFor("CMP-S01"),
+    label: "Shared pieces",
+    note: editorial.shared.text,
+  },
+  gifts: {
+    image: imageFor("PKG-C01"),
+    label: "The gift edit",
+    note: editorial.gift,
+  },
+};
 const slides = [
   {
     img: "arc",
     label: "The everyday edit",
-    title: "Silver, close",
-    italic: "to the skin.",
-    cta: "Shop the collection",
+    title: opening,
+    italic: "to " + ending,
+    cta: brand.button,
     path: "shop",
-    alt: "Silver hoops and an oval pendant in warm afternoon light",
+    alt: imageFor("CMP-W01").alt,
   },
   {
     img: "reed",
@@ -112,7 +129,7 @@ const slides = [
     italic: "in form.",
     cta: "Shop men",
     path: "men",
-    alt: "A polished silver box chain and curb bracelet",
+    alt: imageFor("CMP-M01").alt,
   },
 ];
 export function HeroImage({ slide }) {
@@ -138,7 +155,7 @@ export function HeroImage({ slide }) {
 export function Home() {
   const [active, set] = useState(0);
   const slide = slides[active],
-    { open } = useStore();
+    { open, locale, local } = useStore();
   return (
     <>
       <section
@@ -173,7 +190,11 @@ export function Home() {
             <em>{slide.italic}</em>
           </h1>
           <a className="btn light" href={"#/" + slide.path}>
-            {slide.cta}
+            {active === 0 && locale !== "en-AU" ? (
+              <span lang={locale}>{local.cta}</span>
+            ) : (
+              slide.cta
+            )}
             <ArrowUpRight />
           </a>
         </motion.div>
@@ -205,43 +226,43 @@ export function Home() {
         <Grid list={products.slice(0, 4)} />
       </section>
       <section className="edits">
-        {slides.map((s, i) => (
-          <a key={s.img} href={i ? "#/men" : "#/women"}>
-            <HeroImage slide={s} />
+        {Object.entries(edits).map(([key, edit]) => (
+          <a key={key} href={"#/" + key}>
+            <img loading="lazy" {...edit.image} />
             <span>
-              {i ? "For him" : "For her"} <MoveUpRight />
+              {edit.label}
+              <MoveUpRight />
             </span>
           </a>
         ))}
       </section>
       <section className="story">
-        <div className="eyebrow">Avela Loom</div>
+        <div className="eyebrow">The journal</div>
         <h2>
-          Soft curves, clean links.
-          <br />
-          <em>Silver for every day.</em>
+          Finding <em>your fit.</em>
         </h2>
-        <a className="under" href="#/about">
-          Our story <ArrowUpRight />
+        <p>{editorial.intro}</p>
+        <a className="under" href="#/journal">
+          Read the guides <ArrowUpRight />
         </a>
       </section>
     </>
   );
 }
 export function Catalogue({ kind }) {
-  const { price, saved, currency } = useStore();
+  const { saved, currency, locale, stock } = useStore();
   const [term, search] = useState(""),
     [filter, setFilter] = useState("All"),
     [sort, sortBy] = useState("Featured"),
     [only, inStock] = useState(false);
-  const { stock } = useStore();
-  let data = products.filter(
+
+  const data = products.filter(
     (p) =>
       ({
         shop: true,
-        men: p.edit === "Men",
-        women: p.edit === "Women",
-        shared: p.shared,
+        men: p.audience.includes("men"),
+        women: p.audience.includes("women"),
+        shared: p.audience.includes("shared"),
         gifts: !!p.sku,
         wishlist: saved.includes(p.id),
       })[kind],
@@ -251,10 +272,7 @@ export function Catalogue({ kind }) {
     (p) =>
       (filter === "All" || filter === p.category) &&
       (!only || stock[p.sku] > 0) &&
-      [p.name, p.category, p.id, p.spec, "silver"]
-        .join(" ")
-        .toLowerCase()
-        .includes(term.trim().toLowerCase()),
+      matches(p, term, locale),
   );
   if (sort !== "Featured")
     list.sort(
@@ -264,24 +282,37 @@ export function Catalogue({ kind }) {
     );
   return (
     <section className="block-pad listing">
-      <div className="eyebrow">Avela Loom · {currency}</div>
-      <h1>
-        {
-          {
-            shop: "All jewellery",
-            women: "Women’s collection",
-            men: "Men’s collection",
-            shared: "Shared pieces",
-            gifts: "The gift edit",
-            wishlist: "Your wishlist",
-          }[kind]
-        }
-      </h1>
-      {kind === "gifts" && (
-        <p>
-          Choose by fit. A pair of hoops needs no wrist measurement. An
-          adjustable pendant gives a little room to play.
-        </p>
+      {edits[kind] ? (
+        <div className={"feature " + kind}>
+          <img {...edits[kind].image} />
+          <div>
+            <div className="eyebrow">
+              {brand.brand} · {currency}
+            </div>
+            <h1>{edits[kind].label}</h1>
+            <p>{edits[kind].note}</p>
+            <a className="under" href="#/journal">
+              Compare fit <ArrowUpRight />
+            </a>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className="eyebrow">
+            {brand.brand} · {currency}
+          </div>
+          <h1>
+            {
+              {
+                shop: "All jewellery",
+                women: "Women’s collection",
+                men: "Men’s collection",
+                wishlist: "Your wishlist",
+              }[kind]
+            }
+          </h1>
+          {editorial[kind] && <p>{editorial[kind].text}</p>}
+        </>
       )}
       {kind === "wishlist" && !data.length ? (
         <Empty
@@ -363,40 +394,37 @@ export function Catalogue({ kind }) {
   );
 }
 export function Product({ p }) {
-  const { price, change, currency, open, lines, stock, track, error } =
-    useStore();
+  const {
+    price,
+    change,
+    currency,
+    locale,
+    local,
+    open,
+    lines,
+    stock,
+    track,
+    error,
+  } = useStore();
   const [chosen, choose] = useState(false),
     [warn, setWarn] = useState(false),
     [frame, setFrame] = useState(0);
   const left =
     (stock[p.sku] || 0) - (lines.find((l) => l.sku === p.sku)?.qty || 0);
   useEffect(() => {
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Product",
-      name: p.name,
-      sku: p.sku || p.id,
-      description: "Design preview. " + p.description,
-      image: new URL(p.image, location.href).href,
-      brand: { "@type": "Brand", name: "Avela Loom" },
-    });
-    document.head.appendChild(script);
     if (p.sku) track("view_item", [{ sku: p.sku, qty: 1 }]);
-    return () => script.remove();
   }, [p]);
-  const images = [
-    p.image,
-    ...(p.hero ? [media("./images/" + p.hero + ".webp")] : []),
-    p.image,
-  ];
+  const images = p.frames;
+  const copy = local.pieces[p.id];
   const cls = (index) =>
-    index === images.length - 1 ? "detail" : index === 1 ? p.id : "";
+    images[index].detail ? "detail" : index === 1 ? p.id : "";
   return (
     <section className="block-pad pdp">
       <div className="crumb">
-        <a href="#/shop">Collection</a> / {p.name}
+        <a href="#/shop" lang={locale}>
+          {local.category_label}
+        </a>{" "}
+        / <span lang={locale}>{copy.title}</span>
       </div>
       <div className="pdp-grid">
         <div>
@@ -408,20 +436,20 @@ export function Product({ p }) {
             <img
               key={frame}
               className={cls(frame)}
-              src={images[frame]}
-              alt={p.name + " concept"}
+              src={images[frame].src}
+              alt={images[frame].alt}
             />
             <ZoomIn />
           </button>
           <div className="thumbs">
-            {images.map((url, i) => (
+            {images.map((image, i) => (
               <button
                 key={i}
                 aria-label={"Show image " + (i + 1)}
                 aria-pressed={i === frame}
                 onClick={() => setFrame(i)}
               >
-                <img className={cls(i)} src={url} alt="" />
+                <img className={cls(i)} src={image.src} alt="" />
               </button>
             ))}
           </div>
@@ -430,12 +458,17 @@ export function Product({ p }) {
           <div className="eyebrow">
             {p.category} · {p.id}
           </div>
-          <h1>{p.name}</h1>
+          <h1 lang={locale}>{copy.title}</h1>
           <div className="cost">
             {price(p)} {currency}
           </div>
           <p>{p.description}</p>
-          <p>{p.spec} · 925 silver concept</p>
+          {copy.proposed_measurements && (
+            <p className="proportion">
+              Proposed fit ·{" "}
+              <span lang={locale}>{copy.proposed_measurements}</span>
+            </p>
+          )}
           {p.sku ? (
             <>
               <div className="between">
@@ -487,15 +520,39 @@ export function Product({ p }) {
             <p role="alert">Please choose a size before adding to your bag.</p>
           )}
           <p className="small">
-            Preview only. AI concept images, proposed measurements and test
-            prices. No orders are taken.
+            <span lang={locale}>{local.notice}</span> AI concept imagery.
+            Proposed metal and dimensions await verification.
           </p>
+          <details>
+            <summary>
+              Design &amp; fit <Plus />
+            </summary>
+            <p>{p.benefit}</p>
+            <ul>
+              {p.bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+            <p>Proposed metal · {p.metal}</p>
+            <p>{p.measure}</p>
+            {p.guide && (
+              <a className="under" href={"#/journal/" + p.guide}>
+                Read the fit guide <ArrowUpRight />
+              </a>
+            )}
+          </details>
+          <details>
+            <summary>
+              {p.faq.question} <Plus />
+            </summary>
+            <p>{p.faq.answer}</p>
+          </details>
           {["care", "shipping", "returns"].map((key) => (
             <details key={key}>
               <summary>
                 {pages[key][0]} <Plus />
               </summary>
-              <p>{pages[key][1][1]}</p>
+              <p>{key === "care" ? p.care : pages[key][1][1]}</p>
               <a className="under" href={"#/" + key}>
                 Read more <ArrowUpRight />
               </a>

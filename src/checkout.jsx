@@ -45,7 +45,7 @@ export function Summary({ order }) {
   );
 }
 export function Checkout() {
-  const { lines, currency, setCurrency, open, track, remember, recent } =
+  const { lines, currency, setLocale, open, track, remember, recent } =
     useStore();
   const {
     register,
@@ -104,7 +104,7 @@ export function Checkout() {
             Only Australian checkout is available in this simulation. Switch
             from {currency} to AUD to review the separate Australian price list.
           </p>
-          <button className="btn" onClick={() => setCurrency("AUD")}>
+          <button className="btn" onClick={() => setLocale("en-AU")}>
             Review in AUD <ArrowRight />
           </button>
         </div>

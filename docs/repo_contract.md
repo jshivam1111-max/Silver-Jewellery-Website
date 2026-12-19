@@ -2,7 +2,7 @@
 
 Use Node 24.22.3, npm 11.19.1 and package-lock.json. Start in the project root. Run npm ci --ignore-scripts, npm run dev, npm run build, npm run check. Run npm run server after building to exercise the service. Static hosting takes dist/ only. See README.md for Windows and test browser settings.
 
-* src/catalogue.js is the fixture imported by the product pages and service. Keep the SJ identifiers and replace proposed variant records only with approved equivalents.
+* src/catalogue.js adapts the SJ14 master in src/content/catalogue.json for the product pages and test service. See docs/content.md. Keep the SJ identifiers and replace proposed variant records only with approved equivalents.
 * src/commerce.js owns pure pricing, stock holds and state transitions. server/ adds authentication, durable local state and signed provider notifications. src/analytics.js is the only event mapper.
 * tests/ contains deterministic scenarios and browser checks with synthetic data. No network credentials are required.
 * public/images/ contains concept WebPs. Replace all concepts with approved originals before launch.

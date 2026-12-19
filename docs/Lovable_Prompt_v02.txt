@@ -1,0 +1,9 @@
+Integrate Avela Loom into a private staging copy of my existing website. Do not publish, change domains or enable production services. Record the current version, routes and menus first.
+
+Use Avela_Loom_Lovable_v02.zip or its extracted files. Confirm that public/ serves static files from the root and /silver/ supports nested HTML. Place the 24 files under public/silver/ exactly once. Keep filenames, relative assets and hash routes intact. If this is an update, replace only a verified, unmodified Avela Loom v01 installation. Reuse an existing v02 copy. If files are inaccessible, the path conflicts or custom edits are present, stop and explain before overwriting anything. Do not recreate the shop.
+
+Keep it a separate page. Preserve all current pages, styles, routing, metadata, dependencies, authentication, data, tracking and checkout. Do not load shop scripts or CSS into the parent app. Keep the preview banner, noindex, consent defaults and simulated AUD checkout. Never collect real details or enable payments.
+
+Verify /silver/index.html loads the store directly. If it redirects or shows the homepage, stop without changing site-wide routing. Then add or reuse one “Silver Jewellery” link per desktop and mobile menu using <a href="/silver/index.html">Silver Jewellery</a>. Match the existing style and keep all original links in order. If it will not fit, leave the menu unchanged and report it.
+
+Test the original pages on phone and desktop. Reload /silver/index.html#/product/SJ-E01. Check images, the fit guide, wishlist, size selection, bag, mock checkout and Back to main site. Report changed files, preview URLs, tests passed or skipped and how to roll back. Leave staging unpublished for my review.

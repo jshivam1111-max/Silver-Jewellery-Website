@@ -1,139 +1,87 @@
-// Provisional v2 test lists, with local variant suffixes. No verified inventory.
 import { media } from "./media.js";
-export const products = [
-  {
-    id: "SJ-E01",
-    name: "Arc huggies",
-    category: "Earrings",
-    edit: "Women",
-    shared: false,
-    spec: "12 mm outer diameter • pair",
-    description:
-      "A soft curve of polished silver that sits close to the ear. Wear the pair alone or let them anchor a stack.",
-    prices: {
-      AUD: 119,
-      USD: 89,
-      CAD: 119,
-      GBP: 79,
-      EUR: 85,
-    },
-    image: "./images/piece-0.webp",
-    hero: "arc",
-    variant: "12 mm · Pair",
-    sku: "SJ-E01-01",
-    stock: 24,
-  },
-  {
-    id: "SJ-N01",
-    name: "Tide pendant",
-    category: "Necklaces",
-    edit: "Women",
-    shared: true,
-    spec: "Oval disc • 45 + 5 cm chain",
-    description:
-      "A smooth oval on a fine chain. The disc turns with you, catching little flashes of light at the collarbone.",
-    prices: {
-      AUD: 139,
-      USD: 99,
-      CAD: 139,
-      GBP: 89,
-      EUR: 99,
-    },
-    image: "./images/piece-1.webp",
-    hero: "arc",
-    variant: "45 + 5 cm",
-    sku: "SJ-N01-01",
-    stock: 16,
-  },
-  {
-    id: "SJ-B01",
-    name: "Line bracelet",
-    category: "Bracelets",
-    edit: "Men",
-    shared: true,
-    spec: "Flat curb • 20 cm",
-    description:
-      "Flat curb links sit flush against the wrist. A close, fluid silhouette that slips easily under a cuff.",
-    prices: {
-      AUD: 159,
-      USD: 119,
-      CAD: 159,
-      GBP: 99,
-      EUR: 115,
-    },
-    image: "./images/piece-2.webp",
-    hero: "reed",
-    variant: "20 cm",
-    sku: "SJ-B01-01",
-    stock: 14,
-  },
-  {
-    id: "SJ-N02",
-    name: "Reed chain",
-    category: "Necklaces",
-    edit: "Men",
-    shared: true,
-    spec: "Round box • 50 cm",
-    description:
-      "A round box chain with a fine, even texture. Let the links trace the neckline or layer with a longer pendant.",
-    prices: {
-      AUD: 189,
-      USD: 139,
-      CAD: 189,
-      GBP: 119,
-      EUR: 135,
-    },
-    image: "./images/piece-3.webp",
-    hero: "reed",
-    variant: "50 cm",
-    sku: "SJ-N02-01",
-    stock: 10,
-  },
-  {
-    id: "SJ-E02",
-    name: "Dawn studs",
-    category: "Earrings",
-    edit: "Women",
-    shared: false,
-    spec: "Oval stone • pair",
-    description:
-      "A pair of oval studs with a fine silver setting. The stone and dimensions are still being explored.",
-    prices: {
-      AUD: 79,
-      USD: 59,
-      CAD: 79,
-      GBP: 49,
-      EUR: 55,
-    },
-    image: "./images/piece-4.webp",
-    hero: null,
-    variant: "Pair",
-    sku: null,
-    stock: 0,
-  },
-  {
-    id: "SJ-R01",
-    name: "Dusk signet",
-    category: "Rings",
-    edit: "Men",
-    shared: false,
-    spec: "Brushed oval • size study",
-    description:
-      "A brushed oval face and a rounded edge. The size range is still in development.",
-    prices: {
-      AUD: 139,
-      USD: 99,
-      CAD: 139,
-      GBP: 89,
-      EUR: 95,
-    },
-    image: "./images/piece-5.webp",
-    hero: null,
-    variant: "Size study",
-    sku: null,
-    stock: 0,
-  },
-].map((p) => ({ ...p, image: media(p.image) }));
+import catalogue from "./content/catalogue.json" with { type: "json" };
+import assets from "./content/images.json" with { type: "json" };
+
+// These quantities exist only for the SJ17 test ledger. SJ14 has no live stock.
+const demoStock = {
+  "SJ-E01-01": 24,
+  "SJ-N01-01": 16,
+  "SJ-B01-01": 14,
+  "SJ-N02-01": 10,
+};
+
+export function imageFor(id) {
+  const { file, alt } = assets[id];
+  return { src: media("./images/" + file), alt };
+}
+
+export const products = catalogue.products.map((record) => {
+  const {
+    product_id: id,
+    name,
+    title,
+    category,
+    audience,
+    description,
+    markets,
+    related_concepts,
+  } = record;
+  const prices = {};
+  for (const entry of markets) {
+    const { currency, fixture_price_minor: minor } = entry;
+    if (
+      !Number.isSafeInteger(minor) ||
+      minor <= 0 ||
+      minor % 100 !== 0 ||
+      (currency in prices && prices[currency] !== minor / 100)
+    )
+      throw Error("Check preview prices for " + id);
+    prices[currency] = minor / 100;
+  }
+  const simulation = markets.find(
+    (m) => m.market === "AU" && m.currency === "AUD",
+  );
+  const sku =
+    record.status === "preview_concept" &&
+    simulation?.allow_local_simulation === true &&
+    simulation.variant_id === record.sku &&
+    Object.hasOwn(demoStock, record.sku)
+      ? record.sku
+      : null;
+  const primary = imageFor(record.concept_image_id);
+  const frames = [
+    primary,
+    ...related_concepts.map(imageFor),
+    { ...primary, detail: true },
+  ];
+  const campaign = related_concepts.find(
+    (key) => key === "CMP-W01" || key === "CMP-M01",
+  );
+  return {
+    id,
+    name,
+    title,
+    category,
+    audience,
+    description,
+    prices,
+    sku,
+    stock: sku ? demoStock[sku] : 0,
+    variant: record.proposed_size,
+    benefit: record.benefit,
+    bullets: record.bullets,
+    metal: record.proposed_metal,
+    measure: record.measurement_guide,
+    faq: record.faq,
+    care: record.care,
+    guide: { Earrings: "hoops", Necklaces: "length", Bracelets: "wrist" }[
+      category
+    ],
+    image: primary.src,
+    frames,
+    hero: campaign ? assets[campaign].file.replace(".webp", "") : null,
+  };
+});
 export const product = (id) => products.find((p) => p.id === id);
 export const variant = (sku) => products.find((p) => p.sku && p.sku === sku);
 export const currencies = {

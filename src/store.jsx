@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { read, write } from "./storage";
-import { variant, product, currencies, money } from "./catalogue";
+import { regions, copyFor, defaultLocale } from "./regions";
+import { variant, product, money } from "./catalogue";
 import { inventory, service } from "./client";
 import { defaults, record } from "./analytics";
 const Context = createContext(null);
@@ -14,11 +15,14 @@ export function Store({ children }) {
   const [panel, setPanel] = useState("");
   const [stock, setStock] = useState({});
   const [error, setError] = useState("");
-  const [currency, setCurrency] = useState(() =>
-    Object.hasOwn(currencies, read("currency", "AUD"))
-      ? read("currency", "AUD")
-      : "AUD",
-  );
+  const [locale, setLocale] = useState(() => {
+    const savedLocale = read("locale", "");
+    return Object.hasOwn(regions, savedLocale)
+      ? savedLocale
+      : defaultLocale(read("currency", "AUD"));
+  });
+  const local = copyFor(locale);
+  const currency = local.currency;
   const [saved, setSaved] = useState(() =>
     [].concat(read("saved", [])).filter((id) => product(id)),
   );
@@ -62,9 +66,10 @@ export function Store({ children }) {
   }, [route]);
   useEffect(() => {
     write("currency", currency);
+    write("locale", locale);
     write("lines", lines);
     write("saved", saved);
-  }, [currency, lines, saved]);
+  }, [currency, locale, lines, saved]);
   function track(event, items = lines, order, refund) {
     const log = read("events", []);
     const next = record(
@@ -130,7 +135,9 @@ export function Store({ children }) {
         refresh,
         error,
         currency,
-        setCurrency,
+        locale,
+        setLocale,
+        local,
         price,
         lines,
         change,

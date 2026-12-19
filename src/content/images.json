@@ -1,0 +1,85 @@
+{
+  "SJ-E01-C01": {
+    "file": "piece-0.webp",
+    "products": [
+      "SJ-E01"
+    ],
+    "alt": "Concept illustration. Two small rounded silver-coloured hoops, one upright and one tilted.",
+    "sha256": "4ee8e35f1bf887b7e783a7eb3bde158f839694a474fc231230b7902202707644"
+  },
+  "SJ-N01-C01": {
+    "file": "piece-1.webp",
+    "products": [
+      "SJ-N01"
+    ],
+    "alt": "Concept illustration. A smooth oval pendant on a fine silver-coloured chain.",
+    "sha256": "f01a2813597a325f73085be96e3045b55dfbf384c6315857ccb0b9228b364814"
+  },
+  "SJ-B01-C01": {
+    "file": "piece-2.webp",
+    "products": [
+      "SJ-B01"
+    ],
+    "alt": "Concept illustration. A bracelet of flattened interlocking links laid in an oval.",
+    "sha256": "9c77c2618e12151b2743b3ab3b4c81cb31a5d7ee680ab2d85c7849c5a4d156ac"
+  },
+  "SJ-N02-C01": {
+    "file": "piece-3.webp",
+    "products": [
+      "SJ-N02"
+    ],
+    "alt": "Concept illustration. A silver-coloured chain with a fine repeating box texture.",
+    "sha256": "e414fb77a832eb4404818e9b19ef77bf5ee5096953e6181c2cb6798ca72dcad1"
+  },
+  "SJ-E02-C01": {
+    "file": "piece-4.webp",
+    "products": [
+      "SJ-E02"
+    ],
+    "alt": "Concept illustration. Two oval faceted stud concepts in pale metal settings.",
+    "sha256": "d639abf5cfb79e92298eb454e1e5f518cb1272140fe452263ce5b0aac09fae87"
+  },
+  "SJ-R01-C01": {
+    "file": "piece-5.webp",
+    "products": [
+      "SJ-R01"
+    ],
+    "alt": "Concept illustration. A broad ring with an oval face and a brushed-looking surface.",
+    "sha256": "6962c75a51466ff46c921e028c6c5021e1165813f91baaa10c9009508189845e"
+  },
+  "CMP-W01": {
+    "file": "arc.webp",
+    "products": [
+      "SJ-E01",
+      "SJ-N01"
+    ],
+    "alt": "Concept illustration. A model wears a small hoop and a fine oval pendant in warm side light.",
+    "sha256": "464092d97a3da977a9d8e2ff2fab970e108282fb94f79b1006926532d413c986"
+  },
+  "CMP-M01": {
+    "file": "reed.webp",
+    "products": [
+      "SJ-B01",
+      "SJ-N02"
+    ],
+    "alt": "Concept illustration. A chain at an open collar and flat links around a raised wrist.",
+    "sha256": "843f198408cbd349b83708fedee674ad555fdc907d2fd5a8e41f9cc53f4c072e"
+  },
+  "CMP-S01": {
+    "file": "shared.webp",
+    "products": [
+      "SJ-N01",
+      "SJ-B01"
+    ],
+    "alt": "Concept illustration. Two hands bring an oval pendant and a linked bracelet together.",
+    "sha256": "48c9adaeea0f9e137d9ea6266d3bcdf8d2713aafb06272f198b5da5cc0ea8c62"
+  },
+  "PKG-C01": {
+    "file": "pack.webp",
+    "products": [
+      "SJ-E01"
+    ],
+    "alt": "Concept illustration. An espresso box marked Avela Loom, an ivory pouch and a pair of hoops.",
+    "sha256": "ad9ab732b7a049daeefde85fd59c26fe854efb4bc3de4abbc355b832496f10d5"
+  }
+}

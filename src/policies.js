@@ -1,3 +1,4 @@
+import editorial from "./content/editorial.json" with { type: "json" };
 export const pages = {
   about: [
     "Our story",
@@ -12,10 +13,7 @@ export const pages = {
   ],
   faq: [
     "Frequently asked questions",
-    [
-      "Can I place an order?",
-      "This is a preview. You can save pieces, try the bag and simulate checkout using sample data. No money changes hands and nothing ships.",
-    ],
+    ...editorial.faq,
     [
       "How do I find my fit?",
       "Compare the listed measurements with a favourite piece laid flat. Measure wearable length including its clasp. The proposed earring diameter is measured across the outside.",
@@ -85,7 +83,7 @@ export const pages = {
     "Privacy & cookies",
     [
       "On this device",
-      "The preview remembers your currency, bag, wishlist, test order references and preferences in this browser. Clear site data to erase local records. Use only the built-in sample customer.",
+      "The preview remembers your region, currency, bag, wishlist, test order references and preferences in this browser. Clear site data to erase local records. Use only the built-in sample customer.",
     ],
     [
       "Your choices",

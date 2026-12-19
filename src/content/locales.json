@@ -1,0 +1,332 @@
+{
+  "en-AU": {
+    "currency": "AUD",
+    "market": "AU",
+    "category_label": "Jewellery",
+    "notice": "Collection preview only. Test prices. No orders or payments.",
+    "cta": "Explore the silver collection",
+    "pieces": {
+      "SJ-E01": {
+        "title": "Arc huggie hoops",
+        "proposed_measurements": "12 mm (0.47 in)"
+      },
+      "SJ-N01": {
+        "title": "Tide oval pendant",
+        "proposed_measurements": "45 cm + 50 mm (17.72 in + 1.97 in)"
+      },
+      "SJ-B01": {
+        "title": "Line curb bracelet",
+        "proposed_measurements": "20 cm (7.87 in)"
+      },
+      "SJ-N02": {
+        "title": "Reed box chain",
+        "proposed_measurements": "50 cm (19.69 in)"
+      },
+      "SJ-E02": {
+        "title": "Dawn oval studs",
+        "proposed_measurements": ""
+      },
+      "SJ-R01": {
+        "title": "Dusk oval signet",
+        "proposed_measurements": ""
+      }
+    }
+  },
+  "en-US": {
+    "currency": "USD",
+    "market": "US",
+    "category_label": "Jewelry",
+    "notice": "Collection preview only. Test prices. No orders or payments.",
+    "cta": "Explore the silver collection",
+    "pieces": {
+      "SJ-E01": {
+        "title": "Arc huggie hoops",
+        "proposed_measurements": "0.47 in (12 mm)"
+      },
+      "SJ-N01": {
+        "title": "Tide oval pendant",
+        "proposed_measurements": "17.72 in + 1.97 in (45 cm + 50 mm)"
+      },
+      "SJ-B01": {
+        "title": "Line curb bracelet",
+        "proposed_measurements": "7.87 in (20 cm)"
+      },
+      "SJ-N02": {
+        "title": "Reed box chain",
+        "proposed_measurements": "19.69 in (50 cm)"
+      },
+      "SJ-E02": {
+        "title": "Dawn oval studs",
+        "proposed_measurements": ""
+      },
+      "SJ-R01": {
+        "title": "Dusk oval signet",
+        "proposed_measurements": ""
+      }
+    }
+  },
+  "en-CA": {
+    "currency": "CAD",
+    "market": "CA",
+    "category_label": "Jewellery",
+    "notice": "Collection preview only. Test prices. No orders or payments.",
+    "cta": "Explore the silver collection",
+    "pieces": {
+      "SJ-E01": {
+        "title": "Arc huggie hoops",
+        "proposed_measurements": "12 mm / 0.47 in"
+      },
+      "SJ-N01": {
+        "title": "Tide oval pendant",
+        "proposed_measurements": "45 cm + 50 mm / 17.72 in + 1.97 in"
+      },
+      "SJ-B01": {
+        "title": "Line curb bracelet",
+        "proposed_measurements": "20 cm / 7.87 in"
+      },
+      "SJ-N02": {
+        "title": "Reed box chain",
+        "proposed_measurements": "50 cm / 19.69 in"
+      },
+      "SJ-E02": {
+        "title": "Dawn oval studs",
+        "proposed_measurements": ""
+      },
+      "SJ-R01": {
+        "title": "Dusk oval signet",
+        "proposed_measurements": ""
+      }
+    }
+  },
+  "fr-CA": {
+    "currency": "CAD",
+    "market": "CA",
+    "category_label": "Bijoux",
+    "notice": "Collection en développement. Prix indicatifs. Aucune commande possible.",
+    "cta": "Découvrir la collection en argent",
+    "pieces": {
+      "SJ-E01": {
+        "title": "Créoles Arc",
+        "proposed_measurements": "12 mm / 0.47 in"
+      },
+      "SJ-N01": {
+        "title": "Pendentif Tide",
+        "proposed_measurements": "45 cm + 50 mm / 17.72 in + 1.97 in"
+      },
+      "SJ-B01": {
+        "title": "Bracelet gourmette Line",
+        "proposed_measurements": "20 cm / 7.87 in"
+      },
+      "SJ-N02": {
+        "title": "Chaîne vénitienne Reed",
+        "proposed_measurements": "50 cm / 19.69 in"
+      },
+      "SJ-E02": {
+        "title": "Clous d’oreilles Dawn",
+        "proposed_measurements": ""
+      },
+      "SJ-R01": {
+        "title": "Chevalière Dusk",
+        "proposed_measurements": ""
+      }
+    }
+  },
+  "en-GB": {
+    "currency": "GBP",
+    "market": "GB",
+    "category_label": "Jewellery",
+    "notice": "Collection preview only. Test prices. No orders or payments.",
+    "cta": "Explore the silver collection",
+    "pieces": {
+      "SJ-E01": {
+        "title": "Arc huggie hoops",
+        "proposed_measurements": "12 mm (0.47 in)"
+      },
+      "SJ-N01": {
+        "title": "Tide oval pendant",
+        "proposed_measurements": "45 cm + 50 mm (17.72 in + 1.97 in)"
+      },
+      "SJ-B01": {
+        "title": "Line curb bracelet",
+        "proposed_measurements": "20 cm (7.87 in)"
+      },
+      "SJ-N02": {
+        "title": "Reed box chain",
+        "proposed_measurements": "50 cm (19.69 in)"
+      },
+      "SJ-E02": {
+        "title": "Dawn oval studs",
+        "proposed_measurements": ""
+      },
+      "SJ-R01": {
+        "title": "Dusk oval signet",
+        "proposed_measurements": ""
+      }
+    }
+  },
+  "de-DE": {
+    "currency": "EUR",
+    "market": "DE",
+    "category_label": "Schmuck",
+    "notice": "Kollektion in Entwicklung. Beispielpreise. Keine Bestellungen möglich.",
+    "cta": "Die Silberkollektion entdecken",
+    "pieces": {
+      "SJ-E01": {
+        "title": "Arc Creolen",
+        "proposed_measurements": "12 mm (0.47 in)"
+      },
+      "SJ-N01": {
+        "title": "Tide Anhänger",
+        "proposed_measurements": "45 cm + 50 mm (17.72 in + 1.97 in)"
+      },
+      "SJ-B01": {
+        "title": "Line Panzerarmband",
+        "proposed_measurements": "20 cm (7.87 in)"
+      },
+      "SJ-N02": {
+        "title": "Reed Kastenkette",
+        "proposed_measurements": "50 cm (19.69 in)"
+      },
+      "SJ-E02": {
+        "title": "Dawn Ohrstecker",
+        "proposed_measurements": ""
+      },
+      "SJ-R01": {
+        "title": "Dusk Siegelring",
+        "proposed_measurements": ""
+      }
+    }
+  },
+  "fr-FR": {
+    "currency": "EUR",
+    "market": "FR",
+    "category_label": "Bijoux",
+    "notice": "Collection en développement. Prix indicatifs. Aucune commande possible.",
+    "cta": "Découvrir la collection en argent",
+    "pieces": {
+      "SJ-E01": {
+        "title": "Créoles Arc",
+        "proposed_measurements": "12 mm (0.47 in)"
+      },
+      "SJ-N01": {
+        "title": "Pendentif Tide",
+        "proposed_measurements": "45 cm + 50 mm (17.72 in + 1.97 in)"
+      },
+      "SJ-B01": {
+        "title": "Bracelet gourmette Line",
+        "proposed_measurements": "20 cm (7.87 in)"
+      },
+      "SJ-N02": {
+        "title": "Chaîne vénitienne Reed",
+        "proposed_measurements": "50 cm (19.69 in)"
+      },
+      "SJ-E02": {
+        "title": "Clous d’oreilles Dawn",
+        "proposed_measurements": ""
+      },
+      "SJ-R01": {
+        "title": "Chevalière Dusk",
+        "proposed_measurements": ""
+      }
+    }
+  },
+  "it-IT": {
+    "currency": "EUR",
+    "market": "IT",
+    "category_label": "Gioielli",
+    "notice": "Collezione in fase di sviluppo. Prezzi indicativi. Ordini non disponibili.",
+    "cta": "Scopri la collezione in argento",
+    "pieces": {
+      "SJ-E01": {
+        "title": "Orecchini a cerchio Arc",
+        "proposed_measurements": "12 mm (0.47 in)"
+      },
+      "SJ-N01": {
+        "title": "Ciondolo Tide",
+        "proposed_measurements": "45 cm + 50 mm (17.72 in + 1.97 in)"
+      },
+      "SJ-B01": {
+        "title": "Bracciale a maglia grumetta Line",
+        "proposed_measurements": "20 cm (7.87 in)"
+      },
+      "SJ-N02": {
+        "title": "Collana a maglia veneziana Reed",
+        "proposed_measurements": "50 cm (19.69 in)"
+      },
+      "SJ-E02": {
+        "title": "Orecchini a lobo Dawn",
+        "proposed_measurements": ""
+      },
+      "SJ-R01": {
+        "title": "Anello chevalier Dusk",
+        "proposed_measurements": ""
+      }
+    }
+  },
+  "es-ES": {
+    "currency": "EUR",
+    "market": "ES",
+    "category_label": "Joyería",
+    "notice": "Colección en desarrollo. Precios orientativos. No se admiten pedidos.",
+    "cta": "Explora la colección de plata",
+    "pieces": {
+      "SJ-E01": {
+        "title": "Pendientes de aro Arc",
+        "proposed_measurements": "12 mm (0.47 in)"
+      },
+      "SJ-N01": {
+        "title": "Colgante Tide",
+        "proposed_measurements": "45 cm + 50 mm (17.72 in + 1.97 in)"
+      },
+      "SJ-B01": {
+        "title": "Pulsera de eslabones planos Line",
+        "proposed_measurements": "20 cm (7.87 in)"
+      },
+      "SJ-N02": {
+        "title": "Cadena veneciana Reed",
+        "proposed_measurements": "50 cm (19.69 in)"
+      },
+      "SJ-E02": {
+        "title": "Pendientes de botón Dawn",
+        "proposed_measurements": ""
+      },
+      "SJ-R01": {
+        "title": "Anillo de sello Dusk",
+        "proposed_measurements": ""
+      }
+    }
+  },
+  "nl-NL": {
+    "currency": "EUR",
+    "market": "NL",
+    "category_label": "Sieraden",
+    "notice": "Collectie in ontwikkeling. Voorbeeldprijzen. Bestellen is nog niet mogelijk.",
+    "cta": "Ontdek de zilvercollectie",
+    "pieces": {
+      "SJ-E01": {
+        "title": "Arc oorringen",
+        "proposed_measurements": "12 mm (0.47 in)"
+      },
+      "SJ-N01": {
+        "title": "Tide hanger",
+        "proposed_measurements": "45 cm + 50 mm (17.72 in + 1.97 in)"
+      },
+      "SJ-B01": {
+        "title": "Line schakelarmband",
+        "proposed_measurements": "20 cm (7.87 in)"
+      },
+      "SJ-N02": {
+        "title": "Reed venetiaanse ketting",
+        "proposed_measurements": "50 cm (19.69 in)"
+      },
+      "SJ-E02": {
+        "title": "Dawn oorknopjes",
+        "proposed_measurements": ""
+      },
+      "SJ-R01": {
+        "title": "Dusk zegelring",
+        "proposed_measurements": ""
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
-# Private candidate v01
+# Private candidate v02
 
-- [x] Display six study records and keep two study-only SKUs blocked.
+- [x] Import the SJ12 wordmark, verify all ten SJ13 image hashes and join SJ14 copy, guides and market rows.
+- [x] Display six study records and keep two study-only records blocked.
 - [x] Validate AU fixture, browser checkout, local service, replay handling and cold recovery with synthetic data.
 - [ ] Founder to reconcile SJ01–14 and sign off the brand, product samples, prices, markets, fit, rights and stock.
 - [ ] Broker and finance to verify export, GST, duties, insurance, shipping, returns and unit economics.

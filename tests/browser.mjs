@@ -4,6 +4,9 @@ import { strict as assert } from "node:assert";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { makeServer } from "../server/app.mjs";
 import { products } from "../src/catalogue.js";
+import { regions, copyFor } from "../src/regions.js";
+import metadata from "../src/content/metadata.json" with { type: "json" };
+import guides from "../src/content/guides.json" with { type: "json" };
 import { pages } from "../src/policies.js";
 import { once } from "node:events";
 const staticSite = await preview({ preview: { port: 0, host: "127.0.0.1" } });
@@ -121,16 +124,23 @@ try {
       destinations.every(
         (path) =>
           path === "#main" ||
-          /^#\/(|shop|product\/SJ-[A-Z]\d{2}|men|women|shared|gifts|wishlist|about|faq|terms|privacy|accessibility|contact|status|shipping|care|returns)$/.test(
+          /^#\/(|shop|product\/SJ-[A-Z]\d{2}|men|women|shared|gifts|wishlist|about|journal|faq|terms|privacy|accessibility|contact|status|shipping|care|returns)$/.test(
             path,
           ),
       ),
     );
     const snapshot = await page.locator("main").ariaSnapshot();
     assert.match(snapshot, /heading.*Silver/);
-    assert.match(snapshot, /Shop the collection/i);
-    for (const code of ["USD", "CAD", "GBP", "EUR", "AUD"]) {
-      await page.locator("footer select").selectOption(code);
+    assert.match(snapshot, /Explore the collection/i);
+    assert.equal(await page.title(), metadata.home.page_title);
+    assert.match(
+      await page.locator("header .logo img").getAttribute("src"),
+      /^data:image\/svg/,
+    );
+    for (const locale of Object.keys(regions).reverse()) {
+      await page.locator("footer select").selectOption(locale);
+      const code = copyFor(locale).currency;
+      await fit();
       const expected = products[0].prices[code];
       assert.match(
         await page.locator(".tile-details span").first().textContent(),
@@ -197,11 +207,33 @@ try {
     for (const p of products) {
       await goto("product/" + p.id);
       await fit();
-      assert.ok((await page.title()).includes(p.name));
-      const structured = JSON.parse(
-        await page.locator('script[type="application/ld+json"]').textContent(),
+      assert.equal(await page.title(), metadata[p.id].page_title);
+      assert.equal(
+        await page.locator('meta[name="description"]').getAttribute("content"),
+        metadata[p.id].meta_description,
       );
-      assert.equal(structured.sku, p.sku || p.id);
+      assert.match(
+        await page.locator('meta[name="robots"]').getAttribute("content"),
+        /noindex/,
+      );
+      assert.equal(
+        await page
+          .locator('script[type="application/ld+json"],link[rel="canonical"]')
+          .count(),
+        0,
+      );
+      assert.equal(await page.locator("h1").innerText(), p.title);
+      assert.equal(
+        await page.locator(".thumbs button").count(),
+        p.frames.length,
+      );
+      assert.equal(
+        await page.locator(".gallery img").getAttribute("alt"),
+        p.frames[0].alt,
+      );
+      await page.getByText(p.faq.question, { exact: true }).click();
+      await page.getByText(p.faq.answer, { exact: true }).waitFor();
+      await page.getByText(p.faq.question, { exact: true }).click();
       if (!p.sku) {
         assert.ok(await btn(/Study only/i).isDisabled());
         continue;
@@ -210,7 +242,17 @@ try {
         await shot("product");
         await audit("product");
       }
-      await btn("Show image 2").click();
+      await btn("Fit guide").click();
+      await page.getByRole("dialog").getByText(p.measure).waitFor();
+      await page.keyboard.press("Escape");
+      for (let index = 1; index < p.frames.length; index++) {
+        await btn("Show image " + (index + 1)).click();
+        await btn("Enlarge image").click();
+        const zoom = page.locator(".zoom img");
+        await zoom.evaluate((i) => i.decode());
+        assert.equal(await zoom.getAttribute("src"), p.frames[index].src);
+        await page.keyboard.press("Escape");
+      }
       await btn(/Add to bag/i).click();
       await page.getByRole("alert").waitFor();
       await btn(p.variant).click();
@@ -230,7 +272,53 @@ try {
     }
     assert.equal((await logs()).length, 0);
     evidence(
-      "six product routes, structured data, size guards, four bag updates and two blocked studies",
+      "six products, gallery, FAQs, fit notes, preview metadata, no schema, size guards, four bag updates and two blocked studies",
+    );
+    await goto("product/SJ-E01");
+    for (const locale of Object.keys(regions).reverse()) {
+      await page.locator("footer select").selectOption(locale);
+      const copy = copyFor(locale);
+      assert.equal(
+        await page.locator("h1").textContent(),
+        copy.pieces["SJ-E01"].title,
+      );
+      assert.equal(
+        await page.locator(".proportion span").textContent(),
+        copy.pieces["SJ-E01"].proposed_measurements,
+      );
+      if (locale === "fr-CA") {
+        await page.reload();
+        await page.getByRole("heading", { name: "Créoles Arc" }).waitFor();
+        await btn("Search").click();
+        await page.getByLabel("Search pieces").fill("Créoles");
+        assert.ok(await page.locator(".result").count());
+        await page.keyboard.press("Escape");
+      }
+    }
+    await goto("journal");
+    await fit();
+    await audit("journal");
+    for (const [key, guide] of Object.entries(guides)) {
+      await page.locator('a[href="#/journal/' + key + '"]').click();
+      await page
+        .getByRole("heading", { name: guide.title, level: 1 })
+        .waitFor();
+      await fit();
+      await page.waitForFunction(
+        (expected) => document.title === expected,
+        metadata[key].page_title,
+      );
+      assert.equal(await page.title(), metadata[key].page_title);
+      const links = page.locator(".reading p a");
+      assert.equal(await links.count(), 2);
+      const target = await links.first().getAttribute("href");
+      await links.first().click();
+      await page.waitForURL(origin + target);
+      await page.locator(".gallery").waitFor();
+      await goto("journal");
+    }
+    evidence(
+      "ten regional title and fit previews, saved locale, journal and product links",
     );
     await btn("Privacy choices").click();
     await btn("Reject optional").click();
@@ -238,7 +326,7 @@ try {
     assert.equal((await logs()).length, 0);
     await btn("Privacy choices").click();
     await btn("Allow both").click();
-    await page.locator("footer select").selectOption("GBP");
+    await page.locator("footer select").selectOption("en-GB");
     await btn("12 mm · Pair").click();
     await btn(/Add to bag/i).click();
     await page.reload();
@@ -292,6 +380,18 @@ try {
     ]) {
       await goto(path);
       await fit();
+      if (path === "shared" || path === "gifts") {
+        await audit(path);
+        const asset = path === "gifts" ? "pack" : "shared";
+        assert.equal(
+          await page.locator(".feature img").getAttribute("src"),
+          "./images/" + asset + ".webp",
+        );
+        assert.equal(
+          await page.locator(".tile").count(),
+          path === "gifts" ? 4 : 3,
+        );
+      }
       const text = await page.locator("main").innerText();
       assert.ok(
         text.includes(

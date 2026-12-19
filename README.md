@@ -1,8 +1,8 @@
 # Avela Loom • Silver jewellery storefront
 
-SILVER-IN · SJ15–19 · v01 · 2026-12-19
+SILVER-IN · SJ12–19 · v02 · 2026-12-19
 
-This repository is a **private review candidate** for the store. Explore the responsive collection, look panels, product galleries, filters, saved pieces, shopping bag, delivery pricing and simulated orders. The preview uses React, Vite, Tailwind, Radix Dialog, Motion, React Hook Form and Lucide. The images, name, 925 specification, stock and price lists are provisional. No live orders, card fields, real customer details, advertising pixels, courier requests or emails.
+This repository is a **private review candidate** for the store. Explore the responsive collection, look panels, product galleries, three fit guides, regional previews, filters, saved pieces, shopping bag, delivery pricing and simulated orders. The preview uses React, Vite, Tailwind, Radix Dialog, Motion, React Hook Form and Lucide. The images, name, 925 specification, stock and price lists are provisional. No live orders, card fields, real customer details, advertising pixels, courier requests or emails.
 
 ## Start from the source ZIP
 
@@ -25,8 +25,8 @@ Select Arc huggies, choose 12 mm, add to bag and open checkout. Test EDIT10 or a
 
 ## Existing site and Lovable
 
-Read [the integration guide](docs/lovable.md). The source ZIP is the editable project. The static ZIP is the content of dist/ for a web server. A static upload never installs the Node service. The offline HTML is for review. None of these files links a domain automatically.
+Use **Avela_Loom_Lovable_v02.zip** with the [exact Lovable prompt](docs/Lovable_Prompt_v02.txt) in a private copy of the existing site. The ZIP is already arranged under `public/silver/`. To build and verify it from this repository, run `python3 scripts/package-lovable.py --test`. See [integration and rollback](docs/lovable.md) and the [SJ12–19 content map](docs/content.md). The separate website source ZIP is for editing. Neither package links a domain automatically.
 
 ## Before launch
 
-Keep this build private. The preview banner, noindex and synthetic checkout are intentional. This release has no production flag. Do not simply remove the banner. Reconcile incoming SJ01–14 approvals, replace generated concepts with cleared product assets and measured variants, obtain review of legal text, configure a private staging backend and verify the real merchant, courier, tax and checkout path. See docs/release.md and docs/policy_review.md.
+Keep this build private. The preview banner, noindex and synthetic checkout are intentional. This release has no production flag. Do not simply remove the banner. Reconcile missing SJ01–11 evidence and obtain SJ12–14 approvals, replace generated concepts with cleared product assets and measured variants, obtain review of legal text, configure a private staging backend and verify the real merchant, courier, tax and checkout path. See docs/release.md and docs/policy_review.md.

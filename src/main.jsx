@@ -1,4 +1,9 @@
-import { media } from "./media";
+import wordmark from "./content/wordmark.svg?inline";
+import brand from "./content/brand.json";
+import metadata from "./content/metadata.json";
+import guides from "./content/guides.json";
+import { Journal } from "./journal";
+import { regions, matches, copyFor } from "./regions";
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { Dialog } from "radix-ui";
@@ -12,10 +17,9 @@ import {
   ChevronDown,
   ArrowUpRight,
   ArrowRight,
-  Check,
-  Plus,
+  ArrowLeft,
 } from "lucide-react";
-import { products, product, currencies } from "./catalogue";
+import { products, product } from "./catalogue";
 import { Store, useStore } from "./store";
 import { Bag, Home, Product, Catalogue, Empty, shopLinks, link } from "./shop";
 import { Checkout, Status } from "./checkout";
@@ -24,28 +28,40 @@ import "./style.css";
 function Logo() {
   return (
     <a className="logo" href="#/" aria-label="Avela Loom home">
-      Avela Loom
+      <img src={wordmark} width="7228" height="760" alt={brand.brand} />
     </a>
   );
 }
 function Currency() {
-  const { currency, setCurrency } = useStore();
+  const { currency, locale, setLocale } = useStore();
   return (
     <label className="currency">
       {currency}
       <ChevronDown />
       <select
-        aria-label="Display currency"
-        value={currency}
-        onChange={(e) => setCurrency(e.target.value)}
+        aria-label="Region and currency for product names, measurements and prices"
+        value={locale}
+        onChange={(e) => setLocale(e.target.value)}
       >
-        {Object.entries(currencies).map(([code, name]) => (
+        {Object.entries(regions).map(([code, name]) => (
           <option value={code} key={code}>
-            {code} · {name}
+            {copyFor(code).currency} · {name}
           </option>
         ))}
       </select>
     </label>
+  );
+}
+function ParentLink() {
+  if (
+    !/^https?:$/.test(location.protocol) ||
+    !["/silver/", "/silver/index.html"].includes(location.pathname)
+  )
+    return null;
+  return (
+    <a href="/" className="parent-link">
+      <ArrowLeft /> Back to main site
+    </a>
   );
 }
 function Header() {
@@ -130,6 +146,7 @@ function MenuLinks() {
     <nav className="menu-list">
       {[
         ...shopLinks,
+        ["journal", "Fit guides"],
         ["about", "Our story"],
         ["status", "Order status"],
         ["contact", "Contact"],
@@ -140,19 +157,19 @@ function MenuLinks() {
         </a>
       ))}
       <Currency />
+      <p className="small">
+        Region changes product names, measurements and prices. Guides and test
+        checkout are in English.
+      </p>
+      <ParentLink />
     </nav>
   );
 }
 function Find({ look }) {
-  const { open, price } = useStore();
+  const { open, price, locale, local } = useStore();
   const [term, set] = useState("");
   const list = products.filter((p) =>
-    look
-      ? p.hero === look
-      : [p.name, p.spec, p.category, p.id, "silver"]
-          .join(" ")
-          .toLowerCase()
-          .includes(term.toLowerCase().trim()),
+    look ? p.hero === look : matches(p, term, locale),
   );
   return (
     <>
@@ -178,7 +195,7 @@ function Find({ look }) {
         >
           <img src={p.image} alt="" />
           <div>
-            {p.name}
+            <span lang={locale}>{local.pieces[p.id].title}</span>
             <p>
               {price(p)} {!p.sku && " · Study"}
             </p>
@@ -196,7 +213,7 @@ function Preferences() {
   return (
     <div className="prefs">
       <p>
-        Your bag, currency and saved pieces use local storage. Optional
+        Your bag, region, currency and saved pieces use local storage. Optional
         measurement is off by default. This preview only logs permitted events
         on this device. No pixels send data.
       </p>
@@ -229,7 +246,7 @@ function Preferences() {
   );
 }
 function Drawer() {
-  const { panel, open, route, count } = useStore(),
+  const { panel, open, route, count, local, locale } = useStore(),
     [kind, index] = panel.split(":"),
     p = product(route[1]);
   const title = {
@@ -270,24 +287,25 @@ function Drawer() {
             <Preferences />
           ) : kind === "bag" ? (
             <Bag />
-          ) : kind === "fit" ? (
-            <>
-              <p>{pages.faq[2][1]}</p>
+          ) : kind === "fit" && p ? (
+            <div className="fit-panel">
+              <h3 lang={locale}>{local.pieces[p.id].title}</h3>
               <p>
-                Use a soft tape for your wrist and leave room for movement. The
-                pendant has a proposed 5 cm extender. Check final measurements
-                before ordering.
+                Proposed measurements ·{" "}
+                <span lang={locale}>
+                  {local.pieces[p.id].proposed_measurements}
+                </span>
               </p>
-            </>
+              <p>{p.measure}</p>
+              <p>{p.faq.answer}</p>
+              {p.guide && (
+                <a className="under" href={"#/journal/" + p.guide}>
+                  Read the guide <ArrowUpRight />
+                </a>
+              )}
+            </div>
           ) : kind === "zoom" && p ? (
-            <img
-              src={
-                index === "1" && p.hero
-                  ? media("./images/" + p.hero + ".webp")
-                  : p.image
-              }
-              alt={p.name + " illustration"}
-            />
+            <img src={p.frames[index].src} alt={p.frames[index].alt} />
           ) : (
             <MenuLinks />
           )}
@@ -306,6 +324,7 @@ function Footer() {
         ["status", "Order status"],
         ["shipping", "Shipping & costs"],
         ["returns", "Returns & cancellations"],
+        ["journal", "Fit guides"],
         ["care", "Care & warranty"],
         ["faq", "FAQs"],
       ],
@@ -331,6 +350,7 @@ function Footer() {
             <br />
             An independent design preview
           </p>
+          <ParentLink />
         </div>
         {groups.map(([name, links]) => (
           <section key={name}>
@@ -395,9 +415,11 @@ function App() {
   const reduce = useReducedMotion();
   const p = path === "product" && product(id);
   const article = Object.hasOwn(pages, path);
+  const journal = path === "journal" && (!id || Object.hasOwn(guides, id));
   const collection = shopLinks.find(([key]) => key === path);
   const title =
-    p?.name ||
+    p?.title ||
+    (journal && (id ? guides[id].title : "Finding your fit")) ||
     collection?.[1] ||
     (article && pages[path][0]) ||
     new Map([
@@ -407,13 +429,20 @@ function App() {
       ["checkout", "Checkout"],
     ]).get(path) ||
     "Page not found";
+  const key =
+    p?.id ||
+    (journal && id) ||
+    (article || collection ? path : !path ? "home" : "");
+  const meta = metadata[key];
   useEffect(() => {
-    document.title = title + " — Avela Loom";
+    document.title = meta?.page_title || title + " — " + brand.brand;
     document.querySelector("meta[name=description]").content =
-      "Avela Loom preview · " +
-      (p?.description ||
-        title + " · Silver jewellery concepts for everyday wear.");
-  }, [title]);
+      meta?.meta_description ||
+      brand.brand +
+        " preview · " +
+        title +
+        " · Silver jewellery concepts for everyday wear.";
+  }, [title, meta]);
   return (
     <>
       <Header />
@@ -430,6 +459,8 @@ function App() {
             <Product p={p} />
           ) : collection || path === "wishlist" ? (
             <Catalogue kind={path} />
+          ) : journal ? (
+            <Journal id={id} />
           ) : article ? (
             <Article id={path} />
           ) : path === "checkout" ? (

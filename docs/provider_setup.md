@@ -25,4 +25,4 @@ Use a unique reference for each operation and repeat that same reference when re
 
 ## Migration and rollback
 
-v01 initialises schema 1 on first start. The static preview ledger never migrates into the service. Use a distinct file for each mode. Before replacement, stop writes and copy the closed database to encrypted storage. Verify a recovery copy separately using the same source revision. Roll back UI independently. Reconcile later captures before any ledger restore. Rotate keys and disable staging ingress when testing ends.
+v02 retains schema 1 and initialises it on first start. The static preview ledger never migrates into the service. Use a distinct file for each mode. Before replacement, stop writes and copy the closed database to encrypted storage. Verify a recovery copy separately using the same source revision. Roll back UI independently. Reconcile later captures before any ledger restore. Rotate keys and disable staging ingress when testing ends.

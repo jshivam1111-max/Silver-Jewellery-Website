@@ -1,0 +1,110 @@
+import { chromium } from "playwright-core";
+import { build, preview } from "vite";
+import { resolve } from "node:path";
+import { strict as assert } from "node:assert";
+import { writeFileSync, readFileSync } from "node:fs";
+
+// The packager supplies a fresh temporary directory with the actual extracted ZIP.
+const root = resolve(process.argv[2]);
+const home = resolve(root, "index.html"),
+  about = resolve(root, "about.html");
+const original =
+  '<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Existing site</title><style>body{color:navy}</style></head><body><h1>Existing home</h1><a href="/about.html">About</a><a href="/silver/index.html">Silver Jewellery</a></body></html>';
+writeFileSync(home, original, { flag: "wx" });
+writeFileSync(about, "<h1>About fixture</h1>", { flag: "wx" });
+await build({
+  root,
+  configFile: false,
+  build: { rolldownOptions: { input: { home, about } } },
+});
+const server = await preview({
+  root,
+  configFile: false,
+  preview: { port: 0, host: "127.0.0.1" },
+});
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
+});
+try {
+  for (const width of [360, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 860 } });
+    page.setDefaultTimeout(5500);
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("response", (r) => {
+      if (r.status() >= 400) errors.push(r.url());
+    });
+    const base = server.resolvedUrls.local[0];
+    await page.goto(base);
+    await page.evaluate(() => {
+      localStorage.setItem("parent-cart", "untouched");
+      localStorage.setItem("al:v1:currency", JSON.stringify("GBP"));
+      localStorage.setItem("al:v1:saved", JSON.stringify(["SJ-N01"]));
+    });
+    await page.getByText("About", { exact: true }).click();
+    await page.getByText("About fixture").waitFor();
+    await page.goBack();
+    await page.route("**/*", (route) => {
+      if (
+        route
+          .request()
+          .url()
+          .startsWith(base + "silver/") ||
+        route.request().url() === base
+      )
+        return route.continue();
+      errors.push(route.request().url());
+      return route.abort();
+    });
+    await page.getByText("Silver Jewellery").click();
+    await page.locator(".hero").waitFor();
+    assert.equal(await page.locator("footer select").inputValue(), "en-GB");
+    await page.getByLabel(/Wishlist, 1 saved/).waitFor();
+    await page.locator(".tile a").first().click();
+    assert.equal(page.url(), base + "silver/index.html#/product/SJ-E01");
+    await page.reload();
+    await page.locator(".gallery img").evaluate((el) => el.decode());
+    const button = (name) =>
+      page.getByRole("button", { name, exact: typeof name === "string" });
+    await button("Save Arc huggies").click();
+    await button("Fit guide").click();
+    await page.getByRole("dialog").getByRole("link").click();
+    await page.locator(".reading").waitFor();
+    await page.reload();
+    await page.locator(".reading img").evaluate((el) => el.decode());
+    await page.locator(".reading p a").first().click();
+    await page.getByLabel(/Wishlist, 2 saved/).waitFor();
+    for (const name of [
+      "12 mm · Pair",
+      /Add to bag/i,
+      /^Checkout$/i,
+      /Review in AUD/i,
+      /Continue to test payment/i,
+      /Simulate success/i,
+    ])
+      await button(name).click();
+    await page.getByText("Test order confirmed").waitFor();
+    await page.locator("footer .parent-link").click();
+    await page.getByText("Existing home").waitFor();
+    assert.equal(await page.title(), "Existing site");
+    assert.equal(
+      await page.evaluate(() => getComputedStyle(document.body).color),
+      "rgb(0, 0, 128)",
+    );
+    assert.equal(
+      await page.evaluate(() => localStorage.getItem("parent-cart")),
+      "untouched",
+    );
+    assert.deepEqual(errors, []);
+    console.log(
+      "PASS",
+      width,
+      "existing pages, v01 preferences, store deep links, fit guide, wishlist, bag, local checkout and parent return",
+    );
+    await page.close();
+  }
+  assert.equal(readFileSync(home, "utf8"), original);
+} finally {
+  await browser.close();
+  await server.close();
+}

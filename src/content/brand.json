@@ -1,0 +1,14 @@
+{
+  "brand": "Avela Loom",
+  "hero": "Silver, close to the skin.",
+  "button": "Explore the collection",
+  "colors": {
+    "paper": "#FCFBF8",
+    "ink": "#29211C",
+    "espresso": "#30231D",
+    "muted": "#615750",
+    "stone": "#DED8D0"
+  },
+  "display": "Cormorant Garamond, Georgia, serif",
+  "body": "DM Sans, Arial, sans-serif"
+}
